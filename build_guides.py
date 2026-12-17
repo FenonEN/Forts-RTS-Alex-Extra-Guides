@@ -1,4 +1,4 @@
-"""Build the interactive web guide and Discord PNG infographics from guides/counterplay.json."""
+"""Build the 2-image boxless dense Discord flowchart PNGs and interactive web guide from guides/counterplay.json."""
 
 from __future__ import annotations
 
@@ -17,14 +17,51 @@ DATA_PATH = GUIDES_DIR / "counterplay.json"
 WEB_OUT_PATH = GUIDES_DIR / "counterplay.html"
 DISCORD_OUT_DIR = GUIDES_DIR / "discord"
 
-SHEET_SPECS = [
-    ("Part1_Sheet1_Beams_and_Snipers.png", "Beams & Snipers", "Beams & Snipers"),
-    ("Part1_Sheet2_Kinetics_and_Rapid_Fire.png", "Kinetics & Rapid Fire", "Kinetics & Rapid Fire"),
-    ("Part1_Sheet3_Artillery_and_Warheads.png", "Artillery & Warheads", "Artillery & Warheads"),
-    ("Part1_Sheet4_Aircraft_and_Orbital.png", "Aircraft & Orbital", "Aircraft & Orbital"),
+# 2-image dense boxless flowchart pages (2560x1440)
+DENSE_PAGES = [
+    {
+        "filename": "Part1_Page1.png",
+        "label": "Part 1 — Page 1 (11 Weapons)",
+        "columns": [
+            ["terrabeamomutron_2000", "ultraconcentrated_laser", "hydraconcentrated_laser", "rapper"],
+            ["scrapper", "cannon_mkv", "100mm_autoreloaded_cannon", "nuclear_impulsive_rocket"],
+            ["sprayer", "fragminigun", "metal_mower"],
+        ],
+        "branch_pitch": 94,
+        "weapon_max": (240, 160),
+        "counter_max": (106, 80),
+    },
+    {
+        "filename": "Part1_Page2.png",
+        "label": "Part 1 — Page 2 (6 Weapons)",
+        "columns": [
+            ["nuclear_emp_warhead", "orbital_bfg9000"],
+            ["nuclear_howitzer", "162mm_aphe_deckgun"],
+            ["nighthawk_b61", "orbital_tractor"],
+        ],
+        "branch_pitch": 98,
+        "weapon_max": (250, 175),
+        "counter_max": (112, 84),
+    },
 ]
 
-GROUP_ORDER = ("armor", "aa", "reflect", "special")
+W, H = 2560, 1440
+BG = (20, 20, 20, 255)
+WHITE = (242, 244, 248, 255)
+MUTED = (185, 192, 204, 255)
+AMBER = (255, 224, 150, 255)
+LINE_NORMAL = (232, 236, 242, 255)
+LINE_CAVEAT = (245, 200, 105, 255)
+LINE_UTILITY = (145, 200, 255, 255)
+
+INLINE_LABELS = {
+    "manual_aa": "Manual Anti Air",
+    "auto_aa": "Automatic Anti Air",
+    "return_to_sender": "Return to senders",
+    "decoy_ammo": "Decoy Ammunition",
+    "smoke_return": "Missile Returning Smoke Bombs",
+    "magna_drop": "Magna drop",
+}
 
 MATRIX_MINI_LABELS = {
     "composite_armor": "Composite",
@@ -40,48 +77,6 @@ MATRIX_MINI_LABELS = {
     "decoy_ammo": "Decoy Ammo",
     "smoke_return": "Smoke Return",
     "magna_drop": "Magna Drop",
-}
-
-TIER_STYLES = {
-    "hard": {
-        "label": "HARD COUNTER",
-        "fill": (19, 46, 33, 255),
-        "border": (52, 211, 153, 255),
-        "text": (209, 250, 229, 255),
-        "dot": (52, 211, 153, 255),
-    },
-    "conditional": {
-        "label": "CONDITIONAL / CAVEAT",
-        "fill": (52, 36, 15, 255),
-        "border": (251, 191, 36, 255),
-        "text": (254, 243, 199, 255),
-        "dot": (251, 191, 36, 255),
-    },
-    "utility": {
-        "label": "UTILITY / DISRUPTION",
-        "fill": (21, 41, 68, 255),
-        "border": (96, 165, 250, 255),
-        "text": (219, 234, 254, 255),
-        "dot": (96, 165, 250, 255),
-    },
-}
-
-PALETTE = {
-    "bg": (14, 17, 22, 255),
-    "surface": (22, 27, 34, 255),
-    "surface_alt": (28, 34, 44, 255),
-    "surface_sprite": (13, 17, 23, 255),
-    "border": (45, 55, 70, 255),
-    "border_strong": (64, 78, 98, 255),
-    "text": (232, 238, 245, 255),
-    "muted": (148, 163, 184, 255),
-    "accent": (240, 136, 62, 255),
-    "note_bg": (34, 28, 20, 255),
-    "note_border": (120, 82, 28, 255),
-    "note_text": (253, 230, 168, 255),
-    "hard_note_bg": (18, 36, 30, 255),
-    "hard_note_border": (42, 98, 72, 255),
-    "hard_note_text": (187, 247, 208, 255),
 }
 
 
@@ -124,38 +119,6 @@ def fit_image_contain(im: Image.Image, max_w: int, max_h: int) -> Image.Image:
     return im.resize((nw, nh), Image.Resampling.LANCZOS)
 
 
-def paste_counter_visual(
-    canvas: Image.Image,
-    icon_im: Image.Image,
-    box: tuple[int, int, int, int],
-    is_hud_tile: bool,
-    hud_size: tuple[int, int],
-) -> None:
-    x0, y0, x1, y1 = box
-    bw, bh = x1 - x0, y1 - y0
-    if is_hud_tile:
-        hw, hh = hud_size
-        scaled = icon_im.resize((hw, hh), Image.Resampling.LANCZOS)
-        mask = Image.new("L", (hw, hh), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, hw - 1, hh - 1), radius=8, fill=255)
-        tile = Image.new("RGBA", (hw, hh), (0, 0, 0, 0))
-        tile.paste(scaled, (0, 0), mask)
-        px = x0 + (bw - hw) // 2
-        py = y0 + (bh - hh) // 2
-        canvas.alpha_composite(tile, (px, py))
-        ImageDraw.Draw(canvas).rounded_rectangle(
-            (px, py, px + hw - 1, py + hh - 1),
-            radius=8,
-            outline=(135, 162, 195, 220),
-            width=1,
-        )
-    else:
-        fitted = fit_image_contain(icon_im, bw, bh)
-        px = x0 + (bw - fitted.width) // 2
-        py = y0 + (bh - fitted.height) // 2
-        canvas.alpha_composite(fitted, (px, py))
-
-
 def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w: int) -> list[str]:
     words = text.split()
     if not words:
@@ -173,519 +136,179 @@ def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, m
     return lines
 
 
-def sort_counters_by_group(counters: list[dict[str, Any]], counters_map: dict[str, Any]) -> list[dict[str, Any]]:
-    order = {g: i for i, g in enumerate(GROUP_ORDER)}
-    return sorted(counters, key=lambda c: order.get(counters_map[c["id"]]["group"], 99))
-
-
-def draw_header_bar(
+def paste_counter(
     canvas: Image.Image,
-    title: str,
-    subtitle: str,
-    page_tag: str,
-    width: int,
+    counters_map: dict[str, Any],
+    cid: str,
+    x0: int,
+    cy: int,
+    max_w: int,
+    max_h: int,
 ) -> int:
-    draw = ImageDraw.Draw(canvas)
-    pad_x = 40
-    header_h = 128
-
-    draw.rectangle((0, 0, width, header_h), fill=(20, 25, 33, 255))
-    draw.line((0, header_h, width, header_h), fill=PALETTE["border_strong"], width=2)
-    draw.rectangle((0, 0, width, 5), fill=PALETTE["accent"])
-
-    draw.text((pad_x, 22), title, font=get_font(34, "bold"), fill=PALETTE["text"])
-    draw.text((pad_x, 68), subtitle, font=get_font(18, "regular"), fill=PALETTE["muted"])
-
-    f_tag = get_font(17, "semibold")
-    tw = int(draw.textlength(page_tag, font=f_tag))
-    pill_w = tw + 28
-    px0 = width - pad_x - pill_w
-    draw.rounded_rectangle((px0, 22, px0 + pill_w, 56), radius=17, fill=(44, 31, 22, 255), outline=PALETTE["accent"], width=2)
-    draw.text((px0 + 14, 28), page_tag, font=f_tag, fill=PALETTE["accent"])
-
-    lx = width - pad_x
-    for key in ("utility", "conditional", "hard"):
-        st = TIER_STYLES[key]
-        lw = int(draw.textlength(st["label"], font=get_font(14, "semibold"))) + 34
-        lx -= lw
-        draw.rounded_rectangle((lx, 76, lx + lw, 104), radius=14, fill=st["fill"], outline=st["border"], width=1)
-        draw.ellipse((lx + 11, 86, lx + 19, 94), fill=st["dot"])
-        draw.text((lx + 24, 81), st["label"], font=get_font(14, "semibold"), fill=st["text"])
-        lx -= 12
-
-    return header_h
+    """Paste counter sprite left-aligned at x0, vertically centered at cy; return drawn width."""
+    meta = counters_map[cid]
+    im = load_sprite(meta["icon"])
+    if "Materials-" in meta["icon"]:
+        hh = max_h
+        hw = min(max_w, int(round(hh * 1.24)))
+        hh = int(round(hw / 1.24))
+        scaled = im.resize((hw, hh), Image.Resampling.LANCZOS)
+        y0 = cy - hh // 2
+        canvas.alpha_composite(scaled, (x0, y0))
+        ImageDraw.Draw(canvas).rectangle((x0, y0, x0 + hw - 1, y0 + hh - 1), outline=(140, 165, 200, 190), width=2)
+        return hw
+    fitted = fit_image_contain(im, max_w, max_h)
+    y0 = cy - fitted.height // 2
+    canvas.alpha_composite(fitted, (x0, y0))
+    return fitted.width
 
 
-def draw_footer_bar(canvas: Image.Image, y: int, width: int) -> None:
-    draw = ImageDraw.Draw(canvas)
-    draw.line((0, y, width, y), fill=PALETTE["border"], width=2)
-    draw.rectangle((0, y + 1, width, y + 48), fill=(18, 22, 29, 255))
-    f = get_font(15, "regular")
-    draw.text((40, y + 14), "Alex Extra Upgrades & Super Weapons Counterplay Guide  |  github.com/FenonEN/Forts-RTS-Alex-Extra-Guides", font=f, fill=PALETTE["muted"])
-    right = "Interactive guide: fenonen.github.io/Forts-RTS-Alex-Extra-Guides/guides/counterplay.html"
-    rw = draw.textlength(right, font=f)
-    draw.text((width - 40 - rw, y + 14), right, font=f, fill=PALETTE["accent"])
+def draw_arrow_head(draw: ImageDraw.ImageDraw, x: int, y: int, col: tuple[int, int, int, int]) -> None:
+    pts = [(x, y), (x - 13, y - 7), (x - 13, y + 7)]
+    draw.polygon(pts, fill=col)
 
 
-def draw_big_counter_tile(
+def draw_weapon_tree(
     canvas: Image.Image,
+    wobj: dict[str, Any],
+    counters_map: dict[str, Any],
     x0: int,
     y0: int,
-    tile_w: int,
-    tile_h: int,
-    entry: dict[str, Any],
-    cmeta: dict[str, Any],
-) -> None:
+    col_w: int,
+    branch_pitch: int,
+    weapon_max_w: int,
+    weapon_max_h: int,
+    counter_max_w: int,
+    counter_max_h: int,
+) -> int:
+    """Draw one boxless weapon -> branching arrows -> counter sprites tree."""
     draw = ImageDraw.Draw(canvas)
-    tier = entry.get("tier", "hard")
-    st = TIER_STYLES[tier]
+    counters = wobj["counters"]
+    n = len(counters)
 
-    draw.rounded_rectangle((x0, y0, x0 + tile_w, y0 + tile_h), radius=12, fill=st["fill"], outline=st["border"], width=2)
-    # Crisp 4px colored status bar across the top of the tile
-    draw.rounded_rectangle((x0 + 10, y0 + 5, x0 + tile_w - 10, y0 + 10), radius=3, fill=st["dot"])
+    tree_h = max(weapon_max_h + 44, n * branch_pitch)
+    center_y = y0 + tree_h // 2
 
-    # Large centered visual stage (152x94 box; 112x90 rounded 5:4 HUD tile or 148x92 transparent sprite)
-    vis_box = (x0 + 12, y0 + 15, x0 + tile_w - 12, y0 + 109)
-    icon_im = load_sprite(cmeta["icon"])
-    is_hud = "Materials-" in cmeta["icon"]
-    paste_counter_visual(canvas, icon_im, vis_box, is_hud_tile=is_hud, hud_size=(112, 90))
+    # Left: large free-floating weapon sprite + bold name directly underneath
+    w_cx = x0 + weapon_max_w // 2
+    hero = fit_image_contain(load_sprite(wobj["sprite"]), weapon_max_w, weapon_max_h)
+    hero_y = center_y - 16 - hero.height // 2
+    canvas.alpha_composite(hero, (w_cx - hero.width // 2, hero_y))
 
-    # Optional opaque orange layer badge (e.g. 2x, 4x+, 6x) at top-right
-    layers = entry.get("layers")
-    if layers:
-        f_layer = get_font(15, "bold")
-        lw = int(draw.textlength(layers, font=f_layer))
-        bw = lw + 16
-        bx0 = x0 + tile_w - bw - 8
-        by0 = y0 + 14
-        draw.rounded_rectangle((bx0, by0, bx0 + bw, by0 + 26), radius=7, fill=(112, 56, 18, 255), outline=PALETTE["accent"], width=2)
-        draw.text((bx0 + 8, by0 + 3), layers, font=f_layer, fill=(255, 242, 224, 255))
+    f_wname = get_font(21, "bold")
+    name_lines = wrap_text(draw, wobj["name"], f_wname, weapon_max_w + 30)[:2]
+    ny = hero_y + hero.height + 8
+    for ln in name_lines:
+        lw = draw.textlength(ln, font=f_wname)
+        draw.text((w_cx - lw / 2, ny), ln, font=f_wname, fill=WHITE)
+        ny += 24
 
-    # Centered 1-2 line label
-    f_lbl = get_font(15, "semibold")
-    lines = wrap_text(draw, cmeta["name"], f_lbl, tile_w - 16)[:2]
-    total_th = len(lines) * 19
-    ty = y0 + 112 + (tile_h - 116 - total_th) // 2
-    for ln in lines:
-        tw = draw.textlength(ln, font=f_lbl)
-        draw.text((x0 + (tile_w - tw) / 2, ty), ln, font=f_lbl, fill=st["text"])
-        ty += 19
+    trunk_x0 = x0 + weapon_max_w + 18
+    split_x = trunk_x0 + 38
+    arrow_x1 = split_x + 48
+    counter_x0 = arrow_x1 + 12
 
+    ys = [
+        y0 + (tree_h - (n - 1) * branch_pitch) // 2 + i * branch_pitch
+        for i in range(n)
+    ]
 
-def measure_showcase_row(
-    draw: ImageDraw.ImageDraw,
-    weapon: dict[str, Any],
-    counters_map: dict[str, Any],
-    row_w: int,
-) -> dict[str, Any]:
-    pad = 24
-    left_w = 430
-    gap_mid = 36
-    right_x_off = pad + left_w + gap_mid
-    right_w = row_w - pad - right_x_off
+    draw.line((trunk_x0, center_y - 12, split_x, center_y - 12), fill=LINE_NORMAL, width=4)
+    if n > 1:
+        draw.line((split_x, ys[0], split_x, ys[-1]), fill=LINE_NORMAL, width=4)
 
-    # Left stage height
-    f_title = get_font(25, "bold")
-    f_sub = get_font(15, "regular")
-    title_lines = wrap_text(draw, weapon["name"], f_title, left_w)
-    sub_lines = wrap_text(draw, f"Also called: {weapon['subtitle']}", f_sub, left_w) if weapon.get("subtitle") else []
-    spr_box_h = 200
-    left_h = spr_box_h + 14 + len(title_lines) * 30 + (len(sub_lines) * 20 + 4 if sub_lines else 0) + 10 + 28
+    f_lbl = get_font(17, "semibold")
+    f_note = get_font(17, "regular")
+    f_mult = get_font(17, "bold")
 
-    # Right stage: big counter tiles
-    ordered = sort_counters_by_group(weapon["counters"], counters_map)
-    tile_w, tile_h = 176, 158
-    tile_gx, tile_gy = 14, 14
-    per_row = max(1, (right_w + tile_gx) // (tile_w + tile_gx))
-    num_rows = (len(ordered) + per_row - 1) // per_row
-    tiles_h = num_rows * tile_h + max(0, num_rows - 1) * tile_gy
+    for c, cy in zip(counters, ys):
+        cid = c["id"]
+        tier = c.get("tier", "hard")
+        has_note = bool(c.get("note"))
+        lcol = LINE_CAVEAT if (tier == "conditional" or has_note) else (LINE_UTILITY if tier == "utility" else LINE_NORMAL)
+        draw.line((split_x, cy, arrow_x1 - 10, cy), fill=lcol, width=4)
+        draw_arrow_head(draw, arrow_x1, cy, lcol)
 
-    # Notes box
-    f_note = get_font(18, "regular")
-    note_rows: list[tuple[list[str], bool]] = []
-    for c in ordered:
+        drawn_w = paste_counter(canvas, counters_map, cid, counter_x0, cy, counter_max_w, counter_max_h)
+        draw = ImageDraw.Draw(canvas)
+
+        tx = counter_x0 + drawn_w + 14
+        max_txt_w = (x0 + col_w) - tx - 10
+
+        lines_to_draw: list[tuple[str, ImageFont.ImageFont, tuple[int, int, int, int]]] = []
+        inline_lbl = INLINE_LABELS.get(cid)
+        if c.get("layers"):
+            prefix = f"{c['layers']} "
+            if inline_lbl:
+                lines_to_draw.append((prefix + inline_lbl, f_mult, AMBER))
+            else:
+                lines_to_draw.append((f"{c['layers']} {counters_map[cid]['short']}", f_mult, AMBER))
+        elif inline_lbl:
+            lines_to_draw.append((inline_lbl, f_lbl, WHITE if tier == "hard" else (LINE_UTILITY if tier == "utility" else AMBER)))
+
         if c.get("note"):
-            cname = counters_map[c["id"]]["name"]
-            wrapped = wrap_text(draw, f"{cname}: {c['note']}", f_note, right_w - 36)
-            note_rows.append((wrapped, c.get("tier") == "hard"))
+            note_col = AMBER if tier == "conditional" else (LINE_UTILITY if tier == "utility" else MUTED)
+            for nln in wrap_text(draw, f"*{c['note']}", f_note, max_txt_w)[:4]:
+                lines_to_draw.append((nln, f_note, note_col))
 
-    notes_h = 0
-    if note_rows:
-        notes_h = 14 + 26 + sum(len(lns) * 24 for lns, _ in note_rows) + max(0, len(note_rows) - 1) * 6 + 14
+        if lines_to_draw:
+            line_h = 21
+            total_th = len(lines_to_draw) * line_h
+            ty = cy - total_th // 2
+            for text_s, fnt, col in lines_to_draw:
+                draw.text((tx, ty), text_s, font=fnt, fill=col)
+                ty += line_h
 
-    right_h = tiles_h + (16 + notes_h if note_rows else 0)
-    total_h = max(left_h, right_h) + pad * 2
-
-    return {
-        "height": total_h,
-        "pad": pad,
-        "left_w": left_w,
-        "right_x_off": right_x_off,
-        "right_w": right_w,
-        "spr_box_h": spr_box_h,
-        "title_lines": title_lines,
-        "sub_lines": sub_lines,
-        "ordered": ordered,
-        "tile_w": tile_w,
-        "tile_h": tile_h,
-        "tile_gx": tile_gx,
-        "tile_gy": tile_gy,
-        "per_row": per_row,
-        "tiles_h": tiles_h,
-        "note_rows": note_rows,
-        "notes_h": notes_h,
-    }
+    return tree_h
 
 
-def draw_showcase_row(
-    canvas: Image.Image,
-    x0: int,
-    y0: int,
-    row_w: int,
-    weapon: dict[str, Any],
+def render_dense_page(
+    spec: dict[str, Any],
+    weapons_by_id: dict[str, dict[str, Any]],
     counters_map: dict[str, Any],
-    layout: dict[str, Any],
-) -> None:
-    draw = ImageDraw.Draw(canvas)
-    pad = layout["pad"]
-    rh = layout["height"]
-    left_w = layout["left_w"]
-
-    draw.rounded_rectangle((x0, y0, x0 + row_w, y0 + rh), radius=14, fill=PALETTE["surface"], outline=PALETTE["border_strong"], width=2)
-
-    # Vertical divider between Threat Stage & Counters Stage
-    div_x = x0 + pad + left_w + 18
-    draw.line((div_x, y0 + pad, div_x, y0 + rh - pad), fill=PALETTE["border"], width=1)
-
-    # Left: huge showcase sprite
-    sx0 = x0 + pad
-    sy0 = y0 + pad
-    sbh = layout["spr_box_h"]
-    draw.rounded_rectangle((sx0, sy0, sx0 + left_w, sy0 + sbh), radius=12, fill=PALETTE["surface_sprite"], outline=PALETTE["border"], width=1)
-    spr = fit_image_contain(load_sprite(weapon["sprite"]), left_w - 28, sbh - 20)
-    canvas.alpha_composite(spr, (sx0 + (left_w - spr.width) // 2, sy0 + (sbh - spr.height) // 2))
-
-    # Threat title, subtitle, and mod badge centered nicely under pedestal
-    ty = sy0 + sbh + 14
-    f_title = get_font(25, "bold")
-    for ln in layout["title_lines"]:
-        tw = draw.textlength(ln, font=f_title)
-        draw.text((sx0 + (left_w - tw) / 2, ty), ln, font=f_title, fill=PALETTE["text"])
-        ty += 30
-
-    if layout["sub_lines"]:
-        f_sub = get_font(15, "regular")
-        for sln in layout["sub_lines"]:
-            sw_txt = draw.textlength(sln, font=f_sub)
-            draw.text((sx0 + (left_w - sw_txt) / 2, ty), sln, font=f_sub, fill=PALETTE["muted"])
-            ty += 20
-        ty += 4
-
-    f_pill = get_font(14, "semibold")
-    mod_txt = weapon["mod"]
-    pw = int(draw.textlength(mod_txt, font=f_pill)) + 24
-    px = sx0 + (left_w - pw) // 2
-    py = ty + 6
-    draw.rounded_rectangle((px, py, px + pw, py + 26), radius=13, fill=PALETTE["surface_alt"], outline=PALETTE["border"], width=1)
-    draw.text((px + 12, py + 4), mod_txt, font=f_pill, fill=PALETTE["muted"])
-
-    # Right: BIG Counter Tiles grid
-    rx0 = x0 + layout["right_x_off"]
-    ry0 = y0 + pad
-    tw_tile = layout["tile_w"]
-    th_tile = layout["tile_h"]
-    gx = layout["tile_gx"]
-    gy = layout["tile_gy"]
-    per_row = layout["per_row"]
-
-    for i, entry in enumerate(layout["ordered"]):
-        col_i = i % per_row
-        row_i = i // per_row
-        tx = rx0 + col_i * (tw_tile + gx)
-        ty_tile = ry0 + row_i * (th_tile + gy)
-        draw_big_counter_tile(canvas, tx, ty_tile, tw_tile, th_tile, entry, counters_map[entry["id"]])
-
-    # Right bottom: Tactical Notes box
-    if layout["note_rows"]:
-        ny0 = ry0 + layout["tiles_h"] + 16
-        ny1 = ny0 + layout["notes_h"]
-        all_hard = all(is_hard for _, is_hard in layout["note_rows"])
-        nbg = PALETTE["hard_note_bg"] if all_hard else PALETTE["note_bg"]
-        nbr = PALETTE["hard_note_border"] if all_hard else PALETTE["note_border"]
-        ntx = PALETTE["hard_note_text"] if all_hard else PALETTE["note_text"]
-
-        draw.rounded_rectangle((rx0, ny0, rx0 + layout["right_w"], ny1), radius=10, fill=nbg, outline=nbr, width=1)
-        draw.text((rx0 + 16, ny0 + 10), "TACTICAL NOTES", font=get_font(14, "bold"), fill=ntx)
-        nty = ny0 + 36
-        f_note = get_font(18, "regular")
-        for lines, _ in layout["note_rows"]:
-            for idx, ln in enumerate(lines):
-                prefix = "• " if idx == 0 else "  "
-                draw.text((rx0 + 16, nty), prefix + ln, font=f_note, fill=ntx)
-                nty += 24
-            nty += 6
-
-
-def render_category_sheet(
-    filename: str,
-    sheet_title: str,
-    category_name: str,
-    data: dict[str, Any],
 ) -> Path:
     DISCORD_OUT_DIR.mkdir(parents=True, exist_ok=True)
-    width = 1920
-    margin_x = 40
-    row_w = width - margin_x * 2
-    row_gap = 22
+    im = Image.new("RGBA", (W, H), BG)
+    columns: list[list[str]] = spec["columns"]
+    branch_pitch: int = spec["branch_pitch"]
+    weapon_max: tuple[int, int] = spec["weapon_max"]
+    counter_max: tuple[int, int] = spec["counter_max"]
 
-    weapons = [w for w in data["weapons"] if w["category"] == category_name]
-    counters_map = data["counters"]
+    margin_x = 34
+    col_gap = 28
+    n_cols = len(columns)
+    col_w = (W - margin_x * 2 - col_gap * (n_cols - 1)) // n_cols
 
-    dummy = Image.new("RGBA", (width, 200))
-    dd = ImageDraw.Draw(dummy)
-    layouts = [measure_showcase_row(dd, w, counters_map, row_w) for w in weapons]
+    for ci, wids in enumerate(columns):
+        cx0 = margin_x + ci * (col_w + col_gap)
+        heights = [
+            max(weapon_max[1] + 44, len(weapons_by_id[wid]["counters"]) * branch_pitch)
+            for wid in wids
+        ]
+        avail = H - 56
+        gap_y = max(18, (avail - sum(heights)) // max(1, len(wids)))
+        total_col_h = sum(heights) + gap_y * (len(wids) - 1)
+        assert total_col_h <= H - 24, f"{spec['filename']} col {ci} overflowed: {total_col_h} > {H - 24}"
+        cy = max(24, (H - total_col_h) // 2)
 
-    header_h = 128
-    footer_h = 48
-    body_h = sum(lay["height"] for lay in layouts) + max(0, len(layouts) - 1) * row_gap
-    total_h = header_h + 26 + body_h + 26 + footer_h
+        for wid, th in zip(wids, heights):
+            draw_weapon_tree(
+                im,
+                weapons_by_id[wid],
+                counters_map,
+                cx0,
+                cy,
+                col_w,
+                branch_pitch,
+                weapon_max[0],
+                weapon_max[1],
+                counter_max[0],
+                counter_max[1],
+            )
+            cy += th + gap_y
 
-    canvas = Image.new("RGBA", (width, total_h), PALETTE["bg"])
-    draw_header_bar(
-        canvas,
-        f"A Lesson on AEU Counterplay — {data['meta']['part']}: {sheet_title}",
-        f"{len(weapons)} {category_name} threats  •  Full-resolution sprites, counters & tactical caveats",
-        data["meta"]["part"].upper(),
-        width,
-    )
-
-    cy = header_h + 26
-    for w, lay in zip(weapons, layouts):
-        draw_showcase_row(canvas, margin_x, cy, row_w, w, counters_map, lay)
-        cy += lay["height"] + row_gap
-
-    draw_footer_bar(canvas, total_h - footer_h, width)
-    out_path = DISCORD_OUT_DIR / filename
-    canvas.save(out_path, "PNG")
-    return out_path
-
-
-def measure_matrix_tiles(
-    items: list[dict[str, Any]],
-    col_w: int,
-) -> tuple[list[tuple[int, int, dict[str, Any]]], int]:
-    tile_w, tile_h = 90, 84
-    gx, gy = 8, 8
-    inner_w = col_w - 16
-    per_row = max(1, (inner_w + gx) // (tile_w + gx))
-    coords: list[tuple[int, int, dict[str, Any]]] = []
-    for idx, entry in enumerate(items):
-        cx = (idx % per_row) * (tile_w + gx)
-        cy = (idx // per_row) * (tile_h + gy)
-        coords.append((cx, cy, entry))
-    num_rows = (len(items) + per_row - 1) // per_row if items else 0
-    total_h = (num_rows * tile_h + max(0, num_rows - 1) * gy) if num_rows else 0
-    return coords, total_h
-
-
-def draw_matrix_tiles(
-    canvas: Image.Image,
-    ox: int,
-    oy: int,
-    coords: list[tuple[int, int, dict[str, Any]]],
-    counters_map: dict[str, Any],
-) -> None:
-    tile_w, tile_h = 90, 84
-    draw = ImageDraw.Draw(canvas)
-    f_mini = get_font(12, "semibold")
-    f_layer = get_font(12, "bold")
-
-    for rx, ry, entry in coords:
-        x0, y0 = ox + rx, oy + ry
-        x1, y1 = x0 + tile_w, y0 + tile_h
-        cmeta = counters_map[entry["id"]]
-        st = TIER_STYLES[entry.get("tier", "hard")]
-
-        draw.rounded_rectangle((x0, y0, x1, y1), radius=9, fill=st["fill"], outline=st["border"], width=1)
-        draw.rounded_rectangle((x0 + 7, y0 + 4, x1 - 7, y0 + 7), radius=2, fill=st["dot"])
-
-        # Big sprite area inside compact matrix tile (76x50)
-        vis_box = (x0 + 7, y0 + 9, x1 - 7, y0 + 61)
-        is_hud = "Materials-" in cmeta["icon"]
-        paste_counter_visual(canvas, load_sprite(cmeta["icon"]), vis_box, is_hud_tile=is_hud, hud_size=(64, 50))
-
-        layers = entry.get("layers")
-        if layers:
-            lw = int(draw.textlength(layers, font=f_layer))
-            bw = lw + 10
-            bx0 = x1 - bw - 4
-            by0 = y0 + 9
-            draw.rounded_rectangle((bx0, by0, bx0 + bw, by0 + 18), radius=4, fill=(112, 56, 18, 255), outline=PALETTE["accent"], width=1)
-            draw.text((bx0 + 5, by0 + 1), layers, font=f_layer, fill=(255, 242, 224, 255))
-
-        label = MATRIX_MINI_LABELS.get(entry["id"], cmeta["short"])
-        tw = draw.textlength(label, font=f_mini)
-        draw.text((x0 + (tile_w - tw) / 2, y0 + 64), label, font=f_mini, fill=st["text"])
-
-
-def render_quick_matrix(data: dict[str, Any]) -> Path:
-    """Render all 17 threats in one scannable matrix with large sprites and big visual counter tiles."""
-    DISCORD_OUT_DIR.mkdir(parents=True, exist_ok=True)
-    width = 1920
-    margin_x = 32
-    table_w = width - margin_x * 2
-
-    # 380 + 306 + 210 + 210 + 306 + 444 = 1856
-    cols = [
-        ("THREAT WEAPON", 380),
-        ("ARMOR / SHIELDS", 306),
-        ("ANTI-AIR", 210),
-        ("ABSORB / REFLECT", 210),
-        ("SPECIAL", 306),
-        ("KEY CAVEATS", 444),
-    ]
-    assert sum(w for _, w in cols) == table_w
-
-    counters_map = data["counters"]
-    weapons = data["weapons"]
-    categories = data["categories"]
-
-    dummy = Image.new("RGBA", (width, 200))
-    dd = ImageDraw.Draw(dummy)
-
-    f_wname = get_font(18, "bold")
-    f_wsub = get_font(13, "regular")
-    f_note = get_font(16, "regular")
-    f_cat = get_font(17, "bold")
-    f_th = get_font(15, "bold")
-
-    spr_box_w, spr_box_h = 148, 96
-    rendered_blocks: list[tuple[str, list[dict[str, Any]]]] = []
-    for cat in categories:
-        cat_weapons = [w for w in weapons if w["category"] == cat]
-        if not cat_weapons:
-            continue
-        rows_info: list[dict[str, Any]] = []
-        for w in cat_weapons:
-            grp_tiles: dict[str, tuple[list[Any], int]] = {}
-            max_tiles_h = 0
-            for ci, grp in enumerate(GROUP_ORDER, start=1):
-                items = [c for c in w["counters"] if counters_map[c["id"]]["group"] == grp]
-                coords, th = measure_matrix_tiles(items, cols[ci][1])
-                grp_tiles[grp] = (coords, th)
-                if th > max_tiles_h:
-                    max_tiles_h = th
-
-            notes = []
-            for c in w["counters"]:
-                if c.get("note"):
-                    notes.extend(wrap_text(dd, f"• {counters_map[c['id']]['short']}: {c['note']}", f_note, cols[5][1] - 24))
-            notes_h = len(notes) * 21 + 8 if notes else 0
-
-            title_lines = wrap_text(dd, w["name"], f_wname, cols[0][1] - spr_box_w - 30)
-            sub_lines = wrap_text(dd, w["subtitle"], f_wsub, cols[0][1] - spr_box_w - 30) if w.get("subtitle") else []
-            title_h = len(title_lines) * 22 + len(sub_lines) * 17 + 16
-
-            row_h = max(spr_box_h + 18, max_tiles_h + 18, notes_h + 16, title_h)
-            rows_info.append({
-                "weapon": w,
-                "grp_tiles": grp_tiles,
-                "notes": notes,
-                "title_lines": title_lines,
-                "sub_lines": sub_lines,
-                "row_h": row_h,
-            })
-        rendered_blocks.append((cat, rows_info))
-
-    header_h = 128
-    th_h = 44
-    cat_h = 38
-    footer_h = 48
-    body_h = th_h + sum(cat_h + sum(r["row_h"] for r in rows) for _, rows in rendered_blocks)
-    total_h = header_h + 20 + body_h + 24 + footer_h
-
-    canvas = Image.new("RGBA", (width, total_h), PALETTE["bg"])
-    draw_header_bar(
-        canvas,
-        "A Lesson on AEU Counterplay — Part 1 Quick Reference Matrix",
-        "All 17 threats at a glance  •  Large sprites, counters & key caveats",
-        "PART 1 MATRIX",
-        width,
-    )
-    draw = ImageDraw.Draw(canvas)
-
-    ty = header_h + 20
-    draw.rounded_rectangle((margin_x, ty, width - margin_x, ty + th_h), radius=8, fill=(28, 35, 46, 255), outline=PALETTE["border_strong"], width=1)
-    cx = margin_x
-    for col_title, cw in cols:
-        draw.text((cx + 12, ty + 12), col_title, font=f_th, fill=PALETTE["accent"])
-        if cx > margin_x:
-            draw.line((cx, ty + 6, cx, ty + th_h - 6), fill=PALETTE["border"], width=1)
-        cx += cw
-    ty += th_h
-
-    for cat, rows in rendered_blocks:
-        draw.rectangle((margin_x, ty, width - margin_x, ty + cat_h), fill=(25, 31, 40, 255), outline=PALETTE["border"], width=1)
-        draw.rectangle((margin_x, ty, margin_x + 5, ty + cat_h), fill=PALETTE["accent"])
-        draw.text((margin_x + 16, ty + 8), f"{cat.upper()} ({len(rows)})", font=f_cat, fill=PALETTE["text"])
-        ty += cat_h
-
-        for r_idx, info in enumerate(rows):
-            w = info["weapon"]
-            rh = info["row_h"]
-            row_bg = PALETTE["surface"] if r_idx % 2 == 0 else (18, 23, 30, 255)
-            draw.rectangle((margin_x, ty, width - margin_x, ty + rh), fill=row_bg, outline=PALETTE["border"], width=1)
-
-            cx = margin_x
-            for _, cw in cols[:-1]:
-                cx += cw
-                draw.line((cx, ty, cx, ty + rh), fill=PALETTE["border"], width=1)
-
-            # Col 0: Large threat sprite + wrapped title
-            sb_x0 = margin_x + 10
-            sb_y0 = ty + (rh - spr_box_h) // 2
-            draw.rounded_rectangle((sb_x0, sb_y0, sb_x0 + spr_box_w, sb_y0 + spr_box_h), radius=9, fill=PALETTE["surface_sprite"], outline=PALETTE["border"], width=1)
-            spr = fit_image_contain(load_sprite(w["sprite"]), spr_box_w - 14, spr_box_h - 10)
-            canvas.alpha_composite(spr, (sb_x0 + (spr_box_w - spr.width) // 2, sb_y0 + (spr_box_h - spr.height) // 2))
-
-            wt_x = sb_x0 + spr_box_w + 12
-            wt_y = ty + (rh - (len(info["title_lines"]) * 22 + len(info["sub_lines"]) * 17)) // 2
-            for ln in info["title_lines"]:
-                draw.text((wt_x, wt_y), ln, font=f_wname, fill=PALETTE["text"])
-                wt_y += 22
-            for sln in info["sub_lines"]:
-                draw.text((wt_x, wt_y), sln, font=f_wsub, fill=PALETTE["muted"])
-                wt_y += 17
-
-            # Cols 1..4: Visual counter tiles
-            cx = margin_x + cols[0][1]
-            for ci, grp in enumerate(GROUP_ORDER, start=1):
-                cw = cols[ci][1]
-                coords, grp_h = info["grp_tiles"][grp]
-                if coords:
-                    max_rx = max(rx + 90 for rx, _, _ in coords)
-                    start_x = cx + max(8, (cw - max_rx) // 2)
-                    draw_matrix_tiles(canvas, start_x, ty + (rh - grp_h) // 2, coords, counters_map)
-                else:
-                    dash = "—"
-                    dw = draw.textlength(dash, font=f_note)
-                    draw.text((cx + (cw - dw) // 2, ty + (rh - 18) // 2), dash, font=f_note, fill=(75, 85, 99, 255))
-                cx += cw
-
-            # Col 5: Key caveats
-            if info["notes"]:
-                ny = ty + (rh - len(info["notes"]) * 21) // 2
-                for nln in info["notes"]:
-                    draw.text((cx + 12, ny), nln, font=f_note, fill=PALETTE["note_text"])
-                    ny += 21
-            else:
-                draw.text((cx + 16, ty + (rh - 18) // 2), "—", font=f_note, fill=(75, 85, 99, 255))
-
-            ty += rh
-
-    draw_footer_bar(canvas, total_h - footer_h, width)
-    out_path = DISCORD_OUT_DIR / "Part1_Quick_Matrix.png"
-    canvas.save(out_path, "PNG")
+    out_path = DISCORD_OUT_DIR / spec["filename"]
+    im.save(out_path, "PNG")
     return out_path
 
 
@@ -895,7 +518,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     .lg-cond { background: var(--cond-bg); border-color: var(--cond-bd); color: var(--cond-tx); }
     .lg-util { background: var(--util-bg); border-color: var(--util-bd); color: var(--util-tx); }
 
-    /* Showcase full-width horizontal cards */
     .cards-stack {
       padding: 16px 24px 48px;
       display: flex;
@@ -960,11 +582,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       gap: 14px;
       min-width: 0;
     }
-    .tiles-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .tiles-grid { display: flex; flex-wrap: wrap; gap: 12px; }
     .counter-tile {
       position: relative;
       width: 150px;
@@ -996,7 +614,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     .counter-tile.tier-conditional::before { background: var(--cond-bd); }
     .counter-tile.tier-utility { background: var(--util-bg); border-color: var(--util-bd); color: var(--util-tx); }
     .counter-tile.tier-utility::before { background: var(--util-bd); }
-
     .tile-visual {
       width: 124px;
       height: 82px;
@@ -1013,11 +630,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       border-radius: 7px;
       border: 1px solid rgba(160, 185, 215, 0.65);
     }
-    .tile-label {
-      font-size: 0.84rem;
-      font-weight: 600;
-      line-height: 1.25;
-    }
+    .tile-label { font-size: 0.84rem; font-weight: 600; line-height: 1.25; }
     .layer-badge {
       position: absolute;
       top: 10px;
@@ -1043,21 +656,10 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       border-color: #2a6248;
       color: #bbf7d0;
     }
-    .notes-title {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-      opacity: 0.9;
-    }
+    .notes-title { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 4px; opacity: 0.9; }
     .notes-box ul { margin: 0; padding-left: 18px; }
     .notes-box li + li { margin-top: 3px; }
-
-    /* Matrix View with big visual tiles */
-    .matrix-wrap {
-      padding: 16px 24px 48px;
-      overflow-x: auto;
-    }
+    .matrix-wrap { padding: 16px 24px 48px; overflow-x: auto; }
     table {
       width: 100%;
       min-width: 1150px;
@@ -1067,31 +669,10 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       border-radius: var(--radius);
       overflow: hidden;
     }
-    th, td {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      vertical-align: middle;
-      text-align: left;
-    }
-    th {
-      background: var(--surface-2);
-      color: var(--accent);
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-    }
-    tr.cat-row td {
-      background: #1a212b;
-      font-weight: 700;
-      font-size: 0.86rem;
-      color: var(--text);
-      border-left: 4px solid var(--accent);
-    }
-    .tbl-weapon {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 260px;
-    }
+    th, td { padding: 10px 12px; border: 1px solid var(--border); vertical-align: middle; text-align: left; }
+    th { background: var(--surface-2); color: var(--accent); font-size: 0.78rem; letter-spacing: 0.04em; }
+    tr.cat-row td { background: #1a212b; font-weight: 700; font-size: 0.86rem; color: var(--text); border-left: 4px solid var(--accent); }
+    .tbl-weapon { display: flex; align-items: center; gap: 12px; min-width: 260px; }
     .tbl-spr {
       width: 108px;
       height: 68px;
@@ -1106,13 +687,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     }
     .tbl-spr img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .mini-tiles { display: flex; flex-wrap: wrap; gap: 7px; }
-    .counter-tile.mini {
-      width: 84px;
-      padding: 8px 5px 6px;
-      gap: 4px;
-      border-width: 1.5px;
-      border-radius: 8px;
-    }
+    .counter-tile.mini { width: 84px; padding: 8px 5px 6px; gap: 4px; border-width: 1.5px; border-radius: 8px; }
     .counter-tile.mini::before { left: 6px; right: 6px; height: 3px; top: 3px; }
     .counter-tile.mini .tile-visual { width: 70px; height: 48px; margin-top: 2px; }
     .counter-tile.mini .tile-visual.hud-tile img { width: 58px; height: 46px; border-radius: 5px; }
@@ -1120,16 +695,9 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     .counter-tile.mini .layer-badge { top: 6px; right: 4px; padding: 1px 5px; font-size: 0.65rem; }
     .tbl-notes { margin: 0; padding-left: 16px; font-size: 0.85rem; color: #fde6a8; }
     .empty-state { padding: 48px 16px; text-align: center; color: var(--muted); }
-
     @media (max-width: 780px) {
       .showcase-card { flex-direction: column; }
-      .threat-stage {
-        width: 100%;
-        padding-right: 0;
-        padding-bottom: 14px;
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-      }
+      .threat-stage { width: 100%; padding-right: 0; padding-bottom: 14px; border-right: 0; border-bottom: 1px solid var(--border); }
       .counter-tile { width: calc(50% - 6px); }
     }
   </style>
@@ -1148,7 +716,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         </nav>
       </div>
       <div class="discord-strip">
-        <strong>Discord Cheat-Sheet PNGs:</strong>
+        <strong>Discord Flowchart PNGs (2560&times;1440):</strong>
         __DISCORD_LINKS__
       </div>
     </div>
@@ -1167,7 +735,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
           </label>
           <div class="toggle-group" aria-label="View mode">
             <button type="button" class="active" data-view="cards">Card View</button>
-            <button type="button" class="active-off" data-view="matrix">Matrix View</button>
+            <button type="button" data-view="matrix">Matrix View</button>
           </div>
         </div>
       </div>
@@ -1192,13 +760,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     const GROUP_ORDER = ["armor", "aa", "reflect", "special"];
     const GROUP_IDX = Object.fromEntries(GROUP_ORDER.map((g, i) => [g, i]));
 
-    const state = {
-      view: "cards",
-      category: "All",
-      counterId: "all",
-      query: "",
-    };
-
+    const state = { view: "cards", category: "All", counterId: "all", query: "" };
     const els = {
       search: document.getElementById("search"),
       counterSelect: document.getElementById("counterSelect"),
@@ -1210,9 +772,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
 
     function populateCounterSelect() {
       const counts = {};
-      for (const w of GUIDE.weapons) {
-        for (const c of w.counters) counts[c.id] = (counts[c.id] || 0) + 1;
-      }
+      for (const w of GUIDE.weapons) for (const c of w.counters) counts[c.id] = (counts[c.id] || 0) + 1;
       els.counterSelect.innerHTML = "";
       const allOpt = document.createElement("option");
       allOpt.value = "all";
@@ -1237,11 +797,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         btn.type = "button";
         btn.className = "pill" + (state.category === cat ? " active" : "");
         btn.textContent = `${cat} (${counts[cat] || 0})`;
-        btn.addEventListener("click", () => {
-          state.category = cat;
-          renderPills();
-          render();
-        });
+        btn.addEventListener("click", () => { state.category = cat; renderPills(); render(); });
         els.pills.appendChild(btn);
       }
     }
@@ -1261,11 +817,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     function sortByGroup(counters) {
-      return [...counters].sort((a, b) => {
-        const ga = GROUP_IDX[GUIDE.counters[a.id].group] ?? 99;
-        const gb = GROUP_IDX[GUIDE.counters[b.id].group] ?? 99;
-        return ga - gb;
-      });
+      return [...counters].sort((a, b) => (GROUP_IDX[GUIDE.counters[a.id].group] ?? 99) - (GROUP_IDX[GUIDE.counters[b.id].group] ?? 99));
     }
 
     function makeTile(c, mini) {
@@ -1279,7 +831,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         els.counterSelect.value = state.counterId;
         render();
       });
-
       const vis = document.createElement("div");
       vis.className = "tile-visual" + (cm.isHudTile ? " hud-tile" : "");
       const img = document.createElement("img");
@@ -1287,14 +838,12 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       img.alt = cm.name;
       vis.appendChild(img);
       tile.appendChild(vis);
-
       if (c.layers) {
         const lb = document.createElement("span");
         lb.className = "layer-badge";
         lb.textContent = c.layers;
         tile.appendChild(lb);
       }
-
       const lbl = document.createElement("span");
       lbl.className = "tile-label";
       lbl.textContent = mini ? (cm.miniLabel || cm.short) : cm.name;
@@ -1308,7 +857,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       for (const w of list) {
         const card = document.createElement("article");
         card.className = "showcase-card";
-
         const left = document.createElement("div");
         left.className = "threat-stage";
         const ped = document.createElement("div");
@@ -1318,7 +866,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         simg.alt = w.name;
         ped.appendChild(simg);
         left.appendChild(ped);
-
         const h2 = document.createElement("h2");
         h2.className = "card-title";
         h2.textContent = w.name;
@@ -1347,7 +894,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         tgrid.className = "tiles-grid";
         for (const c of sortByGroup(w.counters)) tgrid.appendChild(makeTile(c, false));
         right.appendChild(tgrid);
-
         const noted = w.counters.filter((c) => c.note);
         if (noted.length) {
           const allHard = noted.every((c) => c.tier === "hard");
@@ -1375,20 +921,8 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       const wrap = document.createElement("div");
       wrap.className = "matrix-wrap";
       const table = document.createElement("table");
-      table.innerHTML = `
-        <thead>
-          <tr>
-            <th>THREAT WEAPON</th>
-            <th>ARMOR / SHIELDS</th>
-            <th>ANTI-AIR</th>
-            <th>ABSORB / REFLECT</th>
-            <th>SPECIAL</th>
-            <th>KEY CAVEATS</th>
-          </tr>
-        </thead>
-      `;
+      table.innerHTML = `<thead><tr><th>THREAT WEAPON</th><th>ARMOR / SHIELDS</th><th>ANTI-AIR</th><th>ABSORB / REFLECT</th><th>SPECIAL</th><th>KEY CAVEATS</th></tr></thead>`;
       const tbody = document.createElement("tbody");
-
       for (const cat of GUIDE.categories) {
         const catItems = list.filter((w) => w.category === cat);
         if (!catItems.length) continue;
@@ -1399,7 +933,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         ctd.textContent = `${cat.toUpperCase()} (${catItems.length})`;
         catRow.appendChild(ctd);
         tbody.appendChild(catRow);
-
         for (const w of catItems) {
           const tr = document.createElement("tr");
           const td0 = document.createElement("td");
@@ -1425,7 +958,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
           tw.append(sbox, nm);
           td0.appendChild(tw);
           tr.appendChild(td0);
-
           for (const grp of GROUP_ORDER) {
             const td = document.createElement("td");
             const items = w.counters.filter((c) => GUIDE.counters[c.id].group === grp);
@@ -1440,7 +972,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
             }
             tr.appendChild(td);
           }
-
           const tdNotes = document.createElement("td");
           const noted = w.counters.filter((c) => c.note);
           if (noted.length) {
@@ -1460,7 +991,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
           tbody.appendChild(tr);
         }
       }
-
       table.appendChild(tbody);
       wrap.appendChild(table);
       els.content.appendChild(wrap);
@@ -1482,16 +1012,8 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       else renderMatrix(list);
     }
 
-    els.search.addEventListener("input", (e) => {
-      state.query = e.target.value;
-      render();
-    });
-
-    els.counterSelect.addEventListener("change", (e) => {
-      state.counterId = e.target.value;
-      render();
-    });
-
+    els.search.addEventListener("input", (e) => { state.query = e.target.value; render(); });
+    els.counterSelect.addEventListener("change", (e) => { state.counterId = e.target.value; render(); });
     els.viewButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         state.view = btn.dataset.view;
@@ -1499,12 +1021,8 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         render();
       });
     });
-
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== els.search) {
-        e.preventDefault();
-        els.search.focus();
-      }
+      if (e.key === "/" && document.activeElement !== els.search) { e.preventDefault(); els.search.focus(); }
     });
 
     populateCounterSelect();
@@ -1516,7 +1034,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
 """
 
 
-def build_web_guide(data: dict[str, Any], discord_paths: list[Path]) -> Path:
+def build_web_guide(data: dict[str, Any], discord_entries: list[tuple[str, Path]]) -> Path:
     web_data = {
         "meta": data["meta"],
         "categories": data["categories"],
@@ -1537,17 +1055,9 @@ def build_web_guide(data: dict[str, Any], discord_paths: list[Path]) -> Path:
         })
 
     dl_links = []
-    label_map = {
-        "Part1_Quick_Matrix.png": "Quick Matrix",
-        "Part1_Sheet1_Beams_and_Snipers.png": "Sheet 1: Beams & Snipers",
-        "Part1_Sheet2_Kinetics_and_Rapid_Fire.png": "Sheet 2: Kinetics & Rapid Fire",
-        "Part1_Sheet3_Artillery_and_Warheads.png": "Sheet 3: Artillery & Warheads",
-        "Part1_Sheet4_Aircraft_and_Orbital.png": "Sheet 4: Aircraft & Orbital",
-    }
-    for dp in discord_paths:
+    for lbl, dp in discord_entries:
         rel = dp.relative_to(ROOT_DIR).as_posix()
         href = encode_rel_url(rel, prefix="../")
-        lbl = label_map.get(dp.name, dp.stem)
         dl_links.append(f'<a class="dl-pill" href="{href}" download="{dp.name}">{lbl}</a>')
 
     guide_json = json.dumps(web_data, ensure_ascii=False).replace("</", "<\\/")
@@ -1566,18 +1076,16 @@ def build_web_guide(data: dict[str, Any], discord_paths: list[Path]) -> Path:
 
 def main() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    discord_paths: list[Path] = []
+    weapons_by_id = {w["id"]: w for w in data["weapons"]}
+    counters_map = data["counters"]
 
-    matrix_path = render_quick_matrix(data)
-    discord_paths.append(matrix_path)
-    print(f"Rendered: {matrix_path} ({Image.open(matrix_path).size})")
-
-    for fname, title, cat_name in SHEET_SPECS:
-        p = render_category_sheet(fname, title, cat_name, data)
-        discord_paths.append(p)
+    discord_entries: list[tuple[str, Path]] = []
+    for spec in DENSE_PAGES:
+        p = render_dense_page(spec, weapons_by_id, counters_map)
+        discord_entries.append((spec["label"], p))
         print(f"Rendered: {p} ({Image.open(p).size})")
 
-    web_path = build_web_guide(data, discord_paths)
+    web_path = build_web_guide(data, discord_entries)
     print(f"Generated web guide: {web_path}")
 
 

@@ -8,13 +8,10 @@ Clean, full-resolution transparent PNG sprites for **Forts** mods (**Alex Extra 
 
 ### [A Lesson on AEU Counterplay — Part 1](https://fenonen.github.io/Forts-RTS-Alex-Extra-Guides/guides/counterplay.html)
 - **Interactive Web Guide:** [`guides/counterplay.html`](guides/counterplay.html) — switch between **Card View** and **Matrix View**, search by threat/caveat, and reverse-filter by any counter (*e.g. "What does Energy Absorber stop?"*).
-- **Discord Cheat-Sheet PNGs** ([`guides/discord/`](guides/discord)):
-  - [`Part1_Quick_Matrix.png`](guides/discord/Part1_Quick_Matrix.png) — all 17 threats in one scannable reference table
-  - [`Part1_Sheet1_Beams_and_Snipers.png`](guides/discord/Part1_Sheet1_Beams_and_Snipers.png) — Beams & Snipers
-  - [`Part1_Sheet2_Kinetics_and_Rapid_Fire.png`](guides/discord/Part1_Sheet2_Kinetics_and_Rapid_Fire.png) — Kinetics & Rapid Fire
-  - [`Part1_Sheet3_Artillery_and_Warheads.png`](guides/discord/Part1_Sheet3_Artillery_and_Warheads.png) — Artillery & Warheads
-  - [`Part1_Sheet4_Aircraft_and_Orbital.png`](guides/discord/Part1_Sheet4_Aircraft_and_Orbital.png) — Aircraft & Orbital
-- **Data-Driven Authoring:** Edit [`guides/counterplay.json`](guides/counterplay.json) and run `python build_guides.py` to regenerate both the web guide and all 5 Discord PNG sheets automatically.
+- **Discord Flowchart PNGs** ([`guides/discord/`](guides/discord), `2560x1440` boxless dense layout):
+  - [`Part1_Page1.png`](guides/discord/Part1_Page1.png) — Beams, Sniper, Kinetics, Rapid Fire, Rocket & Metal Mower (11 weapons)
+  - [`Part1_Page2.png`](guides/discord/Part1_Page2.png) — Nuclear EMP Warhead, Nuclear Howitzer, 162mm APHE Deckgun, Nighthawk (B61), Orbital Tractor & Orbital BFG9000 (6 weapons)
+- **Data-Driven Authoring:** Edit [`guides/counterplay.json`](guides/counterplay.json) and run `python build_guides.py` to regenerate both the 2-image Discord flowchart PNGs and the interactive web guide automatically.
 
 ## Included Sprites (**142 PNGs**)
 
