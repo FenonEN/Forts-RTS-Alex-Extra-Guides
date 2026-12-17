@@ -86,8 +86,14 @@
       "icon": "Weapon Sprites/Extracted From Ingame/Smoke Bomb MkII.png"
     },
     "magna_drop": {
-      "name": "Magna Drop / Magnet Launcher",
+      "name": "Magna Drop",
       "short": "Magna Drop",
+      "group": "special",
+      "icon": "Weapon Sprites/Extracted From Ingame/Magnabeam MkV.png"
+    },
+    "magnet_launcher": {
+      "name": "Magnet Launcher",
+      "short": "Magnet Launcher",
       "group": "special",
       "icon": "Weapon Sprites/Extracted From Ingame/Magnet Launcher.png"
     }
@@ -259,7 +265,7 @@
         { "id": "energy_absorber", "tier": "hard" },
         { "id": "return_to_sender", "tier": "hard" },
         { "id": "instant_bracing", "tier": "conditional", "note": "Perfect tanking requires five 3-long boxes of horizontal distance from center of explosion" },
-        { "id": "magna_drop", "tier": "utility", "note": "Magnet Launcher affects enemy howitzers" }
+        { "id": "magnet_launcher", "tier": "utility", "note": "Magnet Launcher affects enemy howitzers" }
       ]
     },
     {

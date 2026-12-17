@@ -77,6 +77,7 @@ MATRIX_MINI_LABELS = {
     "decoy_ammo": "Decoy Ammo",
     "smoke_return": "Smoke Return",
     "magna_drop": "Magna Drop",
+    "magnet_launcher": "Magnet L.",
 }
 
 
