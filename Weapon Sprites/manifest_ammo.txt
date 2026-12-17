@@ -1,0 +1,19 @@
+Forts AEU & Super Weapons Ammunition Sprite Output (pose=flat)
+Total ammo devices: 15 | COMPLETE: 7 | MISSING_DLC_BASE: 8 | ERROR: 0
+Columns: STATUS | MOD | SAVENAME | DISPLAY_NAME | OUTPUT_FILE | NOTES
+--------------------------------------------------------------------------------------------------------------
+MISSING_DLC_BASE | SW | ammo_thunderboltSW | Thunderbolt II (AGM65) Ammunition | - | missing=['thunderbolt_runway-base', 'SWdecal']
+MISSING_DLC_BASE | SW | ammo_nighthawkSW | Nighthawk (B61) Ammunition | - | aim=0deg | missing_dlc_sprites=['nighthawk_runway-base']
+COMPLETE | SW | ammo_orbitalSW | Orbital BFG9000 Ammunition | AEU Super Weapons\Ammunition\Orbital BFG9000 Ammunition.png | 255x161
+MISSING_DLC_BASE | AEU | ammo_decoy_emp | EMP Decoy Ammunition | - | aim=0deg | missing_dlc_sprites=['decoy-base']
+COMPLETE | AEU | ammo_shield_toy | Deployable Shield | Alex Extra Upgrades\Ammunition\Deployable Shield.png | 249x159
+COMPLETE | AEU | ammo_vacuum_toy | Vacuum Toy | Alex Extra Upgrades\Ammunition\Vacuum Toy.png | 249x159
+MISSING_DLC_BASE | AEU | ammo_boosted_control | Boosted Control Ammunition | - | missing_dofiles=['mods/dlc2_ammo_control/devices/ammo_control.lua']
+COMPLETE | AEU | ammo_resources_delivery_object | Resources Delivery Object | Alex Extra Upgrades\Ammunition\Resources Delivery Object.png | 230x167
+COMPLETE | AEU | ammo_barrel_surprise | Barrel Surprise | Alex Extra Upgrades\Ammunition\Barrel Surprise.png | 233x203
+MISSING_DLC_BASE | AEU | ammo_thunderboltII | Thunderbolt II (GAU-8) Ammunition | - | aim=0deg | missing_dlc_sprites=['thunderbolt_runway-base']
+MISSING_DLC_BASE | AEU | ammo_thunderboltIII | Thunderbolt II (H70) Ammunition | - | aim=0deg | missing_dlc_sprites=['thunderbolt_runway-base']
+MISSING_DLC_BASE | AEU | ammo_nighthawkII | Nighthawk (High Explosive Paveway) Ammunition | - | missing=['nighthawk_runway-base', 'runway_greenupgrade_decal']
+MISSING_DLC_BASE | AEU | ammo_nighthawkIII | Nighthawk (Submunitions Paveway) Ammunition | - | missing=['nighthawk_runway-base', 'runway_blueupgrade_decal']
+COMPLETE | AEU | ammo_orbital_firebeam | Orbital Firebeam Ammunition | Alex Extra Upgrades\Ammunition\Orbital Firebeam Ammunition.png | 255x161
+COMPLETE | AEU | ammo_orbital_strike | Orbital Tractor Ammunition | Alex Extra Upgrades\Ammunition\Orbital Tractor Ammunition.png | 255x161

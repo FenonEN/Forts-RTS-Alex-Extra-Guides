@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# Raw 1920x1080 Black/White capture pairs (22+ MB intermediate inputs)
+Ingame Screenshots/
+
+# Incomplete renders missing encrypted DLC base sprites (use Extracted From Ingame/ instead)
+Weapon Sprites/Partial (Missing Encrypted DLC Base)/

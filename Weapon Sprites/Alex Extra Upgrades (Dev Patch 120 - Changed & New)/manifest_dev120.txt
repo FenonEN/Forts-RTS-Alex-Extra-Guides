@@ -1,0 +1,100 @@
+Forts AEU Dev Patch 120 Diff Output (pose=idle)
+Total DEV weapons: 95 | NEW: 2 | CHANGED: 31 | UNCHANGED: 34 | SKIPPED_NO_ROOT: 28 | ERROR: 0
+Borderline unchanged count: 2
+Columns: DIFF | STATUS | SAVENAME | DISPLAY_NAME | OUTPUT_FILE | DIFF_STATS | NOTES
+------------------------------------------------------------------------------------------------------------------------
+UNCHANGED | COMPLETE | machineguni | Automatic 15/15 Machinegun | - | fg=15583 gt100=59 gt60=112 (0.72%) mean=6.41 | aim=0deg
+UNCHANGED | COMPLETE | machinegunii | Automatic 48/48 Heavy Machinegun | - | fg=15769 gt100=10 gt60=126 (0.80%) mean=6.66 | aim=0deg
+CHANGED | COMPLETE | atmissilei | 25mm Anti-Missile Cannon | 25mm Anti-Missile Cannon.png | size 368x165 -> 369x175 | aim=0deg
+UNCHANGED | COMPLETE | miniguniii | Superminigun | - | fg=27838 gt100=0 gt60=10 (0.04%) mean=4.12 | aim=0deg
+UNCHANGED | COMPLETE | minigunflak | Fragminigun | - | fg=27838 gt100=0 gt60=16 (0.06%) mean=4.33 | aim=0deg
+UNCHANGED | COMPLETE | apsniperi | Barret | - | fg=30556 gt100=6 gt60=59 (0.19%) mean=5.12 | aim=0deg
+UNCHANGED | COMPLETE | apsniperii | Barret MkII | - | fg=31526 gt100=6 gt60=71 (0.23%) mean=5.35 | aim=0deg
+UNCHANGED | COMPLETE | apsniperiii | Barret MkIII | - | fg=32059 gt100=33 gt60=217 (0.68%) mean=6.13 | aim=0deg
+CHANGED | COMPLETE | earappsniper | IT (Incendiary Tracer) Barret | IT (Incendiary Tracer) Barret.png | size 425x225 -> 410x225 | aim=0deg | renamed_from='IT Barret'
+CHANGED | COMPLETE | rappersniper | R.A.P.P.E.R (Rigid Armour Piercing Polished Exterminator Rifle) | R.A.P.P.E.R (Rigid Armour Piercing Polished Exterminator Rifle).png | size 459x225 -> 429x225 | aim=0deg | renamed_from='R.A.P.P.E.R (Rigid Amour Piercing Polished Exterminator Rifle)'
+CHANGED | COMPLETE | mortari | 80mm Mortar | 80mm Mortar.png | fg=26358 gt100=1335 gt60=1883 (7.14%) mean=19.55 | aim=65deg
+CHANGED | COMPLETE | mortarii | 120mm Mortar | 120mm Mortar.png | fg=26553 gt100=1738 gt60=2826 (10.64%) mean=24.97 | aim=65deg | renamed_from='80mm Mortar MkII'
+CHANGED | COMPLETE | mortariii | 120mm API (Armour Piercing Incendiary) Mortar | 120mm API (Armour Piercing Incendiary) Mortar.png | fg=26873 gt100=1887 gt60=2742 (10.20%) mean=24.15 | aim=65deg | renamed_from='Supermortar'
+CHANGED | COMPLETE | automortar | Automortar | Automortar.png | fg=28258 gt100=4548 gt60=6010 (21.27%) mean=46.29 | aim=65deg
+CHANGED | COMPLETE | shotmortar | Sprayer | Sprayer.png | size 252x264 -> 252x241 | aim=65deg
+CHANGED | COMPLETE | rapidnuke | Fast Warhead | Fast Warhead.png | size 342x402 -> 342x398 | aim=90deg
+CHANGED | COMPLETE | rapidnukeinv | Fast Warhead | Inverted\Fast Warhead (Inverted).png | size 342x402 -> 342x398 | aim=270deg
+CHANGED | COMPLETE | flaknuke | Cluster Warhead | Cluster Warhead.png | size 342x402 -> 342x398 | aim=90deg
+CHANGED | COMPLETE | flaknukeinv | Cluster Warhead | Inverted\Cluster Warhead (Inverted).png | size 342x402 -> 342x398 | aim=270deg
+CHANGED | COMPLETE | empnuke | EMP Warhead | EMP Warhead.png | size 342x402 -> 342x398 | aim=90deg
+CHANGED | COMPLETE | empnukeinv | EMP Warhead | Inverted\EMP Warhead (Inverted).png | size 342x402 -> 342x398 | aim=270deg
+CHANGED | COMPLETE | eplnuke | Implosive Warhead | Implosive Warhead.png | size 342x402 -> 342x398 | aim=90deg
+CHANGED | COMPLETE | eplnukeinv | Implosive Warhead | Inverted\Implosive Warhead (Inverted).png | size 342x402 -> 342x398 | aim=270deg
+CHANGED | COMPLETE | h2nuke | Nuclear EMP Warhead | Nuclear EMP Warhead.png | size 342x402 -> 342x398 | aim=90deg | renamed_from='Semi Nuclear/EMP Warhead'
+CHANGED | COMPLETE | h2nukeinv | Nuclear EMP Warhead | Inverted\Nuclear EMP Warhead (Inverted).png | size 342x402 -> 342x398 | aim=270deg | renamed_from='Semi Nuclear/EMP Warhead'
+NEW | COMPLETE | fireworknuke | Firework Warhead | Firework Warhead.png | new weapon (342x398) | aim=90deg
+NEW | COMPLETE | fireworknukeinv | Firework Warhead | Inverted\Firework Warhead (Inverted).png | new weapon (342x398) | aim=270deg
+UNCHANGED | COMPLETE | cannoni | Cannon MkII | - | fg=66495 gt100=68 gt60=196 (0.29%) mean=3.88 | aim=0deg
+CHANGED | COMPLETE | cannonii | AP (Amour Piercing) Cannon | AP (Amour Piercing) Cannon.png | size 521x240 -> 539x240 | aim=0deg | renamed_from='Cannon MkIII'
+CHANGED | COMPLETE | cannoniii | HEPF (High Explosive Proximity Fuse) Cannon | HEPF (High Explosive Proximity Fuse) Cannon.png | size 521x240 -> 564x240 | aim=0deg | renamed_from='Cannon MkIV'
+CHANGED | COMPLETE | cannoniiii | Cannon MkV | Cannon MkV.png | size 531x240 -> 585x249 | aim=0deg
+CHANGED | COMPLETE | cannonvertical | 85mm Artillery Cannon | 85mm Artillery Cannon.png | size 299x552 -> 328x607 | aim=63.5deg
+UNCHANGED | COMPLETE | laseri | Concentrated Laser | - | fg=40065 gt100=26 gt60=182 (0.45%) mean=4.61 | aim=0deg
+UNCHANGED | COMPLETE | laserii | Concentrated Laser MkII | - | fg=40065 gt100=26 gt60=182 (0.45%) mean=4.60 | aim=0deg
+UNCHANGED | COMPLETE | laseriii | Concentrated Laser MkIII | - | fg=40066 gt100=17 gt60=192 (0.48%) mean=4.61 | aim=0deg
+UNCHANGED | COMPLETE | laseriiii | Hydraconcentrated Laser | - | fg=40489 gt100=52 gt60=315 (0.78%) mean=4.91 | aim=0deg
+UNCHANGED | COMPLETE | beamoneshot | Ultraconcentrated Laser | - | fg=39082 gt100=124 gt60=667 (1.71%) mean=8.72 | aim=0deg
+UNCHANGED | COMPLETE | shotguni | Armour Piercing Shotgun | - | fg=49741 gt100=5 gt60=67 (0.13%) mean=2.69 | aim=0deg
+UNCHANGED | COMPLETE | flakshotgun | Automatic Frag Shotgun | - | fg=50356 gt100=5 gt60=70 (0.14%) mean=2.70 | aim=0deg
+UNCHANGED | COMPLETE | flakshotgunii | Automatic Frag-Frag Shotgun | - | fg=50711 gt100=5 gt60=74 (0.15%) mean=2.84 | aim=0deg
+CHANGED | COMPLETE | shotguniii | Autoloaded Shotgun | Autoloaded Shotgun.png | size 316x318 -> 319x318 | aim=0deg | renamed_from='Ultrashot Gun'
+CHANGED | COMPLETE | shotgunu | Huge Caliber Shotgun | Huge Caliber Shotgun.png | size 316x318 -> 333x318 | aim=0deg
+UNCHANGED | COMPLETE | rocketi | Rocket Launcher MkII | - | fg=51506 gt100=8 gt60=94 (0.18%) mean=2.33 | aim=0deg
+UNCHANGED | COMPLETE | rocketii | Armored Rocket Launcher | - | fg=51506 gt100=8 gt60=98 (0.19%) mean=2.40 | aim=0deg | renamed_from='Rocket Launcher MkIII'
+UNCHANGED | COMPLETE | rocketemped | High Explosive EMP Rocket Launcher | - | fg=51506 gt100=8 gt60=98 (0.19%) mean=2.45 | aim=0deg
+CHANGED | COMPLETE | rocketiii | High Impact Rocket Launcher | High Impact Rocket Launcher.png | size 261x298 -> 287x316 | aim=0deg
+UNCHANGED | COMPLETE | sberocket | Nuclear Impulsive Rocket Launcher | - | fg=71786 gt100=29 gt60=83 (0.12%) mean=1.89 | aim=0deg | renamed_from='Semi Nuclear/Impulsive Rocket Launcher'
+CHANGED | COMPLETE | cannon20mmi | 20mm Cannon Extended Cap | 20mm Cannon Extended Cap.png | fg=59850 gt100=6891 gt60=10735 (17.94%) mean=31.45 | aim=0deg | renamed_from='20mm Extended Cap'
+CHANGED | COMPLETE | cannon20mmii | 20mm Preloaded Cannon | 20mm Preloaded Cannon.png | fg=59838 gt100=5806 gt60=9835 (16.44%) mean=28.43 | aim=0deg | renamed_from='20mm Extended Cap MkII'
+CHANGED | COMPLETE | cannon20mmiii | 30mm Pintashot Cannon | 30mm Pintashot Cannon.png | size 475x290 -> 563x294 | aim=0deg | renamed_from='20mm Extended Cap MkIII'
+CHANGED | COMPLETE | cannon20mmiiii | 20mm Gatling | 20mm Gatling.png | size 475x291 -> 486x305 | aim=0deg | renamed_from='20mm Extended cap MkIV'
+CHANGED | COMPLETE | cannon20mmoneshot | 100mm HE | 100mm HE.png | size 649x232 -> 653x232 | aim=0deg
+UNCHANGED | COMPLETE | firebeami | Longerfire Beam | - | fg=44310 gt100=20 gt60=163 (0.37%) mean=3.75 | aim=0deg
+UNCHANGED | COMPLETE | firebeamii | Longuerfire Beam MkII | - | fg=44708 gt100=19 gt60=162 (0.36%) mean=4.97 | aim=0deg
+UNCHANGED | COMPLETE | firebeamiii | Fastfire Beam | - | fg=44880 gt100=19 gt60=164 (0.37%) mean=5.15 | aim=0deg
+UNCHANGED | COMPLETE | shockbeam | Splash Beam | - | fg=45133 gt100=19 gt60=182 (0.40%) mean=4.81 | aim=0deg
+UNCHANGED | COMPLETE | firebeamiiii | Ultrafire Beam | - | fg=45133 gt100=70 gt60=290 (0.64%) mean=5.57 | aim=0deg
+SKIPPED_NO_ROOT | smokebombi | Incendiary Smoke Bombs | - | missing_dofiles=['mods/dlc_smokebomb_skirmish/weapons/smokebomb2.lua']
+SKIPPED_NO_ROOT | smokebombii | Acid Smoke Bombs | - | missing_dofiles=['mods/dlc_smokebomb_skirmish/weapons/smokebomb2.lua']
+SKIPPED_NO_ROOT | flashbang | Flashbang | - | missing_dofiles=['mods/dlc_smokebomb_skirmish/weapons/smokebomb2.lua']
+SKIPPED_NO_ROOT | smokebombiii | EMP Smoke Bombs | - | missing_dofiles=['mods/dlc_smokebomb_skirmish/weapons/smokebomb2.lua']
+SKIPPED_NO_ROOT | grenadelauntcher | Explosive Grenades | - | missing_dofiles=['mods/dlc_smokebomb_skirmish/weapons/smokebomb2.lua']
+SKIPPED_NO_ROOT | harpooni | Harpoon MkII | - | missing_dofiles=['mods/dlc_harpoon/weapons/harpoon.lua']
+SKIPPED_NO_ROOT | buzzsawi | Buzzsaw MkII | - | missing_dofiles=['mods/dlc1_weapons/weapons/buzzsaw.lua']
+SKIPPED_NO_ROOT | buzzsawii | AP (Amour Piercing) Buzzsaw | - | missing_dofiles=['mods/dlc1_weapons/weapons/buzzsaw.lua']
+SKIPPED_NO_ROOT | buzzsawiii | Autoloaded Buzzsaw | - | missing_dofiles=['mods/dlc1_weapons/weapons/buzzsaw.lua']
+SKIPPED_NO_ROOT | buzzsawiiii | Autoloaded Single Shot Buzzsaw | - | missing_dofiles=['mods/dlc1_weapons/weapons/buzzsaw.lua']
+SKIPPED_NO_ROOT | buzzsawmetal | Metal Mower | - | missing_dofiles=['mods/dlc1_weapons/weapons/buzzsaw.lua']
+SKIPPED_NO_ROOT | kaotikbuzzsaw | Metal Shredder | - | missing_dofiles=['mods/dlc1_weapons/weapons/buzzsaw.lua']
+SKIPPED_NO_ROOT | howitzeri | Howitzer MkII | - | missing_dofiles=['mods/dlc1_weapons/weapons/howitzer.lua']
+SKIPPED_NO_ROOT | howitzerii | Incendiary Howitzer | - | missing_dofiles=['mods/dlc1_weapons/weapons/howitzer.lua']
+SKIPPED_NO_ROOT | howitzeriii | Frag Howitzer | - | missing_dofiles=['mods/dlc1_weapons/weapons/howitzer.lua']
+SKIPPED_NO_ROOT | howitzeriiii | Submunitions Incendiary Howitzer | - | missing_dofiles=['mods/dlc1_weapons/weapons/howitzer.lua']
+SKIPPED_NO_ROOT | howitzermag | Magnetic Loaded Howitzer | - | missing_dofiles=['mods/dlc1_weapons/weapons/howitzer.lua']
+UNCHANGED | PARTIAL | magnabeami | Magnabeam MkII | - | fg=26004 gt100=20 gt60=139 (0.53%) mean=6.52 | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reload']
+UNCHANGED | PARTIAL | magnabeamii | Magnabeam MkIII | - | fg=26004 gt100=23 gt60=224 (0.86%) mean=6.90 | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reload']
+UNCHANGED | PARTIAL | magnabeamiii | Magnabeam MkIV | - | fg=26004 gt100=24 gt60=239 (0.92%) mean=7.30 | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reload']
+UNCHANGED | PARTIAL | magnabeamiiii | Magnabeam MkV | - | fg=26219 gt100=24 gt60=273 (1.04%) mean=7.59 | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reload']
+UNCHANGED | PARTIAL | magnabeamiiiii | Magnet Launcher | - | fg=26219 gt100=88 gt60=469 (1.79%) mean=7.86 | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reload']
+SKIPPED_NO_ROOT | domeii | Energy Dome MkII | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | domeiii | Duplicated Energy Dome | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | domeiiii | Tripartite Energy Dome | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | domeiiiii | Preloaded Energy Dome | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | domeiiiiii | Energy Sphere | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | domeiiiiiii | Energy Absorber | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | subrapidnuke | Fast Warhead | - | missing_dofiles=['mods/dlc2/weapons/sublauncher.lua']
+SKIPPED_NO_ROOT | subflaknuke | Cluster Warhead | - | missing_dofiles=['mods/dlc2/weapons/sublauncher.lua']
+SKIPPED_NO_ROOT | subempnuke | EMP Warhead | - | missing_dofiles=['mods/dlc2/weapons/sublauncher.lua']
+SKIPPED_NO_ROOT | subeplnuke | Implosive Warhead | - | missing_dofiles=['mods/dlc2/weapons/sublauncher.lua']
+SKIPPED_NO_ROOT | subh2nuke | Nuclear EMP Warhead | - | missing_dofiles=['mods/dlc2/weapons/sublauncher.lua']
+UNCHANGED | COMPLETE | turret4i | Deckgun - 4 Barrels | - | fg=199977 gt100=11 gt60=71 (0.04%) mean=3.52 | aim=0deg
+UNCHANGED | COMPLETE | turret5i | Deckgun - 5 Barrels | - | fg=200125 gt100=3 gt60=94 (0.05%) mean=3.78 | aim=0deg
+UNCHANGED | COMPLETE | turret4_focusi | Deckgun - 4 Barrels Focused | - | fg=189339 gt100=1 gt60=50 (0.03%) mean=3.48 | aim=0deg
+CHANGED | COMPLETE | turret5_focusi | Deckgun - 5 Barrels Focused | Deckgun - 5 Barrels Focused.png | fg=196282 gt100=7936 gt60=15530 (7.91%) mean=16.15 | aim=0deg
+UNCHANGED | COMPLETE | Heshturret | 183mm Deckgun | - | fg=199842 gt100=45 gt60=225 (0.11%) mean=3.82 | aim=0deg

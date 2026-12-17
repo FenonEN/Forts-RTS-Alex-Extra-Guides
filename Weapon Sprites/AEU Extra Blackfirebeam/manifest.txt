@@ -1,0 +1,7 @@
+Forts Extra Mod Sprite Output: AEU Extra Blackfirebeam (pose=idle)
+Total weapons: 3 | COMPLETE: 3 | PARTIAL: 0 | SKIPPED_NO_ROOT: 0 | ERROR: 0
+Columns: STATUS | SAVENAME | DISPLAY_NAME | OUTPUT_FILE | NOTES
+--------------------------------------------------------------------------------------------------------------
+COMPLETE | blackbeam | Black Weapon Beam | Black Weapon Beam.png | aim=0deg
+COMPLETE | makelast | Energy Gathering Impact | Energy Gathering Impact.png | aim=0deg
+COMPLETE | cannon_up | Test Weapon | Test Weapon.png | aim=0deg

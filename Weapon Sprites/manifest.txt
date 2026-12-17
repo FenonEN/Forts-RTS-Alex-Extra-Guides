@@ -1,0 +1,105 @@
+Forts Weapon Sprite Constructor Output (pose=idle)
+Total weapons: 101 | COMPLETE: 65 | PARTIAL: 30 | SKIPPED_NO_ROOT: 6 | ERROR: 0
+Columns: STATUS | MOD | SAVENAME | DISPLAY_NAME | OUTPUT_FILE | NOTES
+--------------------------------------------------------------------------------------------------------------
+COMPLETE | AEU | machineguni | Automatic 15/15 Machinegun | Alex Extra Upgrades\Automatic 15-15 Machinegun.png | aim=0deg
+COMPLETE | AEU | machinegunii | Automatic 48/48 Heavy Machinegun | Alex Extra Upgrades\Automatic 48-48 Heavy Machinegun.png | aim=0deg
+COMPLETE | AEU | atmissilei | 25mm Anti-Missile Cannon | Alex Extra Upgrades\25mm Anti-Missile Cannon.png | aim=0deg
+COMPLETE | AEU | miniguniii | Superminigun | Alex Extra Upgrades\Superminigun.png | aim=0deg
+COMPLETE | AEU | minigunflak | Fragminigun | Alex Extra Upgrades\Fragminigun.png | aim=0deg
+COMPLETE | AEU | apsniperi | Barret | Alex Extra Upgrades\Barret.png | aim=0deg
+COMPLETE | AEU | apsniperii | Barret MkII | Alex Extra Upgrades\Barret MkII.png | aim=0deg
+COMPLETE | AEU | apsniperiii | Barret MkIII | Alex Extra Upgrades\Barret MkIII.png | aim=0deg
+COMPLETE | AEU | earappsniper | IT Barret | Alex Extra Upgrades\IT Barret.png | aim=0deg
+COMPLETE | AEU | rappersniper | R.A.P.P.E.R (Rigid Amour Piercing Polished Exterminator Rifle) | Alex Extra Upgrades\R.A.P.P.E.R (Rigid Amour Piercing Polished Exterminator Rifle).png | aim=0deg
+COMPLETE | AEU | mortari | 80mm Mortar | Alex Extra Upgrades\80mm Mortar.png | aim=65deg
+COMPLETE | AEU | mortarii | 80mm Mortar MkII | Alex Extra Upgrades\80mm Mortar MkII.png | aim=65deg
+COMPLETE | AEU | mortariii | Supermortar | Alex Extra Upgrades\Supermortar.png | aim=65deg
+COMPLETE | AEU | automortar | Automortar | Alex Extra Upgrades\Automortar.png | aim=65deg
+COMPLETE | AEU | shotmortar | Sprayer | Alex Extra Upgrades\Sprayer.png | aim=65deg
+COMPLETE | AEU | rapidnuke | Fast Warhead | Alex Extra Upgrades\Fast Warhead.png | aim=90deg
+COMPLETE | AEU | flaknuke | Cluster Warhead | Alex Extra Upgrades\Cluster Warhead.png | aim=90deg
+COMPLETE | AEU | empnuke | EMP Warhead | Alex Extra Upgrades\EMP Warhead.png | aim=90deg
+COMPLETE | AEU | eplnuke | Implosive Warhead | Alex Extra Upgrades\Implosive Warhead.png | aim=90deg
+COMPLETE | AEU | h2nuke | Semi Nuclear/EMP Warhead | Alex Extra Upgrades\Semi Nuclear-EMP Warhead.png | aim=90deg
+COMPLETE | AEU | rapidnukeinv | Fast Warhead | Alex Extra Upgrades\Inverted\Fast Warhead (Inverted).png | aim=270deg
+COMPLETE | AEU | flaknukeinv | Cluster Warhead | Alex Extra Upgrades\Inverted\Cluster Warhead (Inverted).png | aim=270deg
+COMPLETE | AEU | empnukeinv | EMP Warhead | Alex Extra Upgrades\Inverted\EMP Warhead (Inverted).png | aim=270deg
+COMPLETE | AEU | eplnukeinv | Implosive Warhead | Alex Extra Upgrades\Inverted\Implosive Warhead (Inverted).png | aim=270deg
+COMPLETE | AEU | h2nukeinv | Semi Nuclear/EMP Warhead | Alex Extra Upgrades\Inverted\Semi Nuclear-EMP Warhead (Inverted).png | aim=270deg
+COMPLETE | AEU | cannoni | Cannon MkII | Alex Extra Upgrades\Cannon MkII.png | aim=0deg
+COMPLETE | AEU | cannonii | Cannon MkIII | Alex Extra Upgrades\Cannon MkIII.png | aim=0deg
+COMPLETE | AEU | cannoniii | Cannon MkIV | Alex Extra Upgrades\Cannon MkIV.png | aim=0deg
+COMPLETE | AEU | cannoniiii | Cannon MkV | Alex Extra Upgrades\Cannon MkV.png | aim=0deg
+COMPLETE | AEU | cannonvertical | 85mm Artillery Cannon | Alex Extra Upgrades\85mm Artillery Cannon.png | aim=63.5deg
+COMPLETE | AEU | laseri | Concentrated Laser | Alex Extra Upgrades\Concentrated Laser.png | aim=0deg
+COMPLETE | AEU | laserii | Concentrated Laser MkII | Alex Extra Upgrades\Concentrated Laser MkII.png | aim=0deg
+COMPLETE | AEU | laseriii | Concentrated Laser MkIII | Alex Extra Upgrades\Concentrated Laser MkIII.png | aim=0deg
+COMPLETE | AEU | laseriiii | Hydraconcentrated Laser | Alex Extra Upgrades\Hydraconcentrated Laser.png | aim=0deg
+COMPLETE | AEU | beamoneshot | Ultraconcentrated Laser | Alex Extra Upgrades\Ultraconcentrated Laser.png | aim=0deg
+COMPLETE | AEU | shotguni | Armour Piercing Shotgun | Alex Extra Upgrades\Armour Piercing Shotgun.png | aim=0deg
+COMPLETE | AEU | flakshotgun | Automatic Frag Shotgun | Alex Extra Upgrades\Automatic Frag Shotgun.png | aim=0deg
+COMPLETE | AEU | flakshotgunii | Automatic Frag-Frag Shotgun | Alex Extra Upgrades\Automatic Frag-Frag Shotgun.png | aim=0deg
+COMPLETE | AEU | shotguniii | Ultrashot Gun | Alex Extra Upgrades\Ultrashot Gun.png | aim=0deg
+COMPLETE | AEU | shotgunu | Huge Caliber Shotgun | Alex Extra Upgrades\Huge Caliber Shotgun.png | aim=0deg
+COMPLETE | AEU | rocketi | Rocket Launcher MkII | Alex Extra Upgrades\Rocket Launcher MkII.png | aim=0deg
+COMPLETE | AEU | rocketii | Rocket Launcher MkIII | Alex Extra Upgrades\Rocket Launcher MkIII.png | aim=0deg
+COMPLETE | AEU | rocketemped | High Explosive EMP Rocket Launcher | Alex Extra Upgrades\High Explosive EMP Rocket Launcher.png | aim=0deg
+COMPLETE | AEU | rocketiii | High Impact Rocket Launcher | Alex Extra Upgrades\High Impact Rocket Launcher.png | aim=0deg
+COMPLETE | AEU | sberocket | Semi Nuclear/Impulsive Rocket Launcher | Alex Extra Upgrades\Semi Nuclear-Impulsive Rocket Launcher.png | aim=0deg
+COMPLETE | AEU | cannon20mmi | 20mm Extended Cap | Alex Extra Upgrades\20mm Extended Cap.png | aim=0deg
+COMPLETE | AEU | cannon20mmii | 20mm Extended Cap MkII | Alex Extra Upgrades\20mm Extended Cap MkII.png | aim=0deg
+COMPLETE | AEU | cannon20mmiii | 20mm Extended Cap MkIII | Alex Extra Upgrades\20mm Extended Cap MkIII.png | aim=0deg
+COMPLETE | AEU | cannon20mmiiii | 20mm Extended cap MkIV | Alex Extra Upgrades\20mm Extended cap MkIV.png | aim=0deg
+COMPLETE | AEU | cannon20mmoneshot | 100mm HE | Alex Extra Upgrades\100mm HE.png | aim=0deg
+COMPLETE | AEU | firebeami | Longerfire Beam | Alex Extra Upgrades\Longerfire Beam.png | aim=0deg
+COMPLETE | AEU | firebeamii | Longuerfire Beam MkII | Alex Extra Upgrades\Longuerfire Beam MkII.png | aim=0deg
+COMPLETE | AEU | firebeamiii | Fastfire Beam | Alex Extra Upgrades\Fastfire Beam.png | aim=0deg
+COMPLETE | AEU | firebeamiiii | Ultrafire Beam | Alex Extra Upgrades\Ultrafire Beam.png | aim=0deg
+COMPLETE | AEU | shockbeam | Splash Beam | Alex Extra Upgrades\Splash Beam.png | aim=0deg
+PARTIAL | AEU | smokebombi | Smoke Bombs MkII | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Smoke Bombs MkII.png | aim=0deg | missing_dlc_sprites=['smokebomb-base', 'smokebomb-head', 'smokebomb-reload']
+PARTIAL | AEU | smokebombii | Smoke Bombs MkIII | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Smoke Bombs MkIII.png | aim=0deg | missing_dlc_sprites=['smokebomb-base', 'smokebomb-head', 'smokebomb-reload']
+PARTIAL | AEU | smokebombiii | EMP Smoke Bombs | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\EMP Smoke Bombs.png | aim=0deg | missing_dlc_sprites=['smokebomb-base', 'smokebomb-head', 'smokebomb-reload']
+PARTIAL | AEU | smokebombiiii | Acid Smoke Bombs | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Acid Smoke Bombs.png | aim=0deg | missing_dlc_sprites=['smokebomb-base', 'smokebomb-head', 'smokebomb-reload']
+PARTIAL | AEU | flashbang | Flashbang | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Flashbang.png | aim=0deg | missing_dlc_sprites=['smokebomb-head', 'smokebomb-reload']
+PARTIAL | AEU | grenadelauntcher | Explosive Grenades | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Explosive Grenades.png | aim=0deg | missing_dlc_sprites=['smokebomb-head', 'smokebomb-reload']
+PARTIAL | AEU | buzzsawi | Buzzsaw MkII | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Buzzsaw MkII.png | aim=0deg | missing_dlc_sprites=['buzzsaw-base', 'buzzsaw-reload']
+PARTIAL | AEU | buzzsawii | Buzzsaw MkIII | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Buzzsaw MkIII.png | aim=0deg | missing_dlc_sprites=['buzzsaw-base', 'buzzsaw-reload']
+PARTIAL | AEU | buzzsawiii | Buzzsaw MkIV | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Buzzsaw MkIV.png | aim=0deg | missing_dlc_sprites=['buzzsaw-base', 'buzzsaw-reload']
+PARTIAL | AEU | buzzsawiiii | Buzzsaw MkV | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Buzzsaw MkV.png | aim=0deg | missing_dlc_sprites=['buzzsaw-base', 'buzzsaw-reload']
+PARTIAL | AEU | buzzsawmetal | Anti-Metal Buzzsaw | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Anti-Metal Buzzsaw.png | aim=0deg | missing_dlc_sprites=['buzzsaw-base', 'buzzsaw-reload']
+PARTIAL | AEU | kaotikbuzzsaw | Kaotic Buzzsaw | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Kaotic Buzzsaw.png | aim=0deg | missing_dlc_sprites=['buzzsaw-base', 'buzzsaw-reloadiiiii (mods/dlc1_weapons/weapons/buzzsaw/Reload00003.png)']
+PARTIAL | AEU | howitzeri | Howitzer MkII | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Howitzer MkII.png | aim=0deg | missing_dlc_sprites=['howitzer-base', 'shell-anim', 'slide-anim']
+PARTIAL | AEU | howitzerii | Howitzer MkIII | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Howitzer MkIII.png | aim=0deg | missing_dlc_sprites=['howitzer-base', 'shell-anim', 'slide-anim']
+PARTIAL | AEU | howitzeriii | Impacted Howitzer | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Impacted Howitzer.png | aim=0deg | missing_dlc_sprites=['howitzer-base', 'shell-anim', 'slide-anim']
+PARTIAL | AEU | howitzeriiii | Flammed Howitzer | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Flammed Howitzer.png | aim=0deg | missing_dlc_sprites=['howitzer-base', 'shell-anim', 'slide-anim']
+PARTIAL | AEU | howitzerflak | Frag Howitzer | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Frag Howitzer.png | aim=55deg | missing_dlc_sprites=['howitzer-base', 'shell-anim']
+PARTIAL | AEU | magnabeami | Magnabeam MkII | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Magnabeam MkII.png | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reload']
+PARTIAL | AEU | magnabeamii | Magnabeam MkIII | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Magnabeam MkIII.png | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reload']
+PARTIAL | AEU | magnabeamiii | Magnabeam MkIV | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Magnabeam MkIV.png | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reload']
+PARTIAL | AEU | magnabeamiiii | Magnabeam MkV | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Magnabeam MkV.png | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reload']
+PARTIAL | AEU | magnabeamiiiii | Magnet Launcher | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Magnet Launcher.png | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reload']
+PARTIAL | AEU | harpooni | Harpoon MkII | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Harpoon MkII.png | aim=0deg | missing_dlc_sprites=['harpoon-base', 'harpoon-headii (mods/dlc_harpoon/weapons/harpoon/head.tga)', 'harpoon-reload']
+PARTIAL | AEU | subrapidnuke | Fast Warhead | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Fast Warhead (Submarine).png | aim=0deg | missing_dlc_sprites=['sublauncher-reload']
+PARTIAL | AEU | subflaknuke | Cluster Warhead | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Cluster Warhead (Submarine).png | aim=0deg | missing_dlc_sprites=['sublauncher-reload']
+PARTIAL | AEU | subempnuke | EMP Warhead | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\EMP Warhead (Submarine).png | aim=0deg | missing_dlc_sprites=['sublauncher-reload']
+PARTIAL | AEU | subeplnuke | Implosive Warhead | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Implosive Warhead (Submarine).png | aim=0deg | missing_dlc_sprites=['sublauncher-reload']
+PARTIAL | AEU | subh2nuke | Semi Nuclear/EMP Warhead | Partial (Missing Encrypted DLC Base)\Alex Extra Upgrades\Semi Nuclear-EMP Warhead (Submarine).png | aim=0deg | missing_dlc_sprites=['sublauncher-reload']
+SKIPPED_NO_ROOT | AEU | domeii | Energy Dome MkII | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | AEU | domeiii | Energy Dome MkIII | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | AEU | domeiiii | Energy Dome MkIV | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | AEU | domeiiiii | Energy Dome MkV | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | AEU | domeiiiiii | Energy Sphere | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+SKIPPED_NO_ROOT | AEU | domeiiiiiii | Energy Absorber | - | missing_dofiles=['mods/dlc2/weapons/dome.lua']
+COMPLETE | AEU | turret4i | Deckgun - 4 Barrels | Alex Extra Upgrades\Deckgun - 4 Barrels.png | aim=0deg
+COMPLETE | AEU | turret4_focusi | Deckgun - 4 Barrels Focused | Alex Extra Upgrades\Deckgun - 4 Barrels Focused.png | aim=0deg
+COMPLETE | AEU | turret5i | Deckgun - 5 Barrels | Alex Extra Upgrades\Deckgun - 5 Barrels.png | aim=0deg
+COMPLETE | AEU | turret5_focusi | Deckgun - 5 Barrels Focused | Alex Extra Upgrades\Deckgun - 5 Barrels Focused.png | aim=0deg
+COMPLETE | AEU | Heshturret | 183mm Deckgun | Alex Extra Upgrades\183mm Deckgun.png | aim=0deg
+COMPLETE | SW | scrapper | Scrapper | AEU Super Weapons\Scrapper.png | aim=0deg
+COMPLETE | SW | beamomutron | Terrabeamomutron 2000 | AEU Super Weapons\Terrabeamomutron 2000.png | aim=0deg
+COMPLETE | SW | auto100mm | 100mm Autoreloaded Cannon | AEU Super Weapons\100mm Autoreloaded Cannon.png | aim=0deg
+COMPLETE | SW | nuclearbeam | Nuclear Beam | AEU Super Weapons\Nuclear Beam.png | aim=0deg
+PARTIAL | SW | nuclearhowiz | Nuclear Howitzer | Partial (Missing Encrypted DLC Base)\AEU Super Weapons\Nuclear Howitzer.png | aim=0deg | missing_dlc_sprites=['howitzer-base']
+PARTIAL | SW | ultramagnabeam | Ultramagnetic Traction Beam | Partial (Missing Encrypted DLC Base)\AEU Super Weapons\Ultramagnetic Traction Beam.png | aim=0deg | missing_dlc_sprites=['magnabeam-head', 'magnabeam-reloade (mods/dlc1_weapons/weapons/magnabeam/CapsAnim_00.png)']
+COMPLETE | SW | turret250mm | 162mm APHE Deckgun | AEU Super Weapons\162mm APHE Deckgun.png | aim=24deg
