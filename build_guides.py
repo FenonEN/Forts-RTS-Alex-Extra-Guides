@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import argparse
 import json
-import math
 import urllib.parse
 from functools import lru_cache
 from pathlib import Path
@@ -18,72 +16,50 @@ GUIDES_DIR = ROOT_DIR / "guides"
 DATA_PATH = GUIDES_DIR / "counterplay.json"
 WEB_OUT_PATH = GUIDES_DIR / "counterplay.html"
 DISCORD_OUT_DIR = GUIDES_DIR / "discord"
-MATERIALS_DIR = GUIDES_DIR / "assets" / "materials"
 
 SHEET_SPECS = [
-    (
-        "Part1_Cards_1_Beams_and_Kinetics.png",
-        "Beams, Sniper & Heavy Kinetics",
-        [
-            "terrabeamomutron_2000",
-            "ultraconcentrated_laser",
-            "hydraconcentrated_laser",
-            "rapper",
-            "scrapper",
-            "cannon_mkv",
-        ],
-    ),
-    (
-        "Part1_Cards_2_RapidFire_and_Heavy.png",
-        "Rapid Fire, Rocket & APHE Deckgun",
-        [
-            "100mm_autoreloaded_cannon",
-            "sprayer",
-            "fragminigun",
-            "metal_mower",
-            "nuclear_impulsive_rocket",
-            "162mm_aphe_deckgun",
-        ],
-    ),
-    (
-        "Part1_Cards_3_Superweapons_and_Strikes.png",
-        "Warheads, Nukes & Orbital Strikes",
-        [
-            "nuclear_emp_warhead",
-            "nuclear_howitzer",
-            "nighthawk_b61",
-            "orbital_tractor",
-            "orbital_bfg9000",
-        ],
-    ),
+    ("Part1_Sheet1_Beams_and_Snipers.png", "Beams & Snipers", "Beams & Snipers"),
+    ("Part1_Sheet2_Kinetics_and_Rapid_Fire.png", "Kinetics & Rapid Fire", "Kinetics & Rapid Fire"),
+    ("Part1_Sheet3_Artillery_and_Warheads.png", "Artillery & Warheads", "Artillery & Warheads"),
+    ("Part1_Sheet4_Aircraft_and_Orbital.png", "Aircraft & Orbital", "Aircraft & Orbital"),
 ]
 
 GROUP_ORDER = ("armor", "aa", "reflect", "special")
-GROUP_LABELS = {
-    "armor": "ARMOR / SHIELDS",
-    "aa": "ANTI-AIR",
-    "reflect": "ABSORB / REFLECT",
-    "special": "SPECIAL",
+
+MATRIX_MINI_LABELS = {
+    "composite_armor": "Composite",
+    "heavy_armor": "Heavy Armor",
+    "heavy_shield": "Heavy Shield",
+    "instant_shield": "Inst. Shield",
+    "instant_bracing": "Inst. Bracing",
+    "pillar": "Pillar",
+    "manual_aa": "Manual AA",
+    "auto_aa": "Auto AA",
+    "energy_absorber": "Absorber",
+    "return_to_sender": "Portal / RTS",
+    "decoy_ammo": "Decoy Ammo",
+    "smoke_return": "Smoke Return",
+    "magna_drop": "Magna Drop",
 }
 
 TIER_STYLES = {
     "hard": {
         "label": "HARD COUNTER",
-        "fill": (20, 56, 38, 255),
+        "fill": (19, 46, 33, 255),
         "border": (52, 211, 153, 255),
         "text": (209, 250, 229, 255),
         "dot": (52, 211, 153, 255),
     },
     "conditional": {
         "label": "CONDITIONAL / CAVEAT",
-        "fill": (66, 44, 16, 255),
+        "fill": (52, 36, 15, 255),
         "border": (251, 191, 36, 255),
         "text": (254, 243, 199, 255),
         "dot": (251, 191, 36, 255),
     },
     "utility": {
         "label": "UTILITY / DISRUPTION",
-        "fill": (23, 46, 77, 255),
+        "fill": (21, 41, 68, 255),
         "border": (96, 165, 250, 255),
         "text": (219, 234, 254, 255),
         "dot": (96, 165, 250, 255),
@@ -94,7 +70,7 @@ PALETTE = {
     "bg": (14, 17, 22, 255),
     "surface": (22, 27, 34, 255),
     "surface_alt": (28, 34, 44, 255),
-    "surface_sprite": (15, 19, 25, 255),
+    "surface_sprite": (13, 17, 23, 255),
     "border": (45, 55, 70, 255),
     "border_strong": (64, 78, 98, 255),
     "text": (232, 238, 245, 255),
@@ -112,48 +88,6 @@ PALETTE = {
 def encode_rel_url(rel_path: str, prefix: str = "../") -> str:
     parts = [p for p in rel_path.replace("\\", "/").split("/") if p]
     return prefix + "/".join(urllib.parse.quote(seg, safe="") for seg in parts)
-
-
-def ensure_return_to_sender_icon(force: bool = False) -> Path:
-    """Create a crisp 240x160 RGBA Return-to-Sender portal icon."""
-    MATERIALS_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = MATERIALS_DIR / "return-to-sender.png"
-    if out_path.exists() and not force:
-        return out_path
-
-    # Supersample 2x for smooth anti-aliased curves
-    w, h = 480, 320
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(im)
-
-    # Dark rounded tile backdrop
-    draw.rounded_rectangle((12, 12, w - 12, h - 12), radius=42, fill=(14, 22, 28, 255), outline=(44, 180, 128, 255), width=6)
-
-    # Tilted glowing green portal oval on the right side
-    portal = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    pd = ImageDraw.Draw(portal)
-    pd.ellipse((230, 36, 400, 284), fill=(26, 175, 118, 75), outline=(52, 211, 153, 255), width=16)
-    pd.ellipse((254, 62, 376, 258), fill=(110, 255, 198, 95), outline=(167, 243, 208, 255), width=6)
-    portal = portal.rotate(-14, center=(315, 160), resample=Image.Resampling.BICUBIC)
-    im = Image.alpha_composite(im, portal)
-    draw = ImageDraw.Draw(im)
-
-    # Incoming projectile dot entering and U-turn reflected arrow returning left
-    # Outer dark outline for contrast + bright mint/white arrow body
-    u_pts = [(118, 108), (275, 108), (298, 120), (310, 160), (298, 200), (275, 212), (105, 212)]
-    draw.line(u_pts, fill=(10, 20, 18, 240), width=32, joint="curve")
-    draw.line(u_pts, fill=(110, 255, 198, 255), width=20, joint="curve")
-
-    # Leftward return arrowhead at bottom-left
-    head = [(62, 212), (132, 164), (132, 260)]
-    draw.polygon(head, fill=(110, 255, 198, 255), outline=(10, 20, 18, 240))
-
-    # Small orange incoming shell dot on upper track
-    draw.ellipse((68, 92, 100, 124), fill=(251, 146, 60, 255), outline=(255, 247, 237, 255), width=4)
-
-    final = im.resize((240, 160), Image.Resampling.LANCZOS)
-    final.save(out_path, "PNG")
-    return out_path
 
 
 @lru_cache(maxsize=64)
@@ -190,23 +124,31 @@ def fit_image_contain(im: Image.Image, max_w: int, max_h: int) -> Image.Image:
     return im.resize((nw, nh), Image.Resampling.LANCZOS)
 
 
-def paste_rounded_icon(
+def paste_counter_visual(
     canvas: Image.Image,
     icon_im: Image.Image,
     box: tuple[int, int, int, int],
     is_hud_tile: bool,
+    hud_size: tuple[int, int],
 ) -> None:
     x0, y0, x1, y1 = box
     bw, bh = x1 - x0, y1 - y0
     if is_hud_tile:
-        # HUD Material icons are opaque rectangular tiles; fit inside a rounded frame
-        scaled = icon_im.resize((bw, bh), Image.Resampling.LANCZOS)
-        mask = Image.new("L", (bw, bh), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, bw - 1, bh - 1), radius=6, fill=255)
-        tile = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        hw, hh = hud_size
+        scaled = icon_im.resize((hw, hh), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (hw, hh), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, hw - 1, hh - 1), radius=8, fill=255)
+        tile = Image.new("RGBA", (hw, hh), (0, 0, 0, 0))
         tile.paste(scaled, (0, 0), mask)
-        canvas.alpha_composite(tile, (x0, y0))
-        ImageDraw.Draw(canvas).rounded_rectangle((x0, y0, x1 - 1, y1 - 1), radius=6, outline=(120, 145, 175, 210), width=1)
+        px = x0 + (bw - hw) // 2
+        py = y0 + (bh - hh) // 2
+        canvas.alpha_composite(tile, (px, py))
+        ImageDraw.Draw(canvas).rounded_rectangle(
+            (px, py, px + hw - 1, py + hh - 1),
+            radius=8,
+            outline=(135, 162, 195, 220),
+            width=1,
+        )
     else:
         fitted = fit_image_contain(icon_im, bw, bh)
         px = x0 + (bw - fitted.width) // 2
@@ -231,6 +173,11 @@ def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, m
     return lines
 
 
+def sort_counters_by_group(counters: list[dict[str, Any]], counters_map: dict[str, Any]) -> list[dict[str, Any]]:
+    order = {g: i for i, g in enumerate(GROUP_ORDER)}
+    return sorted(counters, key=lambda c: order.get(counters_map[c["id"]]["group"], 99))
+
+
 def draw_header_bar(
     canvas: Image.Image,
     title: str,
@@ -246,21 +193,16 @@ def draw_header_bar(
     draw.line((0, header_h, width, header_h), fill=PALETTE["border_strong"], width=2)
     draw.rectangle((0, 0, width, 5), fill=PALETTE["accent"])
 
-    f_title = get_font(34, "bold")
-    f_sub = get_font(18, "regular")
+    draw.text((pad_x, 22), title, font=get_font(34, "bold"), fill=PALETTE["text"])
+    draw.text((pad_x, 68), subtitle, font=get_font(18, "regular"), fill=PALETTE["muted"])
+
     f_tag = get_font(17, "semibold")
-
-    draw.text((pad_x, 22), title, font=f_title, fill=PALETTE["text"])
-    draw.text((pad_x, 68), subtitle, font=f_sub, fill=PALETTE["muted"])
-
-    # Right-side pill tag
     tw = int(draw.textlength(page_tag, font=f_tag))
     pill_w = tw + 28
     px0 = width - pad_x - pill_w
     draw.rounded_rectangle((px0, 22, px0 + pill_w, 56), radius=17, fill=(44, 31, 22, 255), outline=PALETTE["accent"], width=2)
     draw.text((px0 + 14, 28), page_tag, font=f_tag, fill=PALETTE["accent"])
 
-    # Legend bar inside bottom right of header
     lx = width - pad_x
     for key in ("utility", "conditional", "hard"):
         st = TIER_STYLES[key]
@@ -279,287 +221,248 @@ def draw_footer_bar(canvas: Image.Image, y: int, width: int) -> None:
     draw.line((0, y, width, y), fill=PALETTE["border"], width=2)
     draw.rectangle((0, y + 1, width, y + 48), fill=(18, 22, 29, 255))
     f = get_font(15, "regular")
-    draw.text((40, y + 14), "Alex Extra Upgrades & Super Weapons Counterplay Guide  |  Sprites: github.com/FenonEN/Forts-RTS-Alex-Extra-Guides", font=f, fill=PALETTE["muted"])
+    draw.text((40, y + 14), "Alex Extra Upgrades & Super Weapons Counterplay Guide  |  github.com/FenonEN/Forts-RTS-Alex-Extra-Guides", font=f, fill=PALETTE["muted"])
     right = "Interactive guide: fenonen.github.io/Forts-RTS-Alex-Extra-Guides/guides/counterplay.html"
     rw = draw.textlength(right, font=f)
     draw.text((width - 40 - rw, y + 14), right, font=f, fill=PALETTE["accent"])
 
 
-def measure_chip_layout(
-    draw: ImageDraw.ImageDraw,
-    counters_map: dict[str, Any],
-    items: list[dict[str, Any]],
-    max_w: int,
-    compact: bool = False,
-) -> tuple[list[tuple[int, int, int, int, dict[str, Any], dict[str, Any]]], int]:
-    """Compute wrapped (x, y, w, h, entry, counter_meta) positions relative to (0, 0)."""
-    f_name = get_font(15 if compact else 16, "semibold")
-    f_layer = get_font(13 if compact else 14, "bold")
-    icon_w = 30 if compact else 36
-    chip_h = 40 if compact else 48
-    gap_x = 8
-    gap_y = 8
-
-    placed: list[tuple[int, int, int, int, dict[str, Any], dict[str, Any]]] = []
-    cx, cy = 0, 0
-    for entry in items:
-        cmeta = counters_map[entry["id"]]
-        label = cmeta["short"] if compact else cmeta["name"]
-        lw = int(draw.textlength(label, font=f_name))
-        extra_layer = 0
-        if entry.get("layers"):
-            extra_layer = int(draw.textlength(entry["layers"], font=f_layer)) + 16
-        cw = 10 + icon_w + 8 + lw + extra_layer + 12
-        cw = min(cw, max_w)
-        if cx > 0 and cx + cw > max_w:
-            cx = 0
-            cy += chip_h + gap_y
-        placed.append((cx, cy, cw, chip_h, entry, cmeta))
-        cx += cw + gap_x
-
-    total_h = (cy + chip_h) if placed else 0
-    return placed, total_h
-
-
-def draw_chip_list(
-    canvas: Image.Image,
-    ox: int,
-    oy: int,
-    placed: list[tuple[int, int, int, int, dict[str, Any], dict[str, Any]]],
-    compact: bool = False,
-) -> None:
-    draw = ImageDraw.Draw(canvas)
-    f_name = get_font(15 if compact else 16, "semibold")
-    f_layer = get_font(13 if compact else 14, "bold")
-    icon_w = 30 if compact else 36
-    icon_h = 28 if compact else 34
-
-    for rx, ry, cw, ch, entry, cmeta in placed:
-        x0, y0 = ox + rx, oy + ry
-        x1, y1 = x0 + cw, y0 + ch
-        tier = entry.get("tier", "hard")
-        st = TIER_STYLES[tier]
-        draw.rounded_rectangle((x0, y0, x1, y1), radius=8, fill=st["fill"], outline=st["border"], width=1)
-
-        # Icon box
-        ix0 = x0 + 8
-        iy0 = y0 + (ch - icon_h) // 2
-        icon_im = load_sprite(cmeta["icon"])
-        is_hud = "Materials-" in cmeta["icon"]
-        paste_rounded_icon(canvas, icon_im, (ix0, iy0, ix0 + icon_w, iy0 + icon_h), is_hud_tile=is_hud)
-
-        label = cmeta["short"] if compact else cmeta["name"]
-        tx = ix0 + icon_w + 8
-        ty = y0 + (ch - (18 if compact else 20)) // 2 - 1
-        draw.text((tx, ty), label, font=f_name, fill=st["text"])
-
-        layers = entry.get("layers")
-        if layers:
-            lw_txt = int(draw.textlength(layers, font=f_layer))
-            bx0 = x1 - lw_txt - 18
-            by0 = y0 + 8
-            by1 = y1 - 8
-            draw.rounded_rectangle((bx0, by0, x1 - 7, by1), radius=5, fill=(108, 56, 20, 255), outline=PALETTE["accent"], width=1)
-            draw.text((bx0 + 6, by0 + (by1 - by0 - 16) // 2 - 1), layers, font=f_layer, fill=(255, 240, 220, 255))
-
-
-def measure_weapon_card(
-    draw: ImageDraw.ImageDraw,
-    weapon: dict[str, Any],
-    counters_map: dict[str, Any],
-    card_w: int,
-) -> dict[str, Any]:
-    pad = 22
-    inner_w = card_w - pad * 2
-    head_h = 104
-
-    # Group counters in logical order
-    grouped: list[tuple[str, list[tuple[int, int, int, int, dict[str, Any], dict[str, Any]]], int]] = []
-    label_col_w = 172
-    chips_max_w = inner_w - label_col_w
-    for grp in GROUP_ORDER:
-        grp_items = [c for c in weapon["counters"] if counters_map[c["id"]]["group"] == grp]
-        if not grp_items:
-            continue
-        placed, gh = measure_chip_layout(draw, counters_map, grp_items, chips_max_w, compact=False)
-        grouped.append((grp, placed, max(48, gh)))
-
-    groups_h = sum(gh for _, _, gh in grouped) + max(0, len(grouped) - 1) * 10
-
-    # Tactical notes
-    f_note = get_font(17, "regular")
-    note_rows: list[tuple[str, list[str], bool]] = []
-    for c in weapon["counters"]:
-        if c.get("note"):
-            cname = counters_map[c["id"]]["name"]
-            full_txt = f"{cname}: {c['note']}"
-            wrapped = wrap_text(draw, full_txt, f_note, inner_w - 36)
-            is_hard = c.get("tier") == "hard"
-            note_rows.append((cname, wrapped, is_hard))
-
-    notes_h = 0
-    if note_rows:
-        notes_h = 14 + 26 + sum(len(lines) * 23 for _, lines, _ in note_rows) + max(0, len(note_rows) - 1) * 6 + 14
-
-    total_h = pad + head_h + 16 + groups_h + (16 + notes_h if note_rows else 0) + pad
-    return {
-        "height": total_h,
-        "grouped": grouped,
-        "note_rows": note_rows,
-        "notes_h": notes_h,
-        "label_col_w": label_col_w,
-        "head_h": head_h,
-        "pad": pad,
-    }
-
-
-def draw_weapon_card(
+def draw_big_counter_tile(
     canvas: Image.Image,
     x0: int,
     y0: int,
-    card_w: int,
-    card_h: int,
+    tile_w: int,
+    tile_h: int,
+    entry: dict[str, Any],
+    cmeta: dict[str, Any],
+) -> None:
+    draw = ImageDraw.Draw(canvas)
+    tier = entry.get("tier", "hard")
+    st = TIER_STYLES[tier]
+
+    draw.rounded_rectangle((x0, y0, x0 + tile_w, y0 + tile_h), radius=12, fill=st["fill"], outline=st["border"], width=2)
+    # Crisp 4px colored status bar across the top of the tile
+    draw.rounded_rectangle((x0 + 10, y0 + 5, x0 + tile_w - 10, y0 + 10), radius=3, fill=st["dot"])
+
+    # Large centered visual stage (152x94 box; 112x90 rounded 5:4 HUD tile or 148x92 transparent sprite)
+    vis_box = (x0 + 12, y0 + 15, x0 + tile_w - 12, y0 + 109)
+    icon_im = load_sprite(cmeta["icon"])
+    is_hud = "Materials-" in cmeta["icon"]
+    paste_counter_visual(canvas, icon_im, vis_box, is_hud_tile=is_hud, hud_size=(112, 90))
+
+    # Optional opaque orange layer badge (e.g. 2x, 4x+, 6x) at top-right
+    layers = entry.get("layers")
+    if layers:
+        f_layer = get_font(15, "bold")
+        lw = int(draw.textlength(layers, font=f_layer))
+        bw = lw + 16
+        bx0 = x0 + tile_w - bw - 8
+        by0 = y0 + 14
+        draw.rounded_rectangle((bx0, by0, bx0 + bw, by0 + 26), radius=7, fill=(112, 56, 18, 255), outline=PALETTE["accent"], width=2)
+        draw.text((bx0 + 8, by0 + 3), layers, font=f_layer, fill=(255, 242, 224, 255))
+
+    # Centered 1-2 line label
+    f_lbl = get_font(15, "semibold")
+    lines = wrap_text(draw, cmeta["name"], f_lbl, tile_w - 16)[:2]
+    total_th = len(lines) * 19
+    ty = y0 + 112 + (tile_h - 116 - total_th) // 2
+    for ln in lines:
+        tw = draw.textlength(ln, font=f_lbl)
+        draw.text((x0 + (tile_w - tw) / 2, ty), ln, font=f_lbl, fill=st["text"])
+        ty += 19
+
+
+def measure_showcase_row(
+    draw: ImageDraw.ImageDraw,
     weapon: dict[str, Any],
+    counters_map: dict[str, Any],
+    row_w: int,
+) -> dict[str, Any]:
+    pad = 24
+    left_w = 430
+    gap_mid = 36
+    right_x_off = pad + left_w + gap_mid
+    right_w = row_w - pad - right_x_off
+
+    # Left stage height
+    f_title = get_font(25, "bold")
+    f_sub = get_font(15, "regular")
+    title_lines = wrap_text(draw, weapon["name"], f_title, left_w)
+    sub_lines = wrap_text(draw, f"Also called: {weapon['subtitle']}", f_sub, left_w) if weapon.get("subtitle") else []
+    spr_box_h = 200
+    left_h = spr_box_h + 14 + len(title_lines) * 30 + (len(sub_lines) * 20 + 4 if sub_lines else 0) + 10 + 28
+
+    # Right stage: big counter tiles
+    ordered = sort_counters_by_group(weapon["counters"], counters_map)
+    tile_w, tile_h = 176, 158
+    tile_gx, tile_gy = 14, 14
+    per_row = max(1, (right_w + tile_gx) // (tile_w + tile_gx))
+    num_rows = (len(ordered) + per_row - 1) // per_row
+    tiles_h = num_rows * tile_h + max(0, num_rows - 1) * tile_gy
+
+    # Notes box
+    f_note = get_font(18, "regular")
+    note_rows: list[tuple[list[str], bool]] = []
+    for c in ordered:
+        if c.get("note"):
+            cname = counters_map[c["id"]]["name"]
+            wrapped = wrap_text(draw, f"{cname}: {c['note']}", f_note, right_w - 36)
+            note_rows.append((wrapped, c.get("tier") == "hard"))
+
+    notes_h = 0
+    if note_rows:
+        notes_h = 14 + 26 + sum(len(lns) * 24 for lns, _ in note_rows) + max(0, len(note_rows) - 1) * 6 + 14
+
+    right_h = tiles_h + (16 + notes_h if note_rows else 0)
+    total_h = max(left_h, right_h) + pad * 2
+
+    return {
+        "height": total_h,
+        "pad": pad,
+        "left_w": left_w,
+        "right_x_off": right_x_off,
+        "right_w": right_w,
+        "spr_box_h": spr_box_h,
+        "title_lines": title_lines,
+        "sub_lines": sub_lines,
+        "ordered": ordered,
+        "tile_w": tile_w,
+        "tile_h": tile_h,
+        "tile_gx": tile_gx,
+        "tile_gy": tile_gy,
+        "per_row": per_row,
+        "tiles_h": tiles_h,
+        "note_rows": note_rows,
+        "notes_h": notes_h,
+    }
+
+
+def draw_showcase_row(
+    canvas: Image.Image,
+    x0: int,
+    y0: int,
+    row_w: int,
+    weapon: dict[str, Any],
+    counters_map: dict[str, Any],
     layout: dict[str, Any],
 ) -> None:
     draw = ImageDraw.Draw(canvas)
     pad = layout["pad"]
-    inner_w = card_w - pad * 2
+    rh = layout["height"]
+    left_w = layout["left_w"]
 
-    draw.rounded_rectangle((x0, y0, x0 + card_w, y0 + card_h), radius=14, fill=PALETTE["surface"], outline=PALETTE["border_strong"], width=2)
+    draw.rounded_rectangle((x0, y0, x0 + row_w, y0 + rh), radius=14, fill=PALETTE["surface"], outline=PALETTE["border_strong"], width=2)
 
-    # Top sprite box + header
-    sx0, sy0 = x0 + pad, y0 + pad
-    sw, sh = 176, layout["head_h"]
-    draw.rounded_rectangle((sx0, sy0, sx0 + sw, sy0 + sh), radius=10, fill=PALETTE["surface_sprite"], outline=PALETTE["border"], width=1)
-    spr = fit_image_contain(load_sprite(weapon["sprite"]), sw - 16, sh - 14)
-    canvas.alpha_composite(spr, (sx0 + (sw - spr.width) // 2, sy0 + (sh - spr.height) // 2))
+    # Vertical divider between Threat Stage & Counters Stage
+    div_x = x0 + pad + left_w + 18
+    draw.line((div_x, y0 + pad, div_x, y0 + rh - pad), fill=PALETTE["border"], width=1)
 
-    # Title, subtitle, and badges
-    tx = sx0 + sw + 18
-    ty = sy0 + 6
-    f_title = get_font(26, "bold")
-    title_max_w = x0 + card_w - pad - tx
-    title_lines = wrap_text(draw, weapon["name"], f_title, title_max_w)
-    for line in title_lines[:2]:
-        draw.text((tx, ty), line, font=f_title, fill=PALETTE["text"])
-        ty += 31
+    # Left: huge showcase sprite
+    sx0 = x0 + pad
+    sy0 = y0 + pad
+    sbh = layout["spr_box_h"]
+    draw.rounded_rectangle((sx0, sy0, sx0 + left_w, sy0 + sbh), radius=12, fill=PALETTE["surface_sprite"], outline=PALETTE["border"], width=1)
+    spr = fit_image_contain(load_sprite(weapon["sprite"]), left_w - 28, sbh - 20)
+    canvas.alpha_composite(spr, (sx0 + (left_w - spr.width) // 2, sy0 + (sbh - spr.height) // 2))
 
-    if weapon.get("subtitle"):
-        f_sub = get_font(16, "regular")
-        sub_lines = wrap_text(draw, f"Also called: {weapon['subtitle']}", f_sub, title_max_w)
-        draw.text((tx, ty + 1), sub_lines[0], font=f_sub, fill=PALETTE["muted"])
-        ty += 23
+    # Threat title, subtitle, and mod badge centered nicely under pedestal
+    ty = sy0 + sbh + 14
+    f_title = get_font(25, "bold")
+    for ln in layout["title_lines"]:
+        tw = draw.textlength(ln, font=f_title)
+        draw.text((sx0 + (left_w - tw) / 2, ty), ln, font=f_title, fill=PALETTE["text"])
+        ty += 30
 
-    # Mod + category pills
-    bx = tx
-    by = max(ty + 6, sy0 + sh - 30)
+    if layout["sub_lines"]:
+        f_sub = get_font(15, "regular")
+        for sln in layout["sub_lines"]:
+            sw_txt = draw.textlength(sln, font=f_sub)
+            draw.text((sx0 + (left_w - sw_txt) / 2, ty), sln, font=f_sub, fill=PALETTE["muted"])
+            ty += 20
+        ty += 4
+
     f_pill = get_font(14, "semibold")
-    for text, is_accent in ((weapon["category"], True), (weapon["mod"], False)):
-        pw = int(draw.textlength(text, font=f_pill)) + 20
-        fill = (44, 31, 22, 255) if is_accent else PALETTE["surface_alt"]
-        outline = PALETTE["accent"] if is_accent else PALETTE["border"]
-        tcol = PALETTE["accent"] if is_accent else PALETTE["muted"]
-        draw.rounded_rectangle((bx, by, bx + pw, by + 26), radius=13, fill=fill, outline=outline, width=1)
-        draw.text((bx + 10, by + 4), text, font=f_pill, fill=tcol)
-        bx += pw + 8
+    mod_txt = weapon["mod"]
+    pw = int(draw.textlength(mod_txt, font=f_pill)) + 24
+    px = sx0 + (left_w - pw) // 2
+    py = ty + 6
+    draw.rounded_rectangle((px, py, px + pw, py + 26), radius=13, fill=PALETTE["surface_alt"], outline=PALETTE["border"], width=1)
+    draw.text((px + 12, py + 4), mod_txt, font=f_pill, fill=PALETTE["muted"])
 
-    # Divider
-    cy = sy0 + sh + 12
-    draw.line((x0 + pad, cy, x0 + card_w - pad, cy), fill=PALETTE["border"], width=1)
-    cy += 12
+    # Right: BIG Counter Tiles grid
+    rx0 = x0 + layout["right_x_off"]
+    ry0 = y0 + pad
+    tw_tile = layout["tile_w"]
+    th_tile = layout["tile_h"]
+    gx = layout["tile_gx"]
+    gy = layout["tile_gy"]
+    per_row = layout["per_row"]
 
-    # Grouped counters
-    f_grp = get_font(14, "bold")
-    for grp, placed, gh in layout["grouped"]:
-        draw.text((x0 + pad, cy + 14), GROUP_LABELS[grp], font=f_grp, fill=PALETTE["muted"])
-        draw_chip_list(canvas, x0 + pad + layout["label_col_w"], cy, placed, compact=False)
-        cy += gh + 10
+    for i, entry in enumerate(layout["ordered"]):
+        col_i = i % per_row
+        row_i = i // per_row
+        tx = rx0 + col_i * (tw_tile + gx)
+        ty_tile = ry0 + row_i * (th_tile + gy)
+        draw_big_counter_tile(canvas, tx, ty_tile, tw_tile, th_tile, entry, counters_map[entry["id"]])
 
-    # Tactical notes box
+    # Right bottom: Tactical Notes box
     if layout["note_rows"]:
-        ny0 = cy + 6
-        ny1 = y0 + card_h - pad
-        all_hard = all(is_hard for _, _, is_hard in layout["note_rows"])
+        ny0 = ry0 + layout["tiles_h"] + 16
+        ny1 = ny0 + layout["notes_h"]
+        all_hard = all(is_hard for _, is_hard in layout["note_rows"])
         nbg = PALETTE["hard_note_bg"] if all_hard else PALETTE["note_bg"]
         nbr = PALETTE["hard_note_border"] if all_hard else PALETTE["note_border"]
         ntx = PALETTE["hard_note_text"] if all_hard else PALETTE["note_text"]
 
-        draw.rounded_rectangle((x0 + pad, ny0, x0 + card_w - pad, ny1), radius=10, fill=nbg, outline=nbr, width=1)
-        draw.text((x0 + pad + 14, ny0 + 10), "TACTICAL NOTES", font=get_font(14, "bold"), fill=ntx)
-        ty = ny0 + 34
-        f_note = get_font(17, "regular")
-        for _, lines, _ in layout["note_rows"]:
+        draw.rounded_rectangle((rx0, ny0, rx0 + layout["right_w"], ny1), radius=10, fill=nbg, outline=nbr, width=1)
+        draw.text((rx0 + 16, ny0 + 10), "TACTICAL NOTES", font=get_font(14, "bold"), fill=ntx)
+        nty = ny0 + 36
+        f_note = get_font(18, "regular")
+        for lines, _ in layout["note_rows"]:
             for idx, ln in enumerate(lines):
                 prefix = "• " if idx == 0 else "  "
-                draw.text((x0 + pad + 14, ty), prefix + ln, font=f_note, fill=ntx)
-                ty += 23
-            ty += 6
+                draw.text((rx0 + 16, nty), prefix + ln, font=f_note, fill=ntx)
+                nty += 24
+            nty += 6
 
 
-def render_card_sheet(
+def render_category_sheet(
     filename: str,
     sheet_title: str,
-    weapon_ids: list[str],
-    weapons_by_id: dict[str, dict[str, Any]],
-    counters_map: dict[str, Any],
-    part_label: str,
+    category_name: str,
+    data: dict[str, Any],
 ) -> Path:
     DISCORD_OUT_DIR.mkdir(parents=True, exist_ok=True)
     width = 1920
     margin_x = 40
-    col_gap = 24
+    row_w = width - margin_x * 2
     row_gap = 22
-    col_w = (width - margin_x * 2 - col_gap) // 2
+
+    weapons = [w for w in data["weapons"] if w["category"] == category_name]
+    counters_map = data["counters"]
 
     dummy = Image.new("RGBA", (width, 200))
-    dummy_draw = ImageDraw.Draw(dummy)
-
-    items = [weapons_by_id[wid] for wid in weapon_ids]
-    rows: list[tuple[bool, list[tuple[dict[str, Any], dict[str, Any], int]], int]] = []
-
-    idx = 0
-    # If odd number of cards (Sheet 3 has 5), render the first (Nuclear EMP Warhead with 8 counters) full-width cleanly
-    if len(items) % 2 == 1:
-        w0 = items[0]
-        full_w = width - margin_x * 2
-        lay0 = measure_weapon_card(dummy_draw, w0, counters_map, full_w)
-        rows.append((True, [(w0, lay0, full_w)], lay0["height"]))
-        idx = 1
-
-    while idx < len(items):
-        left = items[idx]
-        right = items[idx + 1]
-        ll = measure_weapon_card(dummy_draw, left, counters_map, col_w)
-        rl = measure_weapon_card(dummy_draw, right, counters_map, col_w)
-        rh = max(ll["height"], rl["height"])
-        rows.append((False, [(left, ll, col_w), (right, rl, col_w)], rh))
-        idx += 2
+    dd = ImageDraw.Draw(dummy)
+    layouts = [measure_showcase_row(dd, w, counters_map, row_w) for w in weapons]
 
     header_h = 128
     footer_h = 48
-    body_h = sum(rh for _, _, rh in rows) + max(0, len(rows) - 1) * row_gap
-    total_h = header_h + 28 + body_h + 28 + footer_h
+    body_h = sum(lay["height"] for lay in layouts) + max(0, len(layouts) - 1) * row_gap
+    total_h = header_h + 26 + body_h + 26 + footer_h
 
     canvas = Image.new("RGBA", (width, total_h), PALETTE["bg"])
     draw_header_bar(
         canvas,
-        f"A Lesson on AEU Counterplay — {part_label}: {sheet_title}",
-        "Color-coded counters & practical caveats rebuilt with full-res sprites",
-        part_label,
+        f"A Lesson on AEU Counterplay — {data['meta']['part']}: {sheet_title}",
+        f"{len(weapons)} {category_name} threats  •  Full-resolution sprites, counters & tactical caveats",
+        data["meta"]["part"].upper(),
         width,
     )
 
-    cy = header_h + 28
-    for is_full, pair, rh in rows:
-        if is_full:
-            w_obj, lay, cw = pair[0]
-            draw_weapon_card(canvas, margin_x, cy, cw, rh, w_obj, lay)
-        else:
-            (w_l, l_l, cw_l), (w_r, l_r, cw_r) = pair
-            draw_weapon_card(canvas, margin_x, cy, cw_l, rh, w_l, l_l)
-            draw_weapon_card(canvas, margin_x + cw_l + col_gap, cy, cw_r, rh, w_r, l_r)
-        cy += rh + row_gap
+    cy = header_h + 26
+    for w, lay in zip(weapons, layouts):
+        draw_showcase_row(canvas, margin_x, cy, row_w, w, counters_map, lay)
+        cy += lay["height"] + row_gap
 
     draw_footer_bar(canvas, total_h - footer_h, width)
     out_path = DISCORD_OUT_DIR / filename
@@ -567,21 +470,79 @@ def render_card_sheet(
     return out_path
 
 
+def measure_matrix_tiles(
+    items: list[dict[str, Any]],
+    col_w: int,
+) -> tuple[list[tuple[int, int, dict[str, Any]]], int]:
+    tile_w, tile_h = 90, 84
+    gx, gy = 8, 8
+    inner_w = col_w - 16
+    per_row = max(1, (inner_w + gx) // (tile_w + gx))
+    coords: list[tuple[int, int, dict[str, Any]]] = []
+    for idx, entry in enumerate(items):
+        cx = (idx % per_row) * (tile_w + gx)
+        cy = (idx // per_row) * (tile_h + gy)
+        coords.append((cx, cy, entry))
+    num_rows = (len(items) + per_row - 1) // per_row if items else 0
+    total_h = (num_rows * tile_h + max(0, num_rows - 1) * gy) if num_rows else 0
+    return coords, total_h
+
+
+def draw_matrix_tiles(
+    canvas: Image.Image,
+    ox: int,
+    oy: int,
+    coords: list[tuple[int, int, dict[str, Any]]],
+    counters_map: dict[str, Any],
+) -> None:
+    tile_w, tile_h = 90, 84
+    draw = ImageDraw.Draw(canvas)
+    f_mini = get_font(12, "semibold")
+    f_layer = get_font(12, "bold")
+
+    for rx, ry, entry in coords:
+        x0, y0 = ox + rx, oy + ry
+        x1, y1 = x0 + tile_w, y0 + tile_h
+        cmeta = counters_map[entry["id"]]
+        st = TIER_STYLES[entry.get("tier", "hard")]
+
+        draw.rounded_rectangle((x0, y0, x1, y1), radius=9, fill=st["fill"], outline=st["border"], width=1)
+        draw.rounded_rectangle((x0 + 7, y0 + 4, x1 - 7, y0 + 7), radius=2, fill=st["dot"])
+
+        # Big sprite area inside compact matrix tile (76x50)
+        vis_box = (x0 + 7, y0 + 9, x1 - 7, y0 + 61)
+        is_hud = "Materials-" in cmeta["icon"]
+        paste_counter_visual(canvas, load_sprite(cmeta["icon"]), vis_box, is_hud_tile=is_hud, hud_size=(64, 50))
+
+        layers = entry.get("layers")
+        if layers:
+            lw = int(draw.textlength(layers, font=f_layer))
+            bw = lw + 10
+            bx0 = x1 - bw - 4
+            by0 = y0 + 9
+            draw.rounded_rectangle((bx0, by0, bx0 + bw, by0 + 18), radius=4, fill=(112, 56, 18, 255), outline=PALETTE["accent"], width=1)
+            draw.text((bx0 + 5, by0 + 1), layers, font=f_layer, fill=(255, 242, 224, 255))
+
+        label = MATRIX_MINI_LABELS.get(entry["id"], cmeta["short"])
+        tw = draw.textlength(label, font=f_mini)
+        draw.text((x0 + (tile_w - tw) / 2, y0 + 64), label, font=f_mini, fill=st["text"])
+
+
 def render_quick_matrix(data: dict[str, Any]) -> Path:
-    """Render all 17 weapons as a single crisp Discord cheat-sheet matrix."""
+    """Render all 17 threats in one scannable matrix with large sprites and big visual counter tiles."""
     DISCORD_OUT_DIR.mkdir(parents=True, exist_ok=True)
     width = 1920
     margin_x = 32
     table_w = width - margin_x * 2
 
-    # Column widths summing to 1856
+    # 380 + 306 + 210 + 210 + 306 + 444 = 1856
     cols = [
-        ("THREAT WEAPON", 360),
-        ("ARMOR / SHIELDS", 350),
-        ("ANTI-AIR", 270),
-        ("ABSORB / REFLECT", 320),
-        ("SPECIAL", 220),
-        ("KEY CAVEATS", 336),
+        ("THREAT WEAPON", 380),
+        ("ARMOR / SHIELDS", 306),
+        ("ANTI-AIR", 210),
+        ("ABSORB / REFLECT", 210),
+        ("SPECIAL", 306),
+        ("KEY CAVEATS", 444),
     ]
     assert sum(w for _, w in cols) == table_w
 
@@ -594,11 +555,11 @@ def render_quick_matrix(data: dict[str, Any]) -> Path:
 
     f_wname = get_font(18, "bold")
     f_wsub = get_font(13, "regular")
-    f_note = get_font(15, "regular")
+    f_note = get_font(16, "regular")
     f_cat = get_font(17, "bold")
     f_th = get_font(15, "bold")
 
-    # Pre-measure every category block & weapon row
+    spr_box_w, spr_box_h = 148, 96
     rendered_blocks: list[tuple[str, list[dict[str, Any]]]] = []
     for cat in categories:
         cat_weapons = [w for w in weapons if w["category"] == cat]
@@ -606,30 +567,29 @@ def render_quick_matrix(data: dict[str, Any]) -> Path:
             continue
         rows_info: list[dict[str, Any]] = []
         for w in cat_weapons:
-            grp_chips: dict[str, list[Any]] = {}
-            max_chips_h = 0
+            grp_tiles: dict[str, tuple[list[Any], int]] = {}
+            max_tiles_h = 0
             for ci, grp in enumerate(GROUP_ORDER, start=1):
-                cw = cols[ci][1] - 18
                 items = [c for c in w["counters"] if counters_map[c["id"]]["group"] == grp]
-                placed, ch = measure_chip_layout(dd, counters_map, items, cw, compact=True)
-                grp_chips[grp] = placed
-                if ch > max_chips_h:
-                    max_chips_h = ch
+                coords, th = measure_matrix_tiles(items, cols[ci][1])
+                grp_tiles[grp] = (coords, th)
+                if th > max_tiles_h:
+                    max_tiles_h = th
 
             notes = []
             for c in w["counters"]:
                 if c.get("note"):
-                    notes.extend(wrap_text(dd, f"• {counters_map[c['id']]['short']}: {c['note']}", f_note, cols[5][1] - 20))
-            notes_h = len(notes) * 20 + 6 if notes else 0
+                    notes.extend(wrap_text(dd, f"• {counters_map[c['id']]['short']}: {c['note']}", f_note, cols[5][1] - 24))
+            notes_h = len(notes) * 21 + 8 if notes else 0
 
-            title_lines = wrap_text(dd, w["name"], f_wname, cols[0][1] - 114)
-            sub_lines = wrap_text(dd, w["subtitle"], f_wsub, cols[0][1] - 114) if w.get("subtitle") else []
-            title_h = len(title_lines) * 22 + len(sub_lines) * 17 + 12
+            title_lines = wrap_text(dd, w["name"], f_wname, cols[0][1] - spr_box_w - 30)
+            sub_lines = wrap_text(dd, w["subtitle"], f_wsub, cols[0][1] - spr_box_w - 30) if w.get("subtitle") else []
+            title_h = len(title_lines) * 22 + len(sub_lines) * 17 + 16
 
-            row_h = max(72, max_chips_h + 18, notes_h + 16, title_h)
+            row_h = max(spr_box_h + 18, max_tiles_h + 18, notes_h + 16, title_h)
             rows_info.append({
                 "weapon": w,
-                "grp_chips": grp_chips,
+                "grp_tiles": grp_tiles,
                 "notes": notes,
                 "title_lines": title_lines,
                 "sub_lines": sub_lines,
@@ -648,14 +608,13 @@ def render_quick_matrix(data: dict[str, Any]) -> Path:
     draw_header_bar(
         canvas,
         "A Lesson on AEU Counterplay — Part 1 Quick Reference Matrix",
-        "All 17 threats at a glance: armor/shields, anti-air, reflectors, special disruption & key caveats",
+        "All 17 threats at a glance  •  Large sprites, counters & key caveats",
         "PART 1 MATRIX",
         width,
     )
     draw = ImageDraw.Draw(canvas)
 
     ty = header_h + 20
-    # Table header row
     draw.rounded_rectangle((margin_x, ty, width - margin_x, ty + th_h), radius=8, fill=(28, 35, 46, 255), outline=PALETTE["border_strong"], width=1)
     cx = margin_x
     for col_title, cw in cols:
@@ -666,7 +625,6 @@ def render_quick_matrix(data: dict[str, Any]) -> Path:
     ty += th_h
 
     for cat, rows in rendered_blocks:
-        # Category band
         draw.rectangle((margin_x, ty, width - margin_x, ty + cat_h), fill=(25, 31, 40, 255), outline=PALETTE["border"], width=1)
         draw.rectangle((margin_x, ty, margin_x + 5, ty + cat_h), fill=PALETTE["accent"])
         draw.text((margin_x + 16, ty + 8), f"{cat.upper()} ({len(rows)})", font=f_cat, fill=PALETTE["text"])
@@ -678,34 +636,36 @@ def render_quick_matrix(data: dict[str, Any]) -> Path:
             row_bg = PALETTE["surface"] if r_idx % 2 == 0 else (18, 23, 30, 255)
             draw.rectangle((margin_x, ty, width - margin_x, ty + rh), fill=row_bg, outline=PALETTE["border"], width=1)
 
-            # Vertical column dividers
             cx = margin_x
             for _, cw in cols[:-1]:
                 cx += cw
                 draw.line((cx, ty, cx, ty + rh), fill=PALETTE["border"], width=1)
 
-            # Col 0: Weapon sprite + title
-            spr_box = (margin_x + 10, ty + (rh - 54) // 2, margin_x + 96, ty + (rh - 54) // 2 + 54)
-            draw.rounded_rectangle(spr_box, radius=7, fill=PALETTE["surface_sprite"], outline=PALETTE["border"], width=1)
-            spr = fit_image_contain(load_sprite(w["sprite"]), 78, 46)
-            canvas.alpha_composite(spr, (spr_box[0] + (86 - spr.width) // 2, spr_box[1] + (54 - spr.height) // 2))
+            # Col 0: Large threat sprite + wrapped title
+            sb_x0 = margin_x + 10
+            sb_y0 = ty + (rh - spr_box_h) // 2
+            draw.rounded_rectangle((sb_x0, sb_y0, sb_x0 + spr_box_w, sb_y0 + spr_box_h), radius=9, fill=PALETTE["surface_sprite"], outline=PALETTE["border"], width=1)
+            spr = fit_image_contain(load_sprite(w["sprite"]), spr_box_w - 14, spr_box_h - 10)
+            canvas.alpha_composite(spr, (sb_x0 + (spr_box_w - spr.width) // 2, sb_y0 + (spr_box_h - spr.height) // 2))
 
+            wt_x = sb_x0 + spr_box_w + 12
             wt_y = ty + (rh - (len(info["title_lines"]) * 22 + len(info["sub_lines"]) * 17)) // 2
             for ln in info["title_lines"]:
-                draw.text((margin_x + 106, wt_y), ln, font=f_wname, fill=PALETTE["text"])
+                draw.text((wt_x, wt_y), ln, font=f_wname, fill=PALETTE["text"])
                 wt_y += 22
             for sln in info["sub_lines"]:
-                draw.text((margin_x + 106, wt_y), sln, font=f_wsub, fill=PALETTE["muted"])
+                draw.text((wt_x, wt_y), sln, font=f_wsub, fill=PALETTE["muted"])
                 wt_y += 17
 
-            # Cols 1..4: Compact counter chips
+            # Cols 1..4: Visual counter tiles
             cx = margin_x + cols[0][1]
             for ci, grp in enumerate(GROUP_ORDER, start=1):
                 cw = cols[ci][1]
-                placed = info["grp_chips"][grp]
-                if placed:
-                    grp_h = max(py + ch for _, py, _, ch, _, _ in placed)
-                    draw_chip_list(canvas, cx + 9, ty + (rh - grp_h) // 2, placed, compact=True)
+                coords, grp_h = info["grp_tiles"][grp]
+                if coords:
+                    max_rx = max(rx + 90 for rx, _, _ in coords)
+                    start_x = cx + max(8, (cw - max_rx) // 2)
+                    draw_matrix_tiles(canvas, start_x, ty + (rh - grp_h) // 2, coords, counters_map)
                 else:
                     dash = "—"
                     dw = draw.textlength(dash, font=f_note)
@@ -714,12 +674,12 @@ def render_quick_matrix(data: dict[str, Any]) -> Path:
 
             # Col 5: Key caveats
             if info["notes"]:
-                ny = ty + (rh - len(info["notes"]) * 20) // 2
+                ny = ty + (rh - len(info["notes"]) * 21) // 2
                 for nln in info["notes"]:
-                    draw.text((cx + 10, ny), nln, font=f_note, fill=PALETTE["note_text"])
-                    ny += 20
+                    draw.text((cx + 12, ny), nln, font=f_note, fill=PALETTE["note_text"])
+                    ny += 21
             else:
-                draw.text((cx + 14, ty + (rh - 18) // 2), "—", font=f_note, fill=(75, 85, 99, 255))
+                draw.text((cx + 16, ty + (rh - 18) // 2), "—", font=f_note, fill=(75, 85, 99, 255))
 
             ty += rh
 
@@ -746,13 +706,13 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       --muted: #94a3b8;
       --accent: #f0883e;
       --accent-soft: rgba(240, 136, 62, 0.16);
-      --hard-bg: rgba(20, 56, 38, 0.85);
+      --hard-bg: rgba(19, 46, 33, 0.92);
       --hard-bd: #34d399;
       --hard-tx: #d1fae5;
-      --cond-bg: rgba(66, 44, 16, 0.88);
+      --cond-bg: rgba(52, 36, 15, 0.92);
       --cond-bd: #fbbf24;
       --cond-tx: #fef3c7;
-      --util-bg: rgba(23, 46, 77, 0.88);
+      --util-bg: rgba(21, 41, 68, 0.92);
       --util-bd: #60a5fa;
       --util-tx: #dbeafe;
       --radius: 12px;
@@ -935,44 +895,49 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     .lg-cond { background: var(--cond-bg); border-color: var(--cond-bd); color: var(--cond-tx); }
     .lg-util { background: var(--util-bg); border-color: var(--util-bd); color: var(--util-tx); }
 
-    .cards-grid {
+    /* Showcase full-width horizontal cards */
+    .cards-stack {
       padding: 16px 24px 48px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(540px, 100%), 1fr));
-      gap: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
-    .card {
+    .showcase-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
+      display: flex;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .threat-stage {
+      width: 280px;
+      flex: 0 0 auto;
+      padding-right: 22px;
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-    .card-head {
-      display: flex;
-      gap: 14px;
       align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      text-align: center;
+      justify-content: center;
     }
-    .sprite-box {
-      width: 128px;
-      height: 82px;
-      flex: 0 0 auto;
-      border-radius: 9px;
+    .sprite-pedestal {
+      width: 100%;
+      height: 154px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-spr);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 10px;
+      margin-bottom: 12px;
     }
-    .sprite-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .card-title { margin: 0; font-size: 1.15rem; }
-    .card-sub { margin: 2px 0 6px; font-size: 0.84rem; color: var(--muted); }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sprite-pedestal img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .card-title { margin: 0; font-size: 1.2rem; }
+    .card-sub { margin: 3px 0 8px; font-size: 0.83rem; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
     .tag {
       font-size: 0.74rem;
       font-weight: 600;
@@ -987,68 +952,91 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       border-color: var(--accent);
       color: var(--accent);
     }
-    .group-row {
-      display: grid;
-      grid-template-columns: 124px 1fr;
-      gap: 8px 12px;
-      align-items: start;
+    .counters-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      min-width: 0;
     }
-    .group-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      padding-top: 8px;
+    .tiles-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      display: inline-flex;
+    .counter-tile {
+      position: relative;
+      width: 150px;
+      padding: 12px 10px 10px;
+      border-radius: 10px;
+      border: 2px solid;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 8px;
-      padding: 5px 10px 5px 7px;
-      border-radius: 8px;
-      border: 1px solid;
-      font-size: 0.84rem;
-      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.1s ease;
+      color: inherit;
+      text-align: center;
+      transition: transform 0.12s ease;
     }
-    .chip:hover { transform: translateY(-1px); }
-    .chip.tier-hard { background: var(--hard-bg); border-color: var(--hard-bd); color: var(--hard-tx); }
-    .chip.tier-conditional { background: var(--cond-bg); border-color: var(--cond-bd); color: var(--cond-tx); }
-    .chip.tier-utility { background: var(--util-bg); border-color: var(--util-bd); color: var(--util-tx); }
-    .chip-icon {
-      width: 28px;
-      height: 26px;
-      flex: 0 0 auto;
-      display: inline-flex;
+    .counter-tile::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 10px;
+      right: 10px;
+      height: 4px;
+      border-radius: 4px;
+    }
+    .counter-tile:hover { transform: translateY(-2px); }
+    .counter-tile.tier-hard { background: var(--hard-bg); border-color: var(--hard-bd); color: var(--hard-tx); }
+    .counter-tile.tier-hard::before { background: var(--hard-bd); }
+    .counter-tile.tier-conditional { background: var(--cond-bg); border-color: var(--cond-bd); color: var(--cond-tx); }
+    .counter-tile.tier-conditional::before { background: var(--cond-bd); }
+    .counter-tile.tier-utility { background: var(--util-bg); border-color: var(--util-bd); color: var(--util-tx); }
+    .counter-tile.tier-utility::before { background: var(--util-bd); }
+
+    .tile-visual {
+      width: 124px;
+      height: 82px;
+      display: flex;
       align-items: center;
       justify-content: center;
+      margin-top: 2px;
     }
-    .chip-icon img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .chip-icon.hud-tile img {
-      width: 28px;
-      height: 24px;
+    .tile-visual img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .tile-visual.hud-tile img {
+      width: 98px;
+      height: 78px;
       object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid rgba(160, 185, 215, 0.55);
+      border-radius: 7px;
+      border: 1px solid rgba(160, 185, 215, 0.65);
     }
-    .layer-pill {
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: rgba(240, 136, 62, 0.22);
-      border: 1px solid var(--accent);
-      color: #ffe0c2;
+    .tile-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .layer-badge {
+      position: absolute;
+      top: 10px;
+      right: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #703812;
+      border: 1.5px solid var(--accent);
+      color: #fff2e0;
       font-size: 0.74rem;
       font-weight: 700;
     }
     .notes-box {
-      padding: 10px 13px;
+      padding: 11px 14px;
       border-radius: 9px;
       background: rgba(54, 38, 16, 0.75);
       border: 1px solid #78521c;
       color: #fde6a8;
-      font-size: 0.87rem;
+      font-size: 0.9rem;
     }
     .notes-box.all-hard {
       background: rgba(18, 38, 30, 0.75);
@@ -1056,7 +1044,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       color: #bbf7d0;
     }
     .notes-title {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       margin-bottom: 4px;
@@ -1065,13 +1053,14 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     .notes-box ul { margin: 0; padding-left: 18px; }
     .notes-box li + li { margin-top: 3px; }
 
+    /* Matrix View with big visual tiles */
     .matrix-wrap {
       padding: 16px 24px 48px;
       overflow-x: auto;
     }
     table {
       width: 100%;
-      min-width: 1050px;
+      min-width: 1150px;
       border-collapse: collapse;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1093,38 +1082,55 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     tr.cat-row td {
       background: #1a212b;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text);
       border-left: 4px solid var(--accent);
     }
     .tbl-weapon {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 240px;
+      gap: 12px;
+      min-width: 260px;
     }
     .tbl-spr {
-      width: 68px;
-      height: 44px;
+      width: 108px;
+      height: 68px;
       flex: 0 0 auto;
-      border-radius: 6px;
+      border-radius: 8px;
       background: var(--surface-spr);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      padding: 5px;
     }
     .tbl-spr img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .tbl-notes { margin: 0; padding-left: 16px; font-size: 0.83rem; color: #fde6a8; }
-    .empty-state {
-      padding: 48px 16px;
-      text-align: center;
-      color: var(--muted);
+    .mini-tiles { display: flex; flex-wrap: wrap; gap: 7px; }
+    .counter-tile.mini {
+      width: 84px;
+      padding: 8px 5px 6px;
+      gap: 4px;
+      border-width: 1.5px;
+      border-radius: 8px;
     }
-    @media (max-width: 640px) {
-      .group-row { grid-template-columns: 1fr; }
-      .group-label { padding-top: 0; }
+    .counter-tile.mini::before { left: 6px; right: 6px; height: 3px; top: 3px; }
+    .counter-tile.mini .tile-visual { width: 70px; height: 48px; margin-top: 2px; }
+    .counter-tile.mini .tile-visual.hud-tile img { width: 58px; height: 46px; border-radius: 5px; }
+    .counter-tile.mini .tile-label { font-size: 0.7rem; }
+    .counter-tile.mini .layer-badge { top: 6px; right: 4px; padding: 1px 5px; font-size: 0.65rem; }
+    .tbl-notes { margin: 0; padding-left: 16px; font-size: 0.85rem; color: #fde6a8; }
+    .empty-state { padding: 48px 16px; text-align: center; color: var(--muted); }
+
+    @media (max-width: 780px) {
+      .showcase-card { flex-direction: column; }
+      .threat-stage {
+        width: 100%;
+        padding-right: 0;
+        padding-bottom: 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .counter-tile { width: calc(50% - 6px); }
     }
   </style>
 </head>
@@ -1161,7 +1167,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
           </label>
           <div class="toggle-group" aria-label="View mode">
             <button type="button" class="active" data-view="cards">Card View</button>
-            <button type="button" data-view="matrix">Matrix View</button>
+            <button type="button" class="active-off" data-view="matrix">Matrix View</button>
           </div>
         </div>
       </div>
@@ -1184,12 +1190,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
   <script>
     const GUIDE = __GUIDE_JSON__;
     const GROUP_ORDER = ["armor", "aa", "reflect", "special"];
-    const GROUP_LABELS = {
-      armor: "ARMOR / SHIELDS",
-      aa: "ANTI-AIR",
-      reflect: "ABSORB / REFLECT",
-      special: "SPECIAL",
-    };
+    const GROUP_IDX = Object.fromEntries(GROUP_ORDER.map((g, i) => [g, i]));
 
     const state = {
       view: "cards",
@@ -1210,9 +1211,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     function populateCounterSelect() {
       const counts = {};
       for (const w of GUIDE.weapons) {
-        for (const c of w.counters) {
-          counts[c.id] = (counts[c.id] || 0) + 1;
-        }
+        for (const c of w.counters) counts[c.id] = (counts[c.id] || 0) + 1;
       }
       els.counterSelect.innerHTML = "";
       const allOpt = document.createElement("option");
@@ -1230,9 +1229,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
 
     function renderPills() {
       const counts = { All: GUIDE.weapons.length };
-      for (const w of GUIDE.weapons) {
-        counts[w.category] = (counts[w.category] || 0) + 1;
-      }
+      for (const w of GUIDE.weapons) counts[w.category] = (counts[w.category] || 0) + 1;
       const list = ["All", ...GUIDE.categories.filter((c) => counts[c])];
       els.pills.innerHTML = "";
       for (const cat of list) {
@@ -1259,71 +1256,78 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
           const cm = GUIDE.counters[c.id];
           return `${cm.name} ${cm.short} ${c.note || ""}`;
         }).join(" ");
-        const hay = `${w.name} ${w.subtitle || ""} ${w.category} ${w.mod} ${counterText}`.toLowerCase();
-        return hay.includes(q);
+        return `${w.name} ${w.subtitle || ""} ${w.category} ${w.mod} ${counterText}`.toLowerCase().includes(q);
       });
     }
 
-    function makeChip(c, compact) {
+    function sortByGroup(counters) {
+      return [...counters].sort((a, b) => {
+        const ga = GROUP_IDX[GUIDE.counters[a.id].group] ?? 99;
+        const gb = GROUP_IDX[GUIDE.counters[b.id].group] ?? 99;
+        return ga - gb;
+      });
+    }
+
+    function makeTile(c, mini) {
       const cm = GUIDE.counters[c.id];
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = `chip tier-${c.tier || "hard"}`;
-      chip.title = `Filter by ${cm.name}`;
-      chip.addEventListener("click", () => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = `counter-tile tier-${c.tier || "hard"}${mini ? " mini" : ""}`;
+      tile.title = `Filter by ${cm.name}`;
+      tile.addEventListener("click", () => {
         state.counterId = (state.counterId === c.id) ? "all" : c.id;
         els.counterSelect.value = state.counterId;
         render();
       });
 
-      const iconWrap = document.createElement("span");
-      iconWrap.className = "chip-icon" + (cm.isHudTile ? " hud-tile" : "");
+      const vis = document.createElement("div");
+      vis.className = "tile-visual" + (cm.isHudTile ? " hud-tile" : "");
       const img = document.createElement("img");
       img.src = cm.url;
       img.alt = cm.name;
-      iconWrap.appendChild(img);
-      chip.appendChild(iconWrap);
-
-      const label = document.createElement("span");
-      label.textContent = compact ? cm.short : cm.name;
-      chip.appendChild(label);
+      vis.appendChild(img);
+      tile.appendChild(vis);
 
       if (c.layers) {
-        const lp = document.createElement("span");
-        lp.className = "layer-pill";
-        lp.textContent = c.layers;
-        chip.appendChild(lp);
+        const lb = document.createElement("span");
+        lb.className = "layer-badge";
+        lb.textContent = c.layers;
+        tile.appendChild(lb);
       }
-      return chip;
+
+      const lbl = document.createElement("span");
+      lbl.className = "tile-label";
+      lbl.textContent = mini ? (cm.miniLabel || cm.short) : cm.name;
+      tile.appendChild(lbl);
+      return tile;
     }
 
     function renderCards(list) {
-      const grid = document.createElement("div");
-      grid.className = "cards-grid";
+      const stack = document.createElement("div");
+      stack.className = "cards-stack";
       for (const w of list) {
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = "showcase-card";
 
-        const head = document.createElement("div");
-        head.className = "card-head";
-        const sbox = document.createElement("div");
-        sbox.className = "sprite-box";
+        const left = document.createElement("div");
+        left.className = "threat-stage";
+        const ped = document.createElement("div");
+        ped.className = "sprite-pedestal";
         const simg = document.createElement("img");
         simg.src = w.url;
         simg.alt = w.name;
-        sbox.appendChild(simg);
-        head.appendChild(sbox);
+        ped.appendChild(simg);
+        left.appendChild(ped);
 
-        const hmeta = document.createElement("div");
         const h2 = document.createElement("h2");
         h2.className = "card-title";
         h2.textContent = w.name;
-        hmeta.appendChild(h2);
+        left.appendChild(h2);
         if (w.subtitle) {
           const p = document.createElement("p");
           p.className = "card-sub";
           p.textContent = `Also called: ${w.subtitle}`;
-          hmeta.appendChild(p);
+          left.appendChild(p);
         }
         const trow = document.createElement("div");
         trow.className = "tag-row";
@@ -1334,24 +1338,15 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         t2.className = "tag";
         t2.textContent = w.mod;
         trow.append(t1, t2);
-        hmeta.appendChild(trow);
-        head.appendChild(hmeta);
-        card.appendChild(head);
+        left.appendChild(trow);
+        card.appendChild(left);
 
-        for (const grp of GROUP_ORDER) {
-          const items = w.counters.filter((c) => GUIDE.counters[c.id].group === grp);
-          if (!items.length) continue;
-          const row = document.createElement("div");
-          row.className = "group-row";
-          const lbl = document.createElement("div");
-          lbl.className = "group-label";
-          lbl.textContent = GROUP_LABELS[grp];
-          const cw = document.createElement("div");
-          cw.className = "chips-wrap";
-          for (const c of items) cw.appendChild(makeChip(c, false));
-          row.append(lbl, cw);
-          card.appendChild(row);
-        }
+        const right = document.createElement("div");
+        right.className = "counters-stage";
+        const tgrid = document.createElement("div");
+        tgrid.className = "tiles-grid";
+        for (const c of sortByGroup(w.counters)) tgrid.appendChild(makeTile(c, false));
+        right.appendChild(tgrid);
 
         const noted = w.counters.filter((c) => c.note);
         if (noted.length) {
@@ -1368,11 +1363,12 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
             ul.appendChild(li);
           }
           nb.append(nt, ul);
-          card.appendChild(nb);
+          right.appendChild(nb);
         }
-        grid.appendChild(card);
+        card.appendChild(right);
+        stack.appendChild(card);
       }
-      els.content.appendChild(grid);
+      els.content.appendChild(stack);
     }
 
     function renderMatrix(list) {
@@ -1406,7 +1402,6 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
 
         for (const w of catItems) {
           const tr = document.createElement("tr");
-
           const td0 = document.createElement("td");
           const tw = document.createElement("div");
           tw.className = "tbl-weapon";
@@ -1436,8 +1431,8 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
             const items = w.counters.filter((c) => GUIDE.counters[c.id].group === grp);
             if (items.length) {
               const cw = document.createElement("div");
-              cw.className = "chips-wrap";
-              for (const c of items) cw.appendChild(makeChip(c, true));
+              cw.className = "mini-tiles";
+              for (const c of items) cw.appendChild(makeTile(c, true));
               td.appendChild(cw);
             } else {
               td.textContent = "—";
@@ -1531,6 +1526,7 @@ def build_web_guide(data: dict[str, Any], discord_paths: list[Path]) -> Path:
     for cid, cmeta in data["counters"].items():
         web_data["counters"][cid] = {
             **cmeta,
+            "miniLabel": MATRIX_MINI_LABELS.get(cid, cmeta["short"]),
             "url": encode_rel_url(cmeta["icon"], prefix="../"),
             "isHudTile": "Materials-" in cmeta["icon"],
         }
@@ -1543,9 +1539,10 @@ def build_web_guide(data: dict[str, Any], discord_paths: list[Path]) -> Path:
     dl_links = []
     label_map = {
         "Part1_Quick_Matrix.png": "Quick Matrix",
-        "Part1_Cards_1_Beams_and_Kinetics.png": "Cards 1: Beams & Kinetics",
-        "Part1_Cards_2_RapidFire_and_Heavy.png": "Cards 2: Rapid Fire & Heavy",
-        "Part1_Cards_3_Superweapons_and_Strikes.png": "Cards 3: Strikes & Nukes",
+        "Part1_Sheet1_Beams_and_Snipers.png": "Sheet 1: Beams & Snipers",
+        "Part1_Sheet2_Kinetics_and_Rapid_Fire.png": "Sheet 2: Kinetics & Rapid Fire",
+        "Part1_Sheet3_Artillery_and_Warheads.png": "Sheet 3: Artillery & Warheads",
+        "Part1_Sheet4_Aircraft_and_Orbital.png": "Sheet 4: Aircraft & Orbital",
     }
     for dp in discord_paths:
         rel = dp.relative_to(ROOT_DIR).as_posix()
@@ -1568,24 +1565,15 @@ def build_web_guide(data: dict[str, Any], discord_paths: list[Path]) -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build interactive guide & Discord PNG sheets from guides/counterplay.json.")
-    parser.add_argument("--refresh-assets", action="store_true", help="Regenerate return-to-sender.png icon")
-    args = parser.parse_args()
-
-    rts_path = ensure_return_to_sender_icon(force=args.refresh_assets)
-    print(f"Icon ready: {rts_path}")
-
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    weapons_by_id = {w["id"]: w for w in data["weapons"]}
-    counters_map = data["counters"]
-
     discord_paths: list[Path] = []
+
     matrix_path = render_quick_matrix(data)
     discord_paths.append(matrix_path)
     print(f"Rendered: {matrix_path} ({Image.open(matrix_path).size})")
 
-    for fname, title, wids in SHEET_SPECS:
-        p = render_card_sheet(fname, title, wids, weapons_by_id, counters_map, data["meta"]["part"])
+    for fname, title, cat_name in SHEET_SPECS:
+        p = render_category_sheet(fname, title, cat_name, data)
         discord_paths.append(p)
         print(f"Rendered: {p} ({Image.open(p).size})")
 

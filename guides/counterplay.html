@@ -15,13 +15,13 @@
       --muted: #94a3b8;
       --accent: #f0883e;
       --accent-soft: rgba(240, 136, 62, 0.16);
-      --hard-bg: rgba(20, 56, 38, 0.85);
+      --hard-bg: rgba(19, 46, 33, 0.92);
       --hard-bd: #34d399;
       --hard-tx: #d1fae5;
-      --cond-bg: rgba(66, 44, 16, 0.88);
+      --cond-bg: rgba(52, 36, 15, 0.92);
       --cond-bd: #fbbf24;
       --cond-tx: #fef3c7;
-      --util-bg: rgba(23, 46, 77, 0.88);
+      --util-bg: rgba(21, 41, 68, 0.92);
       --util-bd: #60a5fa;
       --util-tx: #dbeafe;
       --radius: 12px;
@@ -204,44 +204,49 @@
     .lg-cond { background: var(--cond-bg); border-color: var(--cond-bd); color: var(--cond-tx); }
     .lg-util { background: var(--util-bg); border-color: var(--util-bd); color: var(--util-tx); }
 
-    .cards-grid {
+    /* Showcase full-width horizontal cards */
+    .cards-stack {
       padding: 16px 24px 48px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(540px, 100%), 1fr));
-      gap: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
-    .card {
+    .showcase-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
+      display: flex;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .threat-stage {
+      width: 280px;
+      flex: 0 0 auto;
+      padding-right: 22px;
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-    .card-head {
-      display: flex;
-      gap: 14px;
       align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      text-align: center;
+      justify-content: center;
     }
-    .sprite-box {
-      width: 128px;
-      height: 82px;
-      flex: 0 0 auto;
-      border-radius: 9px;
+    .sprite-pedestal {
+      width: 100%;
+      height: 154px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-spr);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 10px;
+      margin-bottom: 12px;
     }
-    .sprite-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .card-title { margin: 0; font-size: 1.15rem; }
-    .card-sub { margin: 2px 0 6px; font-size: 0.84rem; color: var(--muted); }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sprite-pedestal img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .card-title { margin: 0; font-size: 1.2rem; }
+    .card-sub { margin: 3px 0 8px; font-size: 0.83rem; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
     .tag {
       font-size: 0.74rem;
       font-weight: 600;
@@ -256,68 +261,91 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-    .group-row {
-      display: grid;
-      grid-template-columns: 124px 1fr;
-      gap: 8px 12px;
-      align-items: start;
+    .counters-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      min-width: 0;
     }
-    .group-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      padding-top: 8px;
+    .tiles-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      display: inline-flex;
+    .counter-tile {
+      position: relative;
+      width: 150px;
+      padding: 12px 10px 10px;
+      border-radius: 10px;
+      border: 2px solid;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 8px;
-      padding: 5px 10px 5px 7px;
-      border-radius: 8px;
-      border: 1px solid;
-      font-size: 0.84rem;
-      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.1s ease;
+      color: inherit;
+      text-align: center;
+      transition: transform 0.12s ease;
     }
-    .chip:hover { transform: translateY(-1px); }
-    .chip.tier-hard { background: var(--hard-bg); border-color: var(--hard-bd); color: var(--hard-tx); }
-    .chip.tier-conditional { background: var(--cond-bg); border-color: var(--cond-bd); color: var(--cond-tx); }
-    .chip.tier-utility { background: var(--util-bg); border-color: var(--util-bd); color: var(--util-tx); }
-    .chip-icon {
-      width: 28px;
-      height: 26px;
-      flex: 0 0 auto;
-      display: inline-flex;
+    .counter-tile::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 10px;
+      right: 10px;
+      height: 4px;
+      border-radius: 4px;
+    }
+    .counter-tile:hover { transform: translateY(-2px); }
+    .counter-tile.tier-hard { background: var(--hard-bg); border-color: var(--hard-bd); color: var(--hard-tx); }
+    .counter-tile.tier-hard::before { background: var(--hard-bd); }
+    .counter-tile.tier-conditional { background: var(--cond-bg); border-color: var(--cond-bd); color: var(--cond-tx); }
+    .counter-tile.tier-conditional::before { background: var(--cond-bd); }
+    .counter-tile.tier-utility { background: var(--util-bg); border-color: var(--util-bd); color: var(--util-tx); }
+    .counter-tile.tier-utility::before { background: var(--util-bd); }
+
+    .tile-visual {
+      width: 124px;
+      height: 82px;
+      display: flex;
       align-items: center;
       justify-content: center;
+      margin-top: 2px;
     }
-    .chip-icon img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .chip-icon.hud-tile img {
-      width: 28px;
-      height: 24px;
+    .tile-visual img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .tile-visual.hud-tile img {
+      width: 98px;
+      height: 78px;
       object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid rgba(160, 185, 215, 0.55);
+      border-radius: 7px;
+      border: 1px solid rgba(160, 185, 215, 0.65);
     }
-    .layer-pill {
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: rgba(240, 136, 62, 0.22);
-      border: 1px solid var(--accent);
-      color: #ffe0c2;
+    .tile-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .layer-badge {
+      position: absolute;
+      top: 10px;
+      right: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #703812;
+      border: 1.5px solid var(--accent);
+      color: #fff2e0;
       font-size: 0.74rem;
       font-weight: 700;
     }
     .notes-box {
-      padding: 10px 13px;
+      padding: 11px 14px;
       border-radius: 9px;
       background: rgba(54, 38, 16, 0.75);
       border: 1px solid #78521c;
       color: #fde6a8;
-      font-size: 0.87rem;
+      font-size: 0.9rem;
     }
     .notes-box.all-hard {
       background: rgba(18, 38, 30, 0.75);
@@ -325,7 +353,7 @@
       color: #bbf7d0;
     }
     .notes-title {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       margin-bottom: 4px;
@@ -334,13 +362,14 @@
     .notes-box ul { margin: 0; padding-left: 18px; }
     .notes-box li + li { margin-top: 3px; }
 
+    /* Matrix View with big visual tiles */
     .matrix-wrap {
       padding: 16px 24px 48px;
       overflow-x: auto;
     }
     table {
       width: 100%;
-      min-width: 1050px;
+      min-width: 1150px;
       border-collapse: collapse;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -362,38 +391,55 @@
     tr.cat-row td {
       background: #1a212b;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text);
       border-left: 4px solid var(--accent);
     }
     .tbl-weapon {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 240px;
+      gap: 12px;
+      min-width: 260px;
     }
     .tbl-spr {
-      width: 68px;
-      height: 44px;
+      width: 108px;
+      height: 68px;
       flex: 0 0 auto;
-      border-radius: 6px;
+      border-radius: 8px;
       background: var(--surface-spr);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      padding: 5px;
     }
     .tbl-spr img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .tbl-notes { margin: 0; padding-left: 16px; font-size: 0.83rem; color: #fde6a8; }
-    .empty-state {
-      padding: 48px 16px;
-      text-align: center;
-      color: var(--muted);
+    .mini-tiles { display: flex; flex-wrap: wrap; gap: 7px; }
+    .counter-tile.mini {
+      width: 84px;
+      padding: 8px 5px 6px;
+      gap: 4px;
+      border-width: 1.5px;
+      border-radius: 8px;
     }
-    @media (max-width: 640px) {
-      .group-row { grid-template-columns: 1fr; }
-      .group-label { padding-top: 0; }
+    .counter-tile.mini::before { left: 6px; right: 6px; height: 3px; top: 3px; }
+    .counter-tile.mini .tile-visual { width: 70px; height: 48px; margin-top: 2px; }
+    .counter-tile.mini .tile-visual.hud-tile img { width: 58px; height: 46px; border-radius: 5px; }
+    .counter-tile.mini .tile-label { font-size: 0.7rem; }
+    .counter-tile.mini .layer-badge { top: 6px; right: 4px; padding: 1px 5px; font-size: 0.65rem; }
+    .tbl-notes { margin: 0; padding-left: 16px; font-size: 0.85rem; color: #fde6a8; }
+    .empty-state { padding: 48px 16px; text-align: center; color: var(--muted); }
+
+    @media (max-width: 780px) {
+      .showcase-card { flex-direction: column; }
+      .threat-stage {
+        width: 100%;
+        padding-right: 0;
+        padding-bottom: 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .counter-tile { width: calc(50% - 6px); }
     }
   </style>
 </head>
@@ -413,9 +459,10 @@
       <div class="discord-strip">
         <strong>Discord Cheat-Sheet PNGs:</strong>
         <a class="dl-pill" href="../guides/discord/Part1_Quick_Matrix.png" download="Part1_Quick_Matrix.png">Quick Matrix</a>
-        <a class="dl-pill" href="../guides/discord/Part1_Cards_1_Beams_and_Kinetics.png" download="Part1_Cards_1_Beams_and_Kinetics.png">Cards 1: Beams & Kinetics</a>
-        <a class="dl-pill" href="../guides/discord/Part1_Cards_2_RapidFire_and_Heavy.png" download="Part1_Cards_2_RapidFire_and_Heavy.png">Cards 2: Rapid Fire & Heavy</a>
-        <a class="dl-pill" href="../guides/discord/Part1_Cards_3_Superweapons_and_Strikes.png" download="Part1_Cards_3_Superweapons_and_Strikes.png">Cards 3: Strikes & Nukes</a>
+        <a class="dl-pill" href="../guides/discord/Part1_Sheet1_Beams_and_Snipers.png" download="Part1_Sheet1_Beams_and_Snipers.png">Sheet 1: Beams & Snipers</a>
+        <a class="dl-pill" href="../guides/discord/Part1_Sheet2_Kinetics_and_Rapid_Fire.png" download="Part1_Sheet2_Kinetics_and_Rapid_Fire.png">Sheet 2: Kinetics & Rapid Fire</a>
+        <a class="dl-pill" href="../guides/discord/Part1_Sheet3_Artillery_and_Warheads.png" download="Part1_Sheet3_Artillery_and_Warheads.png">Sheet 3: Artillery & Warheads</a>
+        <a class="dl-pill" href="../guides/discord/Part1_Sheet4_Aircraft_and_Orbital.png" download="Part1_Sheet4_Aircraft_and_Orbital.png">Sheet 4: Aircraft & Orbital</a>
       </div>
     </div>
   </header>
@@ -433,7 +480,7 @@
           </label>
           <div class="toggle-group" aria-label="View mode">
             <button type="button" class="active" data-view="cards">Card View</button>
-            <button type="button" data-view="matrix">Matrix View</button>
+            <button type="button" class="active-off" data-view="matrix">Matrix View</button>
           </div>
         </div>
       </div>
@@ -454,14 +501,9 @@
   </div>
 
   <script>
-    const GUIDE = {"meta": {"title": "A Lesson on AEU Counterplay", "part": "Part 1", "subtitle": "Structured counterplay reference for Alex Extra Upgrades & AEU: Super Weapons", "author": "FenonEN", "repoUrl": "https://github.com/FenonEN/Forts-RTS-Alex-Extra-Guides"}, "categories": ["Beams & Snipers", "Kinetics & Rapid Fire", "Artillery & Warheads", "Aircraft & Orbital"], "counters": {"composite_armor": {"name": "Composite Armor", "short": "Composite Armor", "group": "armor", "icon": "guides/assets/materials/Materials-CompositeArmour.png", "url": "../guides/assets/materials/Materials-CompositeArmour.png", "isHudTile": true}, "heavy_armor": {"name": "Heavy Armor", "short": "Heavy Armor", "group": "armor", "icon": "guides/assets/materials/Materials-Heavy-Armour.png", "url": "../guides/assets/materials/Materials-Heavy-Armour.png", "isHudTile": true}, "heavy_shield": {"name": "Heavy Energy Shield", "short": "Heavy Shield", "group": "armor", "icon": "guides/assets/materials/Materials-HeavyEnergy.png", "url": "../guides/assets/materials/Materials-HeavyEnergy.png", "isHudTile": true}, "instant_shield": {"name": "Instant Energy Shield", "short": "Instant Shield", "group": "armor", "icon": "guides/assets/materials/Materials-InstantEnergy.png", "url": "../guides/assets/materials/Materials-InstantEnergy.png", "isHudTile": true}, "instant_bracing": {"name": "Instant Bracing", "short": "Instant Bracing", "group": "armor", "icon": "guides/assets/materials/Materials-Instant-Bracing.png", "url": "../guides/assets/materials/Materials-Instant-Bracing.png", "isHudTile": true}, "pillar": {"name": "Pillar / Rigid Support", "short": "Pillar Support", "group": "armor", "icon": "guides/assets/materials/Materials-Pillar.png", "url": "../guides/assets/materials/Materials-Pillar.png", "isHudTile": true}, "manual_aa": {"name": "Manual Anti-Air", "short": "Manual AA", "group": "aa", "icon": "Weapon Sprites/Alex Extra Upgrades/Fragminigun.png", "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Fragminigun.png", "isHudTile": false}, "auto_aa": {"name": "Automatic Anti-Air", "short": "Auto AA (25mm)", "group": "aa", "icon": "Weapon Sprites/Alex Extra Upgrades/25mm Anti-Missile Cannon.png", "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/25mm%20Anti-Missile%20Cannon.png", "isHudTile": false}, "energy_absorber": {"name": "Energy Absorber", "short": "Energy Absorber", "group": "reflect", "icon": "Weapon Sprites/Extracted From Ingame/Energy Absorber.png", "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Energy%20Absorber.png", "isHudTile": false}, "return_to_sender": {"name": "Return to Sender", "short": "Return to Sender", "group": "reflect", "icon": "guides/assets/materials/return-to-sender.png", "url": "../guides/assets/materials/return-to-sender.png", "isHudTile": false}, "decoy_ammo": {"name": "Decoy Ammunition", "short": "Decoy Ammo", "group": "special", "icon": "Weapon Sprites/Extracted From Ingame/Harpoon MkII.png", "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Harpoon%20MkII.png", "isHudTile": false}, "smoke_return": {"name": "Missile Returning Smoke Bombs", "short": "Returning Smoke", "group": "special", "icon": "Weapon Sprites/Extracted From Ingame/Smoke Bomb MkII.png", "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Smoke%20Bomb%20MkII.png", "isHudTile": false}, "magna_drop": {"name": "Magna Drop / Magnet Launcher", "short": "Magna Drop", "group": "special", "icon": "Weapon Sprites/Extracted From Ingame/Magnet Launcher.png", "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Magnet%20Launcher.png", "isHudTile": false}}, "weapons": [{"id": "terrabeamomutron_2000", "name": "Terrabeamomutron 2000", "category": "Beams & Snipers", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/AEU Super Weapons/Terrabeamomutron 2000.png", "counters": [{"id": "instant_shield", "tier": "hard"}, {"id": "heavy_shield", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}], "url": "../Weapon%20Sprites/AEU%20Super%20Weapons/Terrabeamomutron%202000.png"}, {"id": "ultraconcentrated_laser", "name": "Ultraconcentrated Laser", "category": "Beams & Snipers", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Ultraconcentrated Laser.png", "counters": [{"id": "instant_shield", "tier": "hard"}, {"id": "heavy_shield", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Ultraconcentrated%20Laser.png"}, {"id": "hydraconcentrated_laser", "name": "Hydraconcentrated Laser", "category": "Beams & Snipers", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Hydraconcentrated Laser.png", "counters": [{"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Hydraconcentrated%20Laser.png"}, {"id": "rapper", "name": "R.A.P.P.E.R", "subtitle": "Rigid Armour Piercing Polished Exterminator Rifle", "category": "Beams & Snipers", "mod": "AEU (Dev Patch 120)", "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/R.A.P.P.E.R (Rigid Armour Piercing Polished Exterminator Rifle).png", "counters": [{"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "conditional", "note": "Imperfect counter"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades%20%28Dev%20Patch%20120%20-%20Changed%20%26%20New%29/R.A.P.P.E.R%20%28Rigid%20Armour%20Piercing%20Polished%20Exterminator%20Rifle%29.png"}, {"id": "scrapper", "name": "Scrapper", "category": "Kinetics & Rapid Fire", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/AEU Super Weapons/Scrapper.png", "counters": [{"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/AEU%20Super%20Weapons/Scrapper.png"}, {"id": "cannon_mkv", "name": "Cannon MkV", "category": "Kinetics & Rapid Fire", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Cannon MkV.png", "counters": [{"id": "composite_armor", "tier": "hard"}, {"id": "instant_shield", "tier": "conditional", "note": "Splash DMG destroys instant shields"}, {"id": "heavy_shield", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Cannon%20MkV.png"}, {"id": "100mm_autoreloaded_cannon", "name": "100mm Autoreloaded Cannon", "category": "Kinetics & Rapid Fire", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/AEU Super Weapons/100mm Autoreloaded Cannon.png", "counters": [{"id": "composite_armor", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/AEU%20Super%20Weapons/100mm%20Autoreloaded%20Cannon.png"}, {"id": "sprayer", "name": "Sprayer", "category": "Kinetics & Rapid Fire", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Sprayer.png", "counters": [{"id": "auto_aa", "tier": "hard"}, {"id": "heavy_armor", "tier": "conditional", "layers": "2x", "note": "2 layers assuming diverging fire"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Sprayer.png"}, {"id": "fragminigun", "name": "Fragminigun", "category": "Kinetics & Rapid Fire", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Fragminigun.png", "counters": [{"id": "instant_shield", "tier": "conditional", "note": "Requires decently strong supporting structure to hold it"}, {"id": "heavy_shield", "tier": "conditional", "note": "+ A bit of distance"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Fragminigun.png"}, {"id": "metal_mower", "name": "Metal Mower", "subtitle": "Metal Shredder", "category": "Kinetics & Rapid Fire", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Extracted From Ingame/Metal Mower.png", "counters": [{"id": "heavy_armor", "tier": "hard"}, {"id": "heavy_shield", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Metal%20Mower.png"}, {"id": "nuclear_impulsive_rocket", "name": "Nuclear Impulsive Rocket Launcher", "category": "Artillery & Warheads", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Semi Nuclear-Impulsive Rocket Launcher.png", "counters": [{"id": "instant_bracing", "tier": "hard", "note": "Does hilariously little damage"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Semi%20Nuclear-Impulsive%20Rocket%20Launcher.png"}, {"id": "nuclear_emp_warhead", "name": "Nuclear EMP Warhead", "category": "Artillery & Warheads", "mod": "AEU (Dev Patch 120)", "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/Nuclear EMP Warhead.png", "counters": [{"id": "instant_bracing", "tier": "conditional", "note": "1 piece is enough, but avoid multiple exploding close to your base"}, {"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "decoy_ammo", "tier": "utility"}, {"id": "smoke_return", "tier": "utility"}, {"id": "magna_drop", "tier": "utility"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades%20%28Dev%20Patch%20120%20-%20Changed%20%26%20New%29/Nuclear%20EMP%20Warhead.png"}, {"id": "nuclear_howitzer", "name": "Nuclear Howitzer", "category": "Artillery & Warheads", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/Extracted From Ingame/Nuclear Howitzer.png", "counters": [{"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "instant_bracing", "tier": "conditional", "note": "Perfect tanking requires five 3-long boxes of horizontal distance from center of explosion"}, {"id": "magna_drop", "tier": "utility", "note": "Magnet Launcher affects enemy howitzers"}], "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Nuclear%20Howitzer.png"}, {"id": "162mm_aphe_deckgun", "name": "162mm APHE Deckgun", "category": "Artillery & Warheads", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/AEU Super Weapons/162mm APHE Deckgun.png", "counters": [{"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "composite_armor", "tier": "conditional", "layers": "4x+", "note": "Penetrates 3 pieces of Composite Armor"}, {"id": "heavy_shield", "tier": "hard"}, {"id": "instant_shield", "tier": "conditional", "note": "Stops penetration; splash damage destroys instant shields"}], "url": "../Weapon%20Sprites/AEU%20Super%20Weapons/162mm%20APHE%20Deckgun.png"}, {"id": "nighthawk_b61", "name": "Nighthawk (B61) Ammunition", "category": "Aircraft & Orbital", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/Extracted From Ingame/Nighthawk (B61).png", "counters": [{"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "instant_bracing", "tier": "conditional", "note": "Perfect tanking requires six 3-long boxes of vertical distance from center of explosion"}], "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Nighthawk%20%28B61%29.png"}, {"id": "orbital_tractor", "name": "Orbital Tractor Ammunition", "category": "Aircraft & Orbital", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Ammunition/Orbital Tractor Ammunition.png", "counters": [{"id": "instant_shield", "tier": "conditional", "note": "A single exposed non-shield strut could lead to disastrous consequences"}, {"id": "pillar", "tier": "conditional", "note": "Tanking requires extremely rigid and strong supporting materials"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Ammunition/Orbital%20Tractor%20Ammunition.png"}, {"id": "orbital_bfg9000", "name": "Orbital BFG9000 Ammunition", "category": "Aircraft & Orbital", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/AEU Super Weapons/Ammunition/Orbital BFG9000 Ammunition.png", "counters": [{"id": "composite_armor", "tier": "conditional", "layers": "6x", "note": "Tanking requires 6 pieces of Composite Armor and a base capable of withstanding heavy splash damage"}, {"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}], "url": "../Weapon%20Sprites/AEU%20Super%20Weapons/Ammunition/Orbital%20BFG9000%20Ammunition.png"}]};
+    const GUIDE = {"meta": {"title": "A Lesson on AEU Counterplay", "part": "Part 1", "subtitle": "Structured counterplay reference for Alex Extra Upgrades & AEU: Super Weapons", "author": "FenonEN", "repoUrl": "https://github.com/FenonEN/Forts-RTS-Alex-Extra-Guides"}, "categories": ["Beams & Snipers", "Kinetics & Rapid Fire", "Artillery & Warheads", "Aircraft & Orbital"], "counters": {"composite_armor": {"name": "Composite Armor", "short": "Composite Armor", "group": "armor", "icon": "guides/assets/materials/Materials-CompositeArmour.png", "miniLabel": "Composite", "url": "../guides/assets/materials/Materials-CompositeArmour.png", "isHudTile": true}, "heavy_armor": {"name": "Heavy Armor", "short": "Heavy Armor", "group": "armor", "icon": "guides/assets/materials/Materials-Heavy-Armour.png", "miniLabel": "Heavy Armor", "url": "../guides/assets/materials/Materials-Heavy-Armour.png", "isHudTile": true}, "heavy_shield": {"name": "Heavy Energy Shield", "short": "Heavy Shield", "group": "armor", "icon": "guides/assets/materials/Materials-HeavyEnergy.png", "miniLabel": "Heavy Shield", "url": "../guides/assets/materials/Materials-HeavyEnergy.png", "isHudTile": true}, "instant_shield": {"name": "Instant Energy Shield", "short": "Instant Shield", "group": "armor", "icon": "guides/assets/materials/Materials-InstantEnergy.png", "miniLabel": "Inst. Shield", "url": "../guides/assets/materials/Materials-InstantEnergy.png", "isHudTile": true}, "instant_bracing": {"name": "Instant Bracing", "short": "Instant Bracing", "group": "armor", "icon": "guides/assets/materials/Materials-Instant-Bracing.png", "miniLabel": "Inst. Bracing", "url": "../guides/assets/materials/Materials-Instant-Bracing.png", "isHudTile": true}, "pillar": {"name": "Pillar / Rigid Support", "short": "Pillar Support", "group": "armor", "icon": "guides/assets/materials/Materials-Pillar.png", "miniLabel": "Pillar", "url": "../guides/assets/materials/Materials-Pillar.png", "isHudTile": true}, "manual_aa": {"name": "Manual Anti-Air", "short": "Manual AA", "group": "aa", "icon": "Weapon Sprites/Alex Extra Upgrades/Fragminigun.png", "miniLabel": "Manual AA", "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Fragminigun.png", "isHudTile": false}, "auto_aa": {"name": "Automatic Anti-Air", "short": "Auto AA (25mm)", "group": "aa", "icon": "Weapon Sprites/Alex Extra Upgrades/25mm Anti-Missile Cannon.png", "miniLabel": "Auto AA", "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/25mm%20Anti-Missile%20Cannon.png", "isHudTile": false}, "energy_absorber": {"name": "Energy Absorber", "short": "Energy Absorber", "group": "reflect", "icon": "Weapon Sprites/Extracted From Ingame/Energy Absorber.png", "miniLabel": "Absorber", "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Energy%20Absorber.png", "isHudTile": false}, "return_to_sender": {"name": "Return to Sender", "short": "Return to Sender", "group": "reflect", "icon": "guides/assets/materials/Materials-Portal.png", "miniLabel": "Portal / RTS", "url": "../guides/assets/materials/Materials-Portal.png", "isHudTile": true}, "decoy_ammo": {"name": "Decoy Ammunition", "short": "Decoy Ammo", "group": "special", "icon": "Weapon Sprites/Extracted From Ingame/Harpoon MkII.png", "miniLabel": "Decoy Ammo", "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Harpoon%20MkII.png", "isHudTile": false}, "smoke_return": {"name": "Missile Returning Smoke Bombs", "short": "Returning Smoke", "group": "special", "icon": "Weapon Sprites/Extracted From Ingame/Smoke Bomb MkII.png", "miniLabel": "Smoke Return", "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Smoke%20Bomb%20MkII.png", "isHudTile": false}, "magna_drop": {"name": "Magna Drop / Magnet Launcher", "short": "Magna Drop", "group": "special", "icon": "Weapon Sprites/Extracted From Ingame/Magnet Launcher.png", "miniLabel": "Magna Drop", "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Magnet%20Launcher.png", "isHudTile": false}}, "weapons": [{"id": "terrabeamomutron_2000", "name": "Terrabeamomutron 2000", "category": "Beams & Snipers", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/AEU Super Weapons/Terrabeamomutron 2000.png", "counters": [{"id": "instant_shield", "tier": "hard"}, {"id": "heavy_shield", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}], "url": "../Weapon%20Sprites/AEU%20Super%20Weapons/Terrabeamomutron%202000.png"}, {"id": "ultraconcentrated_laser", "name": "Ultraconcentrated Laser", "category": "Beams & Snipers", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Ultraconcentrated Laser.png", "counters": [{"id": "instant_shield", "tier": "hard"}, {"id": "heavy_shield", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Ultraconcentrated%20Laser.png"}, {"id": "hydraconcentrated_laser", "name": "Hydraconcentrated Laser", "category": "Beams & Snipers", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Hydraconcentrated Laser.png", "counters": [{"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Hydraconcentrated%20Laser.png"}, {"id": "rapper", "name": "R.A.P.P.E.R", "subtitle": "Rigid Armour Piercing Polished Exterminator Rifle", "category": "Beams & Snipers", "mod": "AEU (Dev Patch 120)", "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/R.A.P.P.E.R (Rigid Armour Piercing Polished Exterminator Rifle).png", "counters": [{"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "conditional", "note": "Imperfect counter"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades%20%28Dev%20Patch%20120%20-%20Changed%20%26%20New%29/R.A.P.P.E.R%20%28Rigid%20Armour%20Piercing%20Polished%20Exterminator%20Rifle%29.png"}, {"id": "scrapper", "name": "Scrapper", "category": "Kinetics & Rapid Fire", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/AEU Super Weapons/Scrapper.png", "counters": [{"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/AEU%20Super%20Weapons/Scrapper.png"}, {"id": "cannon_mkv", "name": "Cannon MkV", "category": "Kinetics & Rapid Fire", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Cannon MkV.png", "counters": [{"id": "composite_armor", "tier": "hard"}, {"id": "instant_shield", "tier": "conditional", "note": "Splash DMG destroys instant shields"}, {"id": "heavy_shield", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Cannon%20MkV.png"}, {"id": "100mm_autoreloaded_cannon", "name": "100mm Autoreloaded Cannon", "category": "Kinetics & Rapid Fire", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/AEU Super Weapons/100mm Autoreloaded Cannon.png", "counters": [{"id": "composite_armor", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/AEU%20Super%20Weapons/100mm%20Autoreloaded%20Cannon.png"}, {"id": "sprayer", "name": "Sprayer", "category": "Kinetics & Rapid Fire", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Sprayer.png", "counters": [{"id": "auto_aa", "tier": "hard"}, {"id": "heavy_armor", "tier": "conditional", "layers": "2x", "note": "2 layers assuming diverging fire"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Sprayer.png"}, {"id": "fragminigun", "name": "Fragminigun", "category": "Kinetics & Rapid Fire", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Fragminigun.png", "counters": [{"id": "instant_shield", "tier": "conditional", "note": "Requires decently strong supporting structure to hold it"}, {"id": "heavy_shield", "tier": "conditional", "note": "+ A bit of distance"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Fragminigun.png"}, {"id": "metal_mower", "name": "Metal Mower", "subtitle": "Metal Shredder", "category": "Kinetics & Rapid Fire", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Extracted From Ingame/Metal Mower.png", "counters": [{"id": "heavy_armor", "tier": "hard"}, {"id": "heavy_shield", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Metal%20Mower.png"}, {"id": "nuclear_impulsive_rocket", "name": "Nuclear Impulsive Rocket Launcher", "category": "Artillery & Warheads", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Semi Nuclear-Impulsive Rocket Launcher.png", "counters": [{"id": "instant_bracing", "tier": "hard", "note": "Does hilariously little damage"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Semi%20Nuclear-Impulsive%20Rocket%20Launcher.png"}, {"id": "nuclear_emp_warhead", "name": "Nuclear EMP Warhead", "category": "Artillery & Warheads", "mod": "AEU (Dev Patch 120)", "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/Nuclear EMP Warhead.png", "counters": [{"id": "instant_bracing", "tier": "conditional", "note": "1 piece is enough, but avoid multiple exploding close to your base"}, {"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "decoy_ammo", "tier": "utility"}, {"id": "smoke_return", "tier": "utility"}, {"id": "magna_drop", "tier": "utility"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades%20%28Dev%20Patch%20120%20-%20Changed%20%26%20New%29/Nuclear%20EMP%20Warhead.png"}, {"id": "nuclear_howitzer", "name": "Nuclear Howitzer", "category": "Artillery & Warheads", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/Extracted From Ingame/Nuclear Howitzer.png", "counters": [{"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "instant_bracing", "tier": "conditional", "note": "Perfect tanking requires five 3-long boxes of horizontal distance from center of explosion"}, {"id": "magna_drop", "tier": "utility", "note": "Magnet Launcher affects enemy howitzers"}], "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Nuclear%20Howitzer.png"}, {"id": "162mm_aphe_deckgun", "name": "162mm APHE Deckgun", "category": "Artillery & Warheads", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/AEU Super Weapons/162mm APHE Deckgun.png", "counters": [{"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "composite_armor", "tier": "conditional", "layers": "4x+", "note": "Penetrates 3 pieces of Composite Armor"}, {"id": "heavy_shield", "tier": "hard"}, {"id": "instant_shield", "tier": "conditional", "note": "Stops penetration; splash damage destroys instant shields"}], "url": "../Weapon%20Sprites/AEU%20Super%20Weapons/162mm%20APHE%20Deckgun.png"}, {"id": "nighthawk_b61", "name": "Nighthawk (B61) Ammunition", "category": "Aircraft & Orbital", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/Extracted From Ingame/Nighthawk (B61).png", "counters": [{"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "instant_bracing", "tier": "conditional", "note": "Perfect tanking requires six 3-long boxes of vertical distance from center of explosion"}], "url": "../Weapon%20Sprites/Extracted%20From%20Ingame/Nighthawk%20%28B61%29.png"}, {"id": "orbital_tractor", "name": "Orbital Tractor Ammunition", "category": "Aircraft & Orbital", "mod": "Alex Extra Upgrades", "sprite": "Weapon Sprites/Alex Extra Upgrades/Ammunition/Orbital Tractor Ammunition.png", "counters": [{"id": "instant_shield", "tier": "conditional", "note": "A single exposed non-shield strut could lead to disastrous consequences"}, {"id": "pillar", "tier": "conditional", "note": "Tanking requires extremely rigid and strong supporting materials"}, {"id": "return_to_sender", "tier": "hard"}, {"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}], "url": "../Weapon%20Sprites/Alex%20Extra%20Upgrades/Ammunition/Orbital%20Tractor%20Ammunition.png"}, {"id": "orbital_bfg9000", "name": "Orbital BFG9000 Ammunition", "category": "Aircraft & Orbital", "mod": "AEU: Super Weapons", "sprite": "Weapon Sprites/AEU Super Weapons/Ammunition/Orbital BFG9000 Ammunition.png", "counters": [{"id": "composite_armor", "tier": "conditional", "layers": "6x", "note": "Tanking requires 6 pieces of Composite Armor and a base capable of withstanding heavy splash damage"}, {"id": "manual_aa", "tier": "hard"}, {"id": "auto_aa", "tier": "hard"}, {"id": "energy_absorber", "tier": "hard"}, {"id": "return_to_sender", "tier": "hard"}], "url": "../Weapon%20Sprites/AEU%20Super%20Weapons/Ammunition/Orbital%20BFG9000%20Ammunition.png"}]};
     const GROUP_ORDER = ["armor", "aa", "reflect", "special"];
-    const GROUP_LABELS = {
-      armor: "ARMOR / SHIELDS",
-      aa: "ANTI-AIR",
-      reflect: "ABSORB / REFLECT",
-      special: "SPECIAL",
-    };
+    const GROUP_IDX = Object.fromEntries(GROUP_ORDER.map((g, i) => [g, i]));
 
     const state = {
       view: "cards",
@@ -482,9 +524,7 @@
     function populateCounterSelect() {
       const counts = {};
       for (const w of GUIDE.weapons) {
-        for (const c of w.counters) {
-          counts[c.id] = (counts[c.id] || 0) + 1;
-        }
+        for (const c of w.counters) counts[c.id] = (counts[c.id] || 0) + 1;
       }
       els.counterSelect.innerHTML = "";
       const allOpt = document.createElement("option");
@@ -502,9 +542,7 @@
 
     function renderPills() {
       const counts = { All: GUIDE.weapons.length };
-      for (const w of GUIDE.weapons) {
-        counts[w.category] = (counts[w.category] || 0) + 1;
-      }
+      for (const w of GUIDE.weapons) counts[w.category] = (counts[w.category] || 0) + 1;
       const list = ["All", ...GUIDE.categories.filter((c) => counts[c])];
       els.pills.innerHTML = "";
       for (const cat of list) {
@@ -531,71 +569,78 @@
           const cm = GUIDE.counters[c.id];
           return `${cm.name} ${cm.short} ${c.note || ""}`;
         }).join(" ");
-        const hay = `${w.name} ${w.subtitle || ""} ${w.category} ${w.mod} ${counterText}`.toLowerCase();
-        return hay.includes(q);
+        return `${w.name} ${w.subtitle || ""} ${w.category} ${w.mod} ${counterText}`.toLowerCase().includes(q);
       });
     }
 
-    function makeChip(c, compact) {
+    function sortByGroup(counters) {
+      return [...counters].sort((a, b) => {
+        const ga = GROUP_IDX[GUIDE.counters[a.id].group] ?? 99;
+        const gb = GROUP_IDX[GUIDE.counters[b.id].group] ?? 99;
+        return ga - gb;
+      });
+    }
+
+    function makeTile(c, mini) {
       const cm = GUIDE.counters[c.id];
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = `chip tier-${c.tier || "hard"}`;
-      chip.title = `Filter by ${cm.name}`;
-      chip.addEventListener("click", () => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = `counter-tile tier-${c.tier || "hard"}${mini ? " mini" : ""}`;
+      tile.title = `Filter by ${cm.name}`;
+      tile.addEventListener("click", () => {
         state.counterId = (state.counterId === c.id) ? "all" : c.id;
         els.counterSelect.value = state.counterId;
         render();
       });
 
-      const iconWrap = document.createElement("span");
-      iconWrap.className = "chip-icon" + (cm.isHudTile ? " hud-tile" : "");
+      const vis = document.createElement("div");
+      vis.className = "tile-visual" + (cm.isHudTile ? " hud-tile" : "");
       const img = document.createElement("img");
       img.src = cm.url;
       img.alt = cm.name;
-      iconWrap.appendChild(img);
-      chip.appendChild(iconWrap);
-
-      const label = document.createElement("span");
-      label.textContent = compact ? cm.short : cm.name;
-      chip.appendChild(label);
+      vis.appendChild(img);
+      tile.appendChild(vis);
 
       if (c.layers) {
-        const lp = document.createElement("span");
-        lp.className = "layer-pill";
-        lp.textContent = c.layers;
-        chip.appendChild(lp);
+        const lb = document.createElement("span");
+        lb.className = "layer-badge";
+        lb.textContent = c.layers;
+        tile.appendChild(lb);
       }
-      return chip;
+
+      const lbl = document.createElement("span");
+      lbl.className = "tile-label";
+      lbl.textContent = mini ? (cm.miniLabel || cm.short) : cm.name;
+      tile.appendChild(lbl);
+      return tile;
     }
 
     function renderCards(list) {
-      const grid = document.createElement("div");
-      grid.className = "cards-grid";
+      const stack = document.createElement("div");
+      stack.className = "cards-stack";
       for (const w of list) {
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = "showcase-card";
 
-        const head = document.createElement("div");
-        head.className = "card-head";
-        const sbox = document.createElement("div");
-        sbox.className = "sprite-box";
+        const left = document.createElement("div");
+        left.className = "threat-stage";
+        const ped = document.createElement("div");
+        ped.className = "sprite-pedestal";
         const simg = document.createElement("img");
         simg.src = w.url;
         simg.alt = w.name;
-        sbox.appendChild(simg);
-        head.appendChild(sbox);
+        ped.appendChild(simg);
+        left.appendChild(ped);
 
-        const hmeta = document.createElement("div");
         const h2 = document.createElement("h2");
         h2.className = "card-title";
         h2.textContent = w.name;
-        hmeta.appendChild(h2);
+        left.appendChild(h2);
         if (w.subtitle) {
           const p = document.createElement("p");
           p.className = "card-sub";
           p.textContent = `Also called: ${w.subtitle}`;
-          hmeta.appendChild(p);
+          left.appendChild(p);
         }
         const trow = document.createElement("div");
         trow.className = "tag-row";
@@ -606,24 +651,15 @@
         t2.className = "tag";
         t2.textContent = w.mod;
         trow.append(t1, t2);
-        hmeta.appendChild(trow);
-        head.appendChild(hmeta);
-        card.appendChild(head);
+        left.appendChild(trow);
+        card.appendChild(left);
 
-        for (const grp of GROUP_ORDER) {
-          const items = w.counters.filter((c) => GUIDE.counters[c.id].group === grp);
-          if (!items.length) continue;
-          const row = document.createElement("div");
-          row.className = "group-row";
-          const lbl = document.createElement("div");
-          lbl.className = "group-label";
-          lbl.textContent = GROUP_LABELS[grp];
-          const cw = document.createElement("div");
-          cw.className = "chips-wrap";
-          for (const c of items) cw.appendChild(makeChip(c, false));
-          row.append(lbl, cw);
-          card.appendChild(row);
-        }
+        const right = document.createElement("div");
+        right.className = "counters-stage";
+        const tgrid = document.createElement("div");
+        tgrid.className = "tiles-grid";
+        for (const c of sortByGroup(w.counters)) tgrid.appendChild(makeTile(c, false));
+        right.appendChild(tgrid);
 
         const noted = w.counters.filter((c) => c.note);
         if (noted.length) {
@@ -640,11 +676,12 @@
             ul.appendChild(li);
           }
           nb.append(nt, ul);
-          card.appendChild(nb);
+          right.appendChild(nb);
         }
-        grid.appendChild(card);
+        card.appendChild(right);
+        stack.appendChild(card);
       }
-      els.content.appendChild(grid);
+      els.content.appendChild(stack);
     }
 
     function renderMatrix(list) {
@@ -678,7 +715,6 @@
 
         for (const w of catItems) {
           const tr = document.createElement("tr");
-
           const td0 = document.createElement("td");
           const tw = document.createElement("div");
           tw.className = "tbl-weapon";
@@ -708,8 +744,8 @@
             const items = w.counters.filter((c) => GUIDE.counters[c.id].group === grp);
             if (items.length) {
               const cw = document.createElement("div");
-              cw.className = "chips-wrap";
-              for (const c of items) cw.appendChild(makeChip(c, true));
+              cw.className = "mini-tiles";
+              for (const c of items) cw.appendChild(makeTile(c, true));
               td.appendChild(cw);
             } else {
               td.textContent = "—";

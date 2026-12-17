@@ -10,10 +10,11 @@ Clean, full-resolution transparent PNG sprites for **Forts** mods (**Alex Extra 
 - **Interactive Web Guide:** [`guides/counterplay.html`](guides/counterplay.html) — switch between **Card View** and **Matrix View**, search by threat/caveat, and reverse-filter by any counter (*e.g. "What does Energy Absorber stop?"*).
 - **Discord Cheat-Sheet PNGs** ([`guides/discord/`](guides/discord)):
   - [`Part1_Quick_Matrix.png`](guides/discord/Part1_Quick_Matrix.png) — all 17 threats in one scannable reference table
-  - [`Part1_Cards_1_Beams_and_Kinetics.png`](guides/discord/Part1_Cards_1_Beams_and_Kinetics.png) — Beams, R.A.P.P.E.R, Scrapper & Cannon MkV
-  - [`Part1_Cards_2_RapidFire_and_Heavy.png`](guides/discord/Part1_Cards_2_RapidFire_and_Heavy.png) — 100mm Autoreloaded, Sprayer, Fragminigun, Metal Mower, Rockets & 162mm APHE
-  - [`Part1_Cards_3_Superweapons_and_Strikes.png`](guides/discord/Part1_Cards_3_Superweapons_and_Strikes.png) — Nuclear EMP Warhead, Nuclear Howitzer, Nighthawk (B61), Orbital Tractor & Orbital BFG9000
-- **Data-Driven Authoring:** Edit [`guides/counterplay.json`](guides/counterplay.json) and run `python build_guides.py` to regenerate both the web guide and all 4 Discord PNG sheets automatically.
+  - [`Part1_Sheet1_Beams_and_Snipers.png`](guides/discord/Part1_Sheet1_Beams_and_Snipers.png) — Beams & Snipers
+  - [`Part1_Sheet2_Kinetics_and_Rapid_Fire.png`](guides/discord/Part1_Sheet2_Kinetics_and_Rapid_Fire.png) — Kinetics & Rapid Fire
+  - [`Part1_Sheet3_Artillery_and_Warheads.png`](guides/discord/Part1_Sheet3_Artillery_and_Warheads.png) — Artillery & Warheads
+  - [`Part1_Sheet4_Aircraft_and_Orbital.png`](guides/discord/Part1_Sheet4_Aircraft_and_Orbital.png) — Aircraft & Orbital
+- **Data-Driven Authoring:** Edit [`guides/counterplay.json`](guides/counterplay.json) and run `python build_guides.py` to regenerate both the web guide and all 5 Discord PNG sheets automatically.
 
 ## Included Sprites (**142 PNGs**)
 
