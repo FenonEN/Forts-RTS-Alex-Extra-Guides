@@ -410,7 +410,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           <strong>AEU: Super Weapons</strong>, <strong>AEU: Extra Blackfirebeam</strong>, and DLC in-game extractions.
         </p>
       </div>
-      <div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="guides/counterplay.html">Counterplay Guide</a>
         <a class="btn" href="https://github.com/FenonEN/Forts-RTS-Alex-Extra-Guides" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </div>

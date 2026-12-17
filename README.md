@@ -2,7 +2,18 @@
 
 Clean, full-resolution transparent PNG sprites for **Forts** mods (**Alex Extra Upgrades**, **Dev Patch 120**, **AEU: Super Weapons**, **AEU: Extra Blackfirebeam**, plus DLC-derived extractions) — constructed directly from Forts' Lua `Sprites` / `Root` scene graphs or extracted losslessly via two-background Black/White difference matting.
 
-> **Interactive Visual Gallery (GitHub Pages):** **[Browse & Download Sprites](https://fenonen.github.io/Forts-RTS-Alex-Extra-Guides/)** (or open [`index.html`](index.html) locally via a quick HTTP server) to search, preview against checkerboard/dark/light backgrounds, and download individual PNGs.
+> **Interactive Visual Gallery (GitHub Pages):** **[Browse & Download Sprites](https://fenonen.github.io/Forts-RTS-Alex-Extra-Guides/)** • **[AEU Counterplay Guide (Part 1)](https://fenonen.github.io/Forts-RTS-Alex-Extra-Guides/guides/counterplay.html)** (or open [`index.html`](index.html) / [`guides/counterplay.html`](guides/counterplay.html) locally via a quick HTTP server) to search, preview against checkerboard/dark/light backgrounds, and download individual PNGs.
+
+## Guides
+
+### [A Lesson on AEU Counterplay — Part 1](https://fenonen.github.io/Forts-RTS-Alex-Extra-Guides/guides/counterplay.html)
+- **Interactive Web Guide:** [`guides/counterplay.html`](guides/counterplay.html) — switch between **Card View** and **Matrix View**, search by threat/caveat, and reverse-filter by any counter (*e.g. "What does Energy Absorber stop?"*).
+- **Discord Cheat-Sheet PNGs** ([`guides/discord/`](guides/discord)):
+  - [`Part1_Quick_Matrix.png`](guides/discord/Part1_Quick_Matrix.png) — all 17 threats in one scannable reference table
+  - [`Part1_Cards_1_Beams_and_Kinetics.png`](guides/discord/Part1_Cards_1_Beams_and_Kinetics.png) — Beams, R.A.P.P.E.R, Scrapper & Cannon MkV
+  - [`Part1_Cards_2_RapidFire_and_Heavy.png`](guides/discord/Part1_Cards_2_RapidFire_and_Heavy.png) — 100mm Autoreloaded, Sprayer, Fragminigun, Metal Mower, Rockets & 162mm APHE
+  - [`Part1_Cards_3_Superweapons_and_Strikes.png`](guides/discord/Part1_Cards_3_Superweapons_and_Strikes.png) — Nuclear EMP Warhead, Nuclear Howitzer, Nighthawk (B61), Orbital Tractor & Orbital BFG9000
+- **Data-Driven Authoring:** Edit [`guides/counterplay.json`](guides/counterplay.json) and run `python build_guides.py` to regenerate both the web guide and all 4 Discord PNG sheets automatically.
 
 ## Included Sprites (**142 PNGs**)
 
