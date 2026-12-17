@@ -411,7 +411,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </p>
       </div>
       <div>
-        <a class="btn" href="https://github.com/FenonEN" target="_blank" rel="noopener">GitHub: FenonEN</a>
+        <a class="btn" href="https://github.com/FenonEN/Forts-RTS-Alex-Extra-Guides" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </div>
   </header>

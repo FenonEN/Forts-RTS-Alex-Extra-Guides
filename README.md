@@ -2,7 +2,7 @@
 
 Clean, full-resolution transparent PNG sprites for **Forts** mods (**Alex Extra Upgrades**, **Dev Patch 120**, **AEU: Super Weapons**, **AEU: Extra Blackfirebeam**, plus DLC-derived extractions) — constructed directly from Forts' Lua `Sprites` / `Root` scene graphs or extracted losslessly via two-background Black/White difference matting.
 
-> **Interactive Visual Gallery (GitHub Pages):** Once Pages is enabled for `main / (root)`, open `https://fenonen.github.io/<repo-name>/` (or open [`index.html`](index.html) locally via a quick HTTP server) to search, preview against checkerboard/dark/light backgrounds, and download individual PNGs.
+> **Interactive Visual Gallery (GitHub Pages):** **[Browse & Download Sprites](https://fenonen.github.io/Forts-RTS-Alex-Extra-Guides/)** (or open [`index.html`](index.html) locally via a quick HTTP server) to search, preview against checkerboard/dark/light backgrounds, and download individual PNGs.
 
 ## Included Sprites (**142 PNGs**)
 
