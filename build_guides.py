@@ -237,7 +237,7 @@ def draw_weapon_tree(
         max_txt_w = (x0 + col_w) - tx - 10
 
         lines_to_draw: list[tuple[str, ImageFont.ImageFont, tuple[int, int, int, int]]] = []
-        inline_lbl = INLINE_LABELS.get(cid)
+        inline_lbl = counters_map[cid].get("inlineLabel") or INLINE_LABELS.get(cid)
         if c.get("layers"):
             prefix = f"{c['layers']} "
             if inline_lbl:
@@ -267,31 +267,59 @@ def render_dense_page(
     spec: dict[str, Any],
     weapons_by_id: dict[str, dict[str, Any]],
     counters_map: dict[str, Any],
+    warnings: list[str] | None = None,
 ) -> Path:
     DISCORD_OUT_DIR.mkdir(parents=True, exist_ok=True)
     im = Image.new("RGBA", (W, H), BG)
     columns: list[list[str]] = spec["columns"]
-    branch_pitch: int = spec["branch_pitch"]
-    weapon_max: tuple[int, int] = spec["weapon_max"]
-    counter_max: tuple[int, int] = spec["counter_max"]
+    base_pitch: int = int(spec.get("branch_pitch", 94))
+    wmax = spec.get("weapon_max", [240, 160])
+    cmax = spec.get("counter_max", [106, 80])
+    weapon_max: tuple[int, int] = (int(wmax[0]), int(wmax[1]))
+    base_cmax: tuple[int, int] = (int(cmax[0]), int(cmax[1]))
 
     margin_x = 34
     col_gap = 28
-    n_cols = len(columns)
+    n_cols = max(1, len(columns))
     col_w = (W - margin_x * 2 - col_gap * (n_cols - 1)) // n_cols
 
-    for ci, wids in enumerate(columns):
-        cx0 = margin_x + ci * (col_w + col_gap)
-        heights = [
-            max(weapon_max[1] + 44, len(weapons_by_id[wid]["counters"]) * branch_pitch)
-            for wid in wids
-        ]
-        avail = H - 56
-        gap_y = max(18, (avail - sum(heights)) // max(1, len(wids)))
-        total_col_h = sum(heights) + gap_y * (len(wids) - 1)
-        assert total_col_h <= H - 24, f"{spec['filename']} col {ci} overflowed: {total_col_h} > {H - 24}"
-        cy = max(24, (H - total_col_h) // 2)
+    for ci, raw_wids in enumerate(columns):
+        wids = [wid for wid in raw_wids if wid in weapons_by_id]
+        for wid in raw_wids:
+            if wid not in weapons_by_id and warnings is not None:
+                warnings.append(f"{spec['filename']}: skipped unknown weapon '{wid}'")
+        if not wids:
+            continue
 
+        cx0 = margin_x + ci * (col_w + col_gap)
+        pitch = base_pitch
+        cmax_col = base_cmax
+        wmax_col = weapon_max
+
+        def calc_heights(p_val: int, w_h: int) -> tuple[list[int], int, int]:
+            hs = [max(w_h + 44, len(weapons_by_id[wid]["counters"]) * p_val) for wid in wids]
+            avail = H - 56
+            gap = max(18, (avail - sum(hs)) // max(1, len(wids)))
+            tot = sum(hs) + gap * (len(wids) - 1)
+            return hs, gap, tot
+
+        heights, gap_y, total_col_h = calc_heights(pitch, wmax_col[1])
+        if total_col_h > H - 24:
+            # Proportionally compact pitch, counter icon height, and weapon box height so columns never crash
+            min_gaps = 12 * (len(wids) - 1)
+            scale = max(0.5, (H - 40 - min_gaps) / max(1, sum(heights)))
+            pitch = max(48, int(base_pitch * scale))
+            wmax_col = (max(140, int(weapon_max[0] * scale)), max(96, int(weapon_max[1] * scale)))
+            cmax_col = (max(64, int(base_cmax[0] * scale)), max(50, int(base_cmax[1] * scale)))
+            heights = [max(wmax_col[1] + 36, len(weapons_by_id[wid]["counters"]) * pitch) for wid in wids]
+            gap_y = max(10, (H - 36 - sum(heights)) // max(1, len(wids) - 1)) if len(wids) > 1 else 0
+            total_col_h = sum(heights) + gap_y * max(0, len(wids) - 1)
+            if warnings is not None:
+                warnings.append(
+                    f"{spec['filename']} col {ci + 1} auto-scaled to fit {len(wids)} weapons vertically (branch_pitch {base_pitch} -> {pitch})."
+                )
+
+        cy = max(20, (H - total_col_h) // 2)
         for wid, th in zip(wids, heights):
             draw_weapon_tree(
                 im,
@@ -300,11 +328,11 @@ def render_dense_page(
                 cx0,
                 cy,
                 col_w,
-                branch_pitch,
-                weapon_max[0],
-                weapon_max[1],
-                counter_max[0],
-                counter_max[1],
+                pitch,
+                wmax_col[0],
+                wmax_col[1],
+                cmax_col[0],
+                cmax_col[1],
             )
             cy += th + gap_y
 
@@ -1075,19 +1103,38 @@ def build_web_guide(data: dict[str, Any], discord_entries: list[tuple[str, Path]
     return WEB_OUT_PATH
 
 
-def main() -> None:
-    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+def build_all(data_path: Path = DATA_PATH) -> dict[str, Any]:
+    """Rebuild all dense Discord PNG pages and counterplay.html from JSON."""
+    load_sprite.cache_clear()
+    data = json.loads(data_path.read_text(encoding="utf-8"))
     weapons_by_id = {w["id"]: w for w in data["weapons"]}
     counters_map = data["counters"]
+    pages = data.get("pages", DENSE_PAGES)
 
+    warnings: list[str] = []
     discord_entries: list[tuple[str, Path]] = []
-    for spec in DENSE_PAGES:
-        p = render_dense_page(spec, weapons_by_id, counters_map)
-        discord_entries.append((spec["label"], p))
-        print(f"Rendered: {p} ({Image.open(p).size})")
+    outputs: list[str] = []
+    for spec in pages:
+        p = render_dense_page(spec, weapons_by_id, counters_map, warnings=warnings)
+        discord_entries.append((spec.get("label", p.stem), p))
+        outputs.append(p.relative_to(ROOT_DIR).as_posix())
 
     web_path = build_web_guide(data, discord_entries)
-    print(f"Generated web guide: {web_path}")
+    return {
+        "outputs": outputs,
+        "warnings": warnings,
+        "web": web_path.relative_to(ROOT_DIR).as_posix(),
+    }
+
+
+def main() -> None:
+    res = build_all()
+    for rel in res["outputs"]:
+        p = ROOT_DIR / rel
+        print(f"Rendered: {p} ({Image.open(p).size})")
+    for w in res["warnings"]:
+        print(f"Warning: {w}")
+    print(f"Generated web guide: {ROOT_DIR / res['web']}")
 
 
 if __name__ == "__main__":

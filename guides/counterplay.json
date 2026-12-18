@@ -52,12 +52,14 @@
     "manual_aa": {
       "name": "Manual Anti-Air",
       "short": "Manual AA",
+      "inlineLabel": "Manual Anti Air",
       "group": "aa",
       "icon": "Weapon Sprites/Alex Extra Upgrades/Fragminigun.png"
     },
     "auto_aa": {
       "name": "Automatic Anti-Air",
       "short": "Auto AA (25mm)",
+      "inlineLabel": "Automatic Anti Air",
       "group": "aa",
       "icon": "Weapon Sprites/Alex Extra Upgrades/25mm Anti-Missile Cannon.png"
     },
@@ -70,24 +72,28 @@
     "return_to_sender": {
       "name": "Return to Sender",
       "short": "Return to Sender",
+      "inlineLabel": "Return to senders",
       "group": "reflect",
       "icon": "guides/assets/materials/Materials-Portal.png"
     },
     "decoy_ammo": {
       "name": "Decoy Ammunition",
       "short": "Decoy Ammo",
+      "inlineLabel": "Decoy Ammunition",
       "group": "special",
       "icon": "Weapon Sprites/Extracted From Ingame/Harpoon MkII.png"
     },
     "smoke_return": {
       "name": "Missile Returning Smoke Bombs",
       "short": "Returning Smoke",
+      "inlineLabel": "Missile Returning Smoke Bombs",
       "group": "special",
       "icon": "Weapon Sprites/Extracted From Ingame/Smoke Bomb MkII.png"
     },
     "magna_drop": {
       "name": "Magna Drop",
       "short": "Magna Drop",
+      "inlineLabel": "Magna drop",
       "group": "special",
       "icon": "Weapon Sprites/Extracted From Ingame/Magnabeam MkV.png"
     },
@@ -325,6 +331,32 @@
         { "id": "energy_absorber", "tier": "hard" },
         { "id": "return_to_sender", "tier": "hard" }
       ]
+    }
+  ],
+  "pages": [
+    {
+      "filename": "Part1_Page1.png",
+      "label": "Part 1 — Page 1 (11 Weapons)",
+      "columns": [
+        ["terrabeamomutron_2000", "ultraconcentrated_laser", "hydraconcentrated_laser", "rapper"],
+        ["scrapper", "cannon_mkv", "100mm_autoreloaded_cannon", "nuclear_impulsive_rocket"],
+        ["sprayer", "fragminigun", "metal_mower"]
+      ],
+      "branch_pitch": 94,
+      "weapon_max": [240, 160],
+      "counter_max": [106, 80]
+    },
+    {
+      "filename": "Part1_Page2.png",
+      "label": "Part 1 — Page 2 (6 Weapons)",
+      "columns": [
+        ["nuclear_emp_warhead", "orbital_bfg9000"],
+        ["nuclear_howitzer", "162mm_aphe_deckgun"],
+        ["nighthawk_b61", "orbital_tractor"]
+      ],
+      "branch_pitch": 98,
+      "weapon_max": [250, 175],
+      "counter_max": [112, 84]
     }
   ]
 }

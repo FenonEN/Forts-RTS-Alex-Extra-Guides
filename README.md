@@ -11,7 +11,9 @@ Clean, full-resolution transparent PNG sprites for **Forts** mods (**Alex Extra 
 - **Discord Flowchart PNGs** ([`guides/discord/`](guides/discord), `2560x1440` boxless dense layout):
   - [`Part1_Page1.png`](guides/discord/Part1_Page1.png) — Beams, Sniper, Kinetics, Rapid Fire, Rocket & Metal Mower (11 weapons)
   - [`Part1_Page2.png`](guides/discord/Part1_Page2.png) — Nuclear EMP Warhead, Nuclear Howitzer, 162mm APHE Deckgun, Nighthawk (B61), Orbital Tractor & Orbital BFG9000 (6 weapons)
-- **Data-Driven Authoring:** Edit [`guides/counterplay.json`](guides/counterplay.json) and run `python build_guides.py` to regenerate both the 2-image Discord flowchart PNGs and the interactive web guide automatically.
+- **Data-Driven Authoring & Visual Editor:**
+  - **Visual Editor (Recommended):** Double-click [`launch_editor.bat`](launch_editor.bat) (or run `python edit_guides.py`) to add/reorder weapons, pick sprites from the repo gallery, edit counter strategies & `*` notes, organize flowchart pages/columns, and rebuild both PNGs + HTML in one click.
+  - **CLI Rebuild:** Edit [`guides/counterplay.json`](guides/counterplay.json) directly and run `python build_guides.py`.
 
 ## Included Sprites (**142 PNGs**)
 
