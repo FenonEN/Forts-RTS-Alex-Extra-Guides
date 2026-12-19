@@ -45,7 +45,7 @@
     },
     "pillar": {
       "name": "Pillar / Rigid Support",
-      "short": "Pillar Support",
+      "short": "Pillar",
       "group": "armor",
       "icon": "guides/assets/materials/Materials-Pillar.png"
     },
@@ -58,10 +58,10 @@
     },
     "auto_aa": {
       "name": "Automatic Anti-Air",
-      "short": "Auto AA (25mm)",
+      "short": "Auto AA",
       "inlineLabel": "Automatic Anti Air",
       "group": "aa",
-      "icon": "Weapon Sprites/Alex Extra Upgrades/25mm Anti-Missile Cannon.png"
+      "icon": "Weapon Sprites/Alex Extra Upgrades/Automatic Frag-Frag Shotgun.png"
     },
     "energy_absorber": {
       "name": "Energy Absorber",
@@ -71,7 +71,7 @@
     },
     "return_to_sender": {
       "name": "Return to Sender",
-      "short": "Return to Sender",
+      "short": "R2S",
       "inlineLabel": "Return to senders",
       "group": "reflect",
       "icon": "guides/assets/materials/Materials-Portal.png"
@@ -88,10 +88,10 @@
       "short": "Returning Smoke",
       "inlineLabel": "Missile Returning Smoke Bombs",
       "group": "special",
-      "icon": "Weapon Sprites/Extracted From Ingame/Smoke Bomb MkII.png"
+      "icon": "Weapon Sprites/Extracted From Ingame/EMP Smoke Bombs.png"
     },
     "magna_drop": {
-      "name": "Magna Drop",
+      "name": "Magna Dropping",
       "short": "Magna Drop",
       "inlineLabel": "Magna drop",
       "group": "special",
@@ -102,6 +102,18 @@
       "short": "Magnet Launcher",
       "group": "special",
       "icon": "Weapon Sprites/Extracted From Ingame/Magnet Launcher.png"
+    },
+    "wind_turbine": {
+      "name": "Wind Turbine",
+      "short": "Wind Turbine",
+      "group": "special",
+      "icon": "Weapon Sprites/Forts Base/Devices/Wind Turbine.png"
+    },
+    "materials_instant_armour": {
+      "name": "Instant Armour",
+      "short": "Instant Armour",
+      "group": "armor",
+      "icon": "guides/assets/materials/Materials-Instant-Armour.png"
     }
   },
   "weapons": [
@@ -112,9 +124,18 @@
       "mod": "AEU: Super Weapons",
       "sprite": "Weapon Sprites/AEU Super Weapons/Terrabeamomutron 2000.png",
       "counters": [
-        { "id": "instant_shield", "tier": "hard" },
-        { "id": "heavy_shield", "tier": "hard" },
-        { "id": "return_to_sender", "tier": "hard" }
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
       ]
     },
     {
@@ -124,10 +145,22 @@
       "mod": "Alex Extra Upgrades",
       "sprite": "Weapon Sprites/Alex Extra Upgrades/Ultraconcentrated Laser.png",
       "counters": [
-        { "id": "instant_shield", "tier": "hard" },
-        { "id": "heavy_shield", "tier": "hard" },
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" }
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
       ]
     },
     {
@@ -137,8 +170,53 @@
       "mod": "Alex Extra Upgrades",
       "sprite": "Weapon Sprites/Alex Extra Upgrades/Hydraconcentrated Laser.png",
       "counters": [
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" }
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Destroys hit piece",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "note": "Damages hit piece",
+          "layers": "1x"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ]
+    },
+    {
+      "id": "ultramagnetic_traction_beam",
+      "name": "Ultramagnetic Traction Beam",
+      "category": "Beams & Snipers",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Extracted From Ingame/Ultramagnetic Traction Beam.png",
+      "counters": [
+        {
+          "id": "energy_absorber",
+          "tier": "conditional",
+          "note": "Inconsistent penetration"
+        },
+        {
+          "id": "pillar",
+          "tier": "conditional",
+          "note": "Can be tanked with a strong and rigid base"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
       ]
     },
     {
@@ -149,9 +227,40 @@
       "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/R.A.P.P.E.R (Rigid Armour Piercing Polished Exterminator Rifle).png",
       "counters": [
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "conditional", "note": "Imperfect counter" }
-      ]
+        {
+          "id": "energy_absorber",
+          "tier": "conditional",
+          "note": "Sometimes it penetrates"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "energy_absorber",
+            "tier": "conditional",
+            "note": "Sometimes it penetrates"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "energy_absorber",
+            "tier": "conditional",
+            "note": "Sometimes it penetrates"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
     },
     {
       "id": "scrapper",
@@ -160,22 +269,246 @@
       "mod": "AEU: Super Weapons",
       "sprite": "Weapon Sprites/AEU Super Weapons/Scrapper.png",
       "counters": [
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" }
-      ]
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
     },
     {
       "id": "cannon_mkv",
       "name": "Cannon MkV",
       "category": "Kinetics & Rapid Fire",
       "mod": "Alex Extra Upgrades",
-      "sprite": "Weapon Sprites/Alex Extra Upgrades/Cannon MkV.png",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/Cannon MkV.png",
       "counters": [
-        { "id": "composite_armor", "tier": "hard" },
-        { "id": "instant_shield", "tier": "conditional", "note": "Splash DMG destroys instant shields" },
-        { "id": "heavy_shield", "tier": "hard" },
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" }
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Splash DMG destroys instant shields",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "note": "Destroys hit piece",
+          "layers": "1x"
+        },
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "note": "Destroys hit piece",
+          "layers": "1x"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Splash DMG destroys instant shields",
+            "layers": "1x"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "conditional",
+            "note": "Destroys hit piece",
+            "layers": "1x"
+          },
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "note": "Destroys hit piece",
+            "layers": "1x"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Splash DMG destroys instant shields",
+            "layers": "1x"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "conditional",
+            "note": "Destroys hit piece",
+            "layers": "1x"
+          },
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "note": "Destroys 1 layer",
+            "layers": "2x"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hepf_high_explosive_proximity_fuse_cannon",
+      "name": "HEPF Cannon",
+      "category": "Kinetics & Rapid Fire",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/HEPF (High Explosive Proximity Fuse) Cannon.png",
+      "counters": [
+        {
+          "id": "instant_bracing",
+          "tier": "utility",
+          "note": "Does very little damage to structures",
+          "layers": "1x"
+        },
+        {
+          "id": "wind_turbine",
+          "tier": "utility",
+          "note": "Does relatively little damage to weapons and devices"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Splash DMG destroys instant shields",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "note": "Splash DMG destroys heavy shields",
+          "layers": "1x"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "subtitle": "High Explosive Proximity Fuse Cannon"
+    },
+    {
+      "id": "ap_amour_piercing_cannon",
+      "name": "AP (Amour Piercing) Cannon",
+      "category": "Kinetics & Rapid Fire",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/AP (Amour Piercing) Cannon.png",
+      "counters": [
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Destroys hit piece",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "note": "Destroys hit piece",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_armor",
+          "tier": "conditional",
+          "layers": "2x",
+          "note": "Penetrates 1 layer"
+        },
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Damages hit piece"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ]
+    },
+    {
+      "id": "cannon_mkii",
+      "name": "Cannon MkII",
+      "category": "Kinetics & Rapid Fire",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades/Cannon MkII.png",
+      "counters": [
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Destroys hit piece",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "note": "Destroys hit piece",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_armor",
+          "tier": "conditional",
+          "note": "Damages hit piece",
+          "layers": "1x"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
       ]
     },
     {
@@ -185,23 +518,418 @@
       "mod": "AEU: Super Weapons",
       "sprite": "Weapon Sprites/AEU Super Weapons/100mm Autoreloaded Cannon.png",
       "counters": [
-        { "id": "composite_armor", "tier": "hard" },
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" }
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "note": "Destroys 2 layers at full reload",
+          "layers": "3x"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "note": "Destroys 2 layers at full reload",
+            "layers": "3x"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "note": "Destroys 2.5 layers at full reload",
+            "layers": "3x"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "100mm_he",
+      "name": "100mm HE",
+      "category": "Kinetics & Rapid Fire",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/100mm HE.png",
+      "counters": [
+        {
+          "id": "wind_turbine",
+          "tier": "utility",
+          "note": "Does relatively little damage to weapons and devices"
+        },
+        {
+          "id": "instant_bracing",
+          "tier": "utility",
+          "note": "Does little damage to structures",
+          "layers": "1x"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Splash DMG destroys instant shields",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "note": "Destroys hit piece",
+          "layers": "1x"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "wind_turbine",
+            "tier": "conditional",
+            "note": "Does decent damage to weapons and devices"
+          },
+          {
+            "id": "instant_bracing",
+            "tier": "conditional",
+            "note": "Does decent damage to structures",
+            "layers": "1x"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Splash DMG destroys instant shields",
+            "layers": "1x"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "conditional",
+            "note": "Destroys hit piece",
+            "layers": "1x"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "wind_turbine",
+            "tier": "conditional",
+            "note": "Explosion destroys weapons and devices"
+          },
+          {
+            "id": "materials_instant_armour",
+            "tier": "conditional",
+            "note": "Does decent damage to structures",
+            "layers": "1x"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Splash DMG destroys instant shields",
+            "layers": "1x"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "20mm_gatling",
+      "name": "20mm Gatling",
+      "category": "Kinetics & Rapid Fire",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/20mm Gatling.png",
+      "counters": [
+        {
+          "id": "heavy_armor",
+          "tier": "conditional",
+          "layers": "2",
+          "note": "Destroys 1 layer"
+        },
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "note": "Damages 1 layer",
+          "layers": "1"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "heavy_armor",
+            "tier": "conditional",
+            "layers": "2",
+            "note": "Destroys 1 layer"
+          },
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "note": "Destroys/damages 1 layer",
+            "layers": "2"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "heavy_armor",
+            "tier": "conditional",
+            "layers": "3",
+            "note": "Destroys 2 layers"
+          },
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "note": "Destroys 1 layer",
+            "layers": "2"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "30mm_pintashot_cannon",
+      "name": "30mm Pintashot Cannon",
+      "category": "Kinetics & Rapid Fire",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/30mm Pintashot Cannon.png",
+      "counters": [
+        {
+          "id": "heavy_armor",
+          "tier": "conditional",
+          "layers": "3x",
+          "note": "Destroys 2 layers"
+        },
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "note": "Destroys 1 layer",
+          "layers": "2x"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
       ]
     },
     {
-      "id": "sprayer",
-      "name": "Sprayer",
+      "id": "20mm_preloaded_cannon",
+      "name": "20mm Preloaded Cannon",
       "category": "Kinetics & Rapid Fire",
       "mod": "Alex Extra Upgrades",
-      "sprite": "Weapon Sprites/Alex Extra Upgrades/Sprayer.png",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/20mm Preloaded Cannon.png",
       "counters": [
-        { "id": "auto_aa", "tier": "hard" },
-        { "id": "heavy_armor", "tier": "conditional", "layers": "2x", "note": "2 layers assuming diverging fire" },
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" }
+        {
+          "id": "heavy_armor",
+          "tier": "conditional",
+          "layers": "2x",
+          "note": "Destroys 1 layer"
+        },
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "note": "Damages 1 layer",
+          "layers": "1x"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
       ]
+    },
+    {
+      "id": "20mm_cannon_extended_cap",
+      "name": "20mm Cannon Extended Cap",
+      "category": "Kinetics & Rapid Fire",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/20mm Cannon Extended Cap.png",
+      "counters": [
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ]
+    },
+    {
+      "id": "huge_caliber_shotgun",
+      "name": "Huge Caliber Shotgun",
+      "category": "Kinetics & Rapid Fire",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/Huge Caliber Shotgun.png",
+      "counters": [
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "instant_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "instant_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
     },
     {
       "id": "fragminigun",
@@ -210,25 +938,234 @@
       "mod": "Alex Extra Upgrades",
       "sprite": "Weapon Sprites/Alex Extra Upgrades/Fragminigun.png",
       "counters": [
-        { "id": "instant_shield", "tier": "conditional", "note": "Requires decently strong supporting structure to hold it" },
-        { "id": "heavy_shield", "tier": "conditional", "note": "+ A bit of distance" },
-        { "id": "energy_absorber", "tier": "hard" },
-        { "id": "return_to_sender", "tier": "hard" }
-      ]
+        {
+          "id": "heavy_armor",
+          "tier": "conditional",
+          "note": "Needs to be angled"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "instant_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "instant_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
     },
     {
       "id": "metal_mower",
-      "name": "Metal Mower",
-      "subtitle": "Metal Shredder",
+      "name": "Metal Shredder",
       "category": "Kinetics & Rapid Fire",
       "mod": "Alex Extra Upgrades",
       "sprite": "Weapon Sprites/Extracted From Ingame/Metal Mower.png",
       "counters": [
-        { "id": "heavy_armor", "tier": "hard" },
-        { "id": "heavy_shield", "tier": "hard" },
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" }
-      ]
+        {
+          "id": "heavy_armor",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Destroys/damages 1 layer"
+        },
+        {
+          "id": "pillar",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Destroys/damages 1 layer"
+        },
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "note": "Damages 1 layer",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "heavy_armor",
+            "tier": "conditional",
+            "layers": "2x",
+            "note": "Destroys/damages 1 layer"
+          },
+          {
+            "id": "pillar",
+            "tier": "conditional",
+            "layers": "2x",
+            "note": "Destroys/damages 1 layer"
+          },
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "note": "Damages 1 layer",
+            "layers": "1x"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "heavy_armor",
+            "tier": "conditional",
+            "layers": "2x",
+            "note": "Destroys/damages 1 layer"
+          },
+          {
+            "id": "pillar",
+            "tier": "conditional",
+            "layers": "2x",
+            "note": "Destroys/damages 1 layer"
+          },
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "note": "Damages 1 layer",
+            "layers": "1x"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sprayer",
+      "name": "Sprayer",
+      "category": "Artillery & Warheads",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/Sprayer.png",
+      "counters": [
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "layers": "2x",
+          "note": "Destroys/damages 2 layers with diverging fire"
+        },
+        {
+          "id": "auto_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "layers": "2x",
+            "note": "Destroys/damages 2 layers with diverging fire"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
     },
     {
       "id": "nuclear_impulsive_rocket",
@@ -237,10 +1174,100 @@
       "mod": "Alex Extra Upgrades",
       "sprite": "Weapon Sprites/Alex Extra Upgrades/Semi Nuclear-Impulsive Rocket Launcher.png",
       "counters": [
-        { "id": "instant_bracing", "tier": "hard", "note": "Does hilariously little damage" },
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" }
-      ]
+        {
+          "id": "wind_turbine",
+          "tier": "conditional",
+          "note": "Splash damage destroys weapons and devices"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Splash damage destroys instant shields",
+          "layers": "1x"
+        },
+        {
+          "id": "instant_bracing",
+          "tier": "utility",
+          "note": "Does little damage to structures",
+          "layers": "1x"
+        },
+        {
+          "id": "auto_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "wind_turbine",
+            "tier": "conditional",
+            "note": "Splash damage destroys weapons and devices"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Splash damage destroys instant shields",
+            "layers": "1x"
+          },
+          {
+            "id": "instant_bracing",
+            "tier": "utility",
+            "note": "Does little damage to structures",
+            "layers": "1x"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "wind_turbine",
+            "tier": "conditional",
+            "note": "Splash damage destroys weapons and devices in a large radius"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Splash damage destroys instant shields",
+            "layers": "1x"
+          },
+          {
+            "id": "instant_bracing",
+            "tier": "conditional",
+            "note": "Does decent damage to structures",
+            "layers": "1x"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
     },
     {
       "id": "nuclear_emp_warhead",
@@ -249,15 +1276,130 @@
       "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/Nuclear EMP Warhead.png",
       "counters": [
-        { "id": "instant_bracing", "tier": "conditional", "note": "1 piece is enough, but avoid multiple exploding close to your base" },
-        { "id": "manual_aa", "tier": "hard" },
-        { "id": "auto_aa", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" },
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "decoy_ammo", "tier": "utility" },
-        { "id": "smoke_return", "tier": "utility" },
-        { "id": "magna_drop", "tier": "utility" }
-      ]
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Explosion destroys instant shields",
+          "layers": "1x"
+        },
+        {
+          "id": "wind_turbine",
+          "tier": "utility",
+          "note": "Does relatively little damage to weapons and devices"
+        },
+        {
+          "id": "manual_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "auto_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        },
+        {
+          "id": "decoy_ammo",
+          "tier": "utility"
+        },
+        {
+          "id": "smoke_return",
+          "tier": "utility"
+        },
+        {
+          "id": "magna_drop",
+          "tier": "utility"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Explosion destroys instant shields",
+            "layers": "1x"
+          },
+          {
+            "id": "wind_turbine",
+            "tier": "conditional",
+            "note": "Does decent damage to weapons and devices"
+          },
+          {
+            "id": "manual_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          },
+          {
+            "id": "decoy_ammo",
+            "tier": "utility"
+          },
+          {
+            "id": "smoke_return",
+            "tier": "utility"
+          },
+          {
+            "id": "magna_drop",
+            "tier": "utility"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "heavy_shield",
+            "tier": "conditional",
+            "note": "Explosion destroys heavy shields, weapons, and devices",
+            "layers": "1x"
+          },
+          {
+            "id": "pillar",
+            "tier": "conditional",
+            "note": "Requires a strong and rigid fort to tank"
+          },
+          {
+            "id": "manual_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          },
+          {
+            "id": "decoy_ammo",
+            "tier": "utility"
+          },
+          {
+            "id": "smoke_return",
+            "tier": "utility"
+          },
+          {
+            "id": "magna_drop",
+            "tier": "utility"
+          }
+        ]
+      }
     },
     {
       "id": "nuclear_howitzer",
@@ -266,12 +1408,233 @@
       "mod": "AEU: Super Weapons",
       "sprite": "Weapon Sprites/Extracted From Ingame/Nuclear Howitzer.png",
       "counters": [
-        { "id": "manual_aa", "tier": "hard" },
-        { "id": "auto_aa", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" },
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "instant_bracing", "tier": "conditional", "note": "Perfect tanking requires five 3-long boxes of horizontal distance from center of explosion" },
-        { "id": "magnet_launcher", "tier": "utility", "note": "Magnet Launcher affects enemy howitzers" }
+        {
+          "id": "wind_turbine",
+          "tier": "utility",
+          "note": "Does relatively little damage to weapons and devices"
+        },
+        {
+          "id": "instant_bracing",
+          "tier": "conditional",
+          "note": "Destroys instant bracing within its explosion radius",
+          "layers": "4x"
+        },
+        {
+          "id": "materials_instant_armour",
+          "tier": "conditional",
+          "layers": "2x",
+          "note": "Destroys instant armour within its explosion radius"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Destroys instant shields within its explosion radius",
+          "layers": "1x"
+        },
+        {
+          "id": "pillar",
+          "tier": "hard",
+          "note": "Can be tanked with a strong and rigid fort",
+          "layers": "1x"
+        },
+        {
+          "id": "manual_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "auto_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        },
+        {
+          "id": "magnet_launcher",
+          "tier": "utility",
+          "note": "Magnet Launcher affects enemy howitzers"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "wind_turbine",
+            "tier": "utility",
+            "note": "Does relatively little damage to weapons and devices"
+          },
+          {
+            "id": "instant_bracing",
+            "tier": "conditional",
+            "note": "Destroys instant bracing within its explosion radius",
+            "layers": "4x"
+          },
+          {
+            "id": "materials_instant_armour",
+            "tier": "conditional",
+            "layers": "2x",
+            "note": "Destroys instant armour within its explosion radius"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Destroys instant shields within its explosion radius",
+            "layers": "1x"
+          },
+          {
+            "id": "pillar",
+            "tier": "hard",
+            "note": "Can be tanked with a strong and rigid fort",
+            "layers": "1x"
+          },
+          {
+            "id": "manual_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          },
+          {
+            "id": "magnet_launcher",
+            "tier": "utility",
+            "note": "Magnet Launcher affects enemy howitzers"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "pillar",
+            "tier": "conditional",
+            "note": "Explosion destroys pillars",
+            "layers": "1x"
+          },
+          {
+            "id": "manual_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          },
+          {
+            "id": "magnet_launcher",
+            "tier": "utility",
+            "note": "Magnet Launcher affects enemy howitzers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "magnetic_loaded_howitzer",
+      "name": "Magnetic Loaded Howitzer",
+      "category": "Artillery & Warheads",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Extracted From Ingame/Magnetic Loaded Howitzer.png",
+      "counters": [
+        {
+          "id": "heavy_armor",
+          "tier": "conditional",
+          "layers": "2x",
+          "note": "Destroys hit piece"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Destroys hit piece"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Destroys hit piece"
+        },
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Damages hit piece"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        },
+        {
+          "id": "magnet_launcher",
+          "tier": "utility",
+          "note": "Magnet Launcher affects enemy howitzers"
+        }
+      ]
+    },
+    {
+      "id": "submunitions_incendiary_howitzer",
+      "name": "Submunitions Incendiary Howitzer",
+      "category": "Artillery & Warheads",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Extracted From Ingame/Submunitions Incendiary Howitzer.png",
+      "counters": [
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Explosion destroys instant shields"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "note": "Explosion destroys heavy shields"
+        },
+        {
+          "id": "heavy_armor",
+          "tier": "conditional",
+          "layers": "3",
+          "note": "Destroys 2 layers"
+        },
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "layers": "1",
+          "note": "Damages 1 layer"
+        },
+        {
+          "id": "auto_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        },
+        {
+          "id": "magnet_launcher",
+          "tier": "utility",
+          "note": "Magnet Launcher affects enemy howitzers"
+        }
       ]
     },
     {
@@ -281,82 +1644,719 @@
       "mod": "AEU: Super Weapons",
       "sprite": "Weapon Sprites/AEU Super Weapons/162mm APHE Deckgun.png",
       "counters": [
-        { "id": "manual_aa", "tier": "hard" },
-        { "id": "auto_aa", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" },
-        { "id": "composite_armor", "tier": "conditional", "layers": "4x+", "note": "Penetrates 3 pieces of Composite Armor" },
-        { "id": "heavy_shield", "tier": "hard" },
-        { "id": "instant_shield", "tier": "conditional", "note": "Stops penetration; splash damage destroys instant shields" }
-      ]
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "layers": "4x",
+          "note": "Destroys 3 layers"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "conditional",
+          "note": "Destroys active portals"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Splash damage destroys instant shields",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Destroys hit piece"
+        },
+        {
+          "id": "auto_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "layers": "4x",
+            "note": "Destroys 3 layers"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "conditional",
+            "note": "Destroys active portals"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Explosion destroys instant shields",
+            "layers": "1x"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "conditional",
+            "layers": "1x",
+            "note": "Bounces and detonates"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "layers": "4x",
+            "note": "Destroys 3 layers"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "conditional",
+            "note": "Destroys active portals"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Explosion destroys instant shields",
+            "layers": "1x"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "conditional",
+            "layers": "1x",
+            "note": "Bounces and detonates"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          }
+        ]
+      }
     },
     {
-      "id": "nighthawk_b61",
-      "name": "Nighthawk (B61) Ammunition",
-      "category": "Aircraft & Orbital",
-      "mod": "AEU: Super Weapons",
-      "sprite": "Weapon Sprites/Extracted From Ingame/Nighthawk (B61).png",
+      "id": "orbital_firebeam_ammunition",
+      "name": "Orbital Firebeam Ammunition",
+      "category": "Artillery & Warheads",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Alex Extra Upgrades/Ammunition/Orbital Firebeam Ammunition.png",
       "counters": [
-        { "id": "manual_aa", "tier": "hard" },
-        { "id": "auto_aa", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" },
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "instant_bracing", "tier": "conditional", "note": "Perfect tanking requires six 3-long boxes of vertical distance from center of explosion" }
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "auto_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
       ]
     },
     {
-      "id": "orbital_tractor",
+      "id": "orbital_tractor_ammunition",
       "name": "Orbital Tractor Ammunition",
-      "category": "Aircraft & Orbital",
+      "category": "Artillery & Warheads",
       "mod": "Alex Extra Upgrades",
       "sprite": "Weapon Sprites/Alex Extra Upgrades/Ammunition/Orbital Tractor Ammunition.png",
       "counters": [
-        { "id": "instant_shield", "tier": "conditional", "note": "A single exposed non-shield strut could lead to disastrous consequences" },
-        { "id": "pillar", "tier": "conditional", "note": "Tanking requires extremely rigid and strong supporting materials" },
-        { "id": "return_to_sender", "tier": "hard" },
-        { "id": "manual_aa", "tier": "hard" },
-        { "id": "auto_aa", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" }
+        {
+          "id": "instant_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "hard"
+        },
+        {
+          "id": "pillar",
+          "tier": "hard",
+          "note": "Can be tanked with a strong and rigid fort"
+        },
+        {
+          "id": "auto_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
       ]
     },
     {
-      "id": "orbital_bfg9000",
+      "id": "orbital_bfg9000_ammunition",
       "name": "Orbital BFG9000 Ammunition",
-      "category": "Aircraft & Orbital",
-      "mod": "AEU: Super Weapons",
+      "category": "Artillery & Warheads",
+      "mod": "Alex Extra Upgrades",
       "sprite": "Weapon Sprites/AEU Super Weapons/Ammunition/Orbital BFG9000 Ammunition.png",
       "counters": [
-        { "id": "composite_armor", "tier": "conditional", "layers": "6x", "note": "Tanking requires 6 pieces of Composite Armor and a base capable of withstanding heavy splash damage" },
-        { "id": "manual_aa", "tier": "hard" },
-        { "id": "auto_aa", "tier": "hard" },
-        { "id": "energy_absorber", "tier": "hard" },
-        { "id": "return_to_sender", "tier": "hard" }
+        {
+          "id": "heavy_armor",
+          "tier": "conditional",
+          "note": "Destroys 10 layers",
+          "layers": "11x"
+        },
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "note": "Destroys 5 layers",
+          "layers": "6x"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "note": "Splash DMG destroys instant shields",
+          "layers": "1x"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Destroys hit piece"
+        },
+        {
+          "id": "pillar",
+          "tier": "conditional",
+          "note": "Requires a strong and rigid fort to tank"
+        },
+        {
+          "id": "auto_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard",
+          "note": "Can come back down if reflected straight up"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "heavy_armor",
+            "tier": "conditional",
+            "note": "Destroys 10 layers",
+            "layers": "11x"
+          },
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "note": "Destroys 5 layers",
+            "layers": "6x"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "note": "Splash DMG destroys instant shields",
+            "layers": "1x"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "conditional",
+            "layers": "1x",
+            "note": "Destroys hit piece"
+          },
+          {
+            "id": "pillar",
+            "tier": "conditional",
+            "note": "Requires a strong and rigid fort to tank"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard",
+            "note": "Can come back down if reflected straight up"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "pillar",
+            "tier": "conditional",
+            "note": "Requires a strong and rigid fort to tank"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard",
+            "note": "Can come back down if reflected straight up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nighthawk_b61",
+      "name": "Nighthawk (B61)",
+      "category": "Artillery & Warheads",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Extracted From Ingame/Nighthawk (B61).png",
+      "counters": [
+        {
+          "id": "wind_turbine",
+          "tier": "utility",
+          "note": "Does little damage to weapons and devices"
+        },
+        {
+          "id": "instant_bracing",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Does little damage to structures. Main threat is kinetic DMG"
+        },
+        {
+          "id": "instant_shield",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Destroys hit piece"
+        },
+        {
+          "id": "composite_armor",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Destroys hit piece"
+        },
+        {
+          "id": "heavy_shield",
+          "tier": "conditional",
+          "note": "Bounces and detonates mid air",
+          "layers": "1x"
+        },
+        {
+          "id": "materials_instant_armour",
+          "tier": "conditional",
+          "layers": "1x",
+          "note": "Damages hit piece"
+        },
+        {
+          "id": "pillar",
+          "tier": "hard",
+          "note": "Can be tanked with a strong and rigid fort"
+        },
+        {
+          "id": "auto_aa",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        },
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        }
+      ],
+      "schemes": {
+        "splash": [
+          {
+            "id": "wind_turbine",
+            "tier": "utility",
+            "note": "Does little damage to weapons and devices"
+          },
+          {
+            "id": "instant_bracing",
+            "tier": "conditional",
+            "layers": "1x",
+            "note": "Does little damage to structures. Main threat is kinetic DMG"
+          },
+          {
+            "id": "instant_shield",
+            "tier": "conditional",
+            "layers": "1x",
+            "note": "Destroys hit piece"
+          },
+          {
+            "id": "composite_armor",
+            "tier": "conditional",
+            "layers": "1x",
+            "note": "Destroys hit piece"
+          },
+          {
+            "id": "heavy_shield",
+            "tier": "conditional",
+            "note": "Bounces and detonates mid air",
+            "layers": "1x"
+          },
+          {
+            "id": "materials_instant_armour",
+            "tier": "conditional",
+            "layers": "1x",
+            "note": "Damages hit piece"
+          },
+          {
+            "id": "pillar",
+            "tier": "hard",
+            "note": "Can be tanked with a strong and rigid fort"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ],
+        "splash_nuclear": [
+          {
+            "id": "pillar",
+            "tier": "conditional",
+            "note": "Explosion destroys pillars"
+          },
+          {
+            "id": "auto_aa",
+            "tier": "hard"
+          },
+          {
+            "id": "energy_absorber",
+            "tier": "hard"
+          },
+          {
+            "id": "return_to_sender",
+            "tier": "hard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flashbang",
+      "name": "Flashbang",
+      "category": "Beams & Snipers",
+      "mod": "Alex Extra Upgrades",
+      "sprite": "Weapon Sprites/Extracted From Ingame/Flashbang.png",
+      "counters": [
+        {
+          "id": "return_to_sender",
+          "tier": "hard"
+        },
+        {
+          "id": "energy_absorber",
+          "tier": "hard"
+        }
       ]
     }
   ],
   "pages": [
     {
-      "filename": "Part1_Page1.png",
-      "label": "Part 1 — Page 1 (11 Weapons)",
+      "filename": "Normal1.png",
+      "label": "Normal1",
       "columns": [
-        ["terrabeamomutron_2000", "ultraconcentrated_laser", "hydraconcentrated_laser", "rapper"],
-        ["scrapper", "cannon_mkv", "100mm_autoreloaded_cannon", "nuclear_impulsive_rocket"],
-        ["sprayer", "fragminigun", "metal_mower"]
+        [
+          "terrabeamomutron_2000",
+          "ultraconcentrated_laser",
+          "hydraconcentrated_laser",
+          "huge_caliber_shotgun"
+        ],
+        [
+          "nuclear_impulsive_rocket",
+          "metal_mower",
+          "rapper"
+        ],
+        [
+          "fragminigun",
+          "sprayer",
+          "ultramagnetic_traction_beam"
+        ]
       ],
       "branch_pitch": 94,
-      "weapon_max": [240, 160],
-      "counter_max": [106, 80]
+      "weapon_max": [
+        240,
+        160
+      ],
+      "counter_max": [
+        106,
+        80
+      ]
     },
     {
-      "filename": "Part1_Page2.png",
-      "label": "Part 1 — Page 2 (6 Weapons)",
+      "filename": "Normal2.png",
+      "label": "Normal2",
       "columns": [
-        ["nuclear_emp_warhead", "orbital_bfg9000"],
-        ["nuclear_howitzer", "162mm_aphe_deckgun"],
-        ["nighthawk_b61", "orbital_tractor"]
+        [
+          "nuclear_emp_warhead",
+          "orbital_tractor_ammunition"
+        ],
+        [
+          "nuclear_howitzer",
+          "orbital_firebeam_ammunition"
+        ],
+        [
+          "magnetic_loaded_howitzer",
+          "162mm_aphe_deckgun"
+        ]
       ],
       "branch_pitch": 98,
-      "weapon_max": [250, 175],
-      "counter_max": [112, 84]
+      "weapon_max": [
+        250,
+        175
+      ],
+      "counter_max": [
+        112,
+        84
+      ]
+    },
+    {
+      "filename": "Normal3.png",
+      "label": "Normal3",
+      "columns": [
+        [
+          "submunitions_incendiary_howitzer",
+          "20mm_preloaded_cannon"
+        ],
+        [
+          "nighthawk_b61",
+          "20mm_cannon_extended_cap"
+        ],
+        [
+          "orbital_bfg9000_ammunition",
+          "30mm_pintashot_cannon"
+        ]
+      ],
+      "branch_pitch": 94,
+      "weapon_max": [
+        240,
+        160
+      ],
+      "counter_max": [
+        106,
+        80
+      ]
+    },
+    {
+      "filename": "Normal4.png",
+      "label": "Normal4",
+      "columns": [
+        [
+          "scrapper",
+          "cannon_mkv",
+          "hepf_high_explosive_proximity_fuse_cannon"
+        ],
+        [
+          "100mm_autoreloaded_cannon",
+          "ap_amour_piercing_cannon",
+          "cannon_mkii"
+        ],
+        [
+          "100mm_he",
+          "20mm_gatling"
+        ]
+      ],
+      "branch_pitch": 94,
+      "weapon_max": [
+        240,
+        160
+      ],
+      "counter_max": [
+        106,
+        80
+      ]
+    },
+    {
+      "filename": "Splash1.png",
+      "label": "Splash1",
+      "columns": [
+        [
+          "rapper",
+          "metal_mower",
+          "nuclear_impulsive_rocket"
+        ],
+        [
+          "fragminigun",
+          "huge_caliber_shotgun",
+          "sprayer"
+        ],
+        [
+          "nuclear_emp_warhead",
+          "cannon_mkv"
+        ]
+      ],
+      "branch_pitch": 94,
+      "weapon_max": [
+        240,
+        160
+      ],
+      "counter_max": [
+        106,
+        80
+      ],
+      "scheme": "splash"
+    },
+    {
+      "filename": "Splash2.png",
+      "label": "Splash2",
+      "columns": [
+        [
+          "scrapper",
+          "100mm_autoreloaded_cannon",
+          "162mm_aphe_deckgun"
+        ],
+        [
+          "100mm_he",
+          "20mm_gatling"
+        ],
+        [
+          "nuclear_howitzer"
+        ]
+      ],
+      "branch_pitch": 94,
+      "weapon_max": [
+        240,
+        160
+      ],
+      "counter_max": [
+        106,
+        80
+      ],
+      "scheme": "splash"
+    },
+    {
+      "filename": "Splash3.png",
+      "label": "Splash3",
+      "columns": [
+        [
+          "nighthawk_b61"
+        ],
+        [
+          "orbital_bfg9000_ammunition"
+        ],
+        []
+      ],
+      "branch_pitch": 94,
+      "weapon_max": [
+        240,
+        160
+      ],
+      "counter_max": [
+        106,
+        80
+      ],
+      "scheme": "splash"
+    },
+    {
+      "filename": "Nuclear1.png",
+      "label": "Nuclear1",
+      "columns": [
+        [
+          "rapper",
+          "metal_mower",
+          "nuclear_impulsive_rocket"
+        ],
+        [
+          "fragminigun",
+          "huge_caliber_shotgun",
+          "sprayer"
+        ],
+        [
+          "nuclear_emp_warhead",
+          "cannon_mkv"
+        ]
+      ],
+      "branch_pitch": 94,
+      "weapon_max": [
+        240,
+        160
+      ],
+      "counter_max": [
+        106,
+        80
+      ],
+      "scheme": "splash_nuclear"
+    },
+    {
+      "filename": "Nuclear2.png",
+      "label": "Nuclear2",
+      "columns": [
+        [
+          "scrapper",
+          "100mm_autoreloaded_cannon",
+          "162mm_aphe_deckgun"
+        ],
+        [
+          "100mm_he",
+          "20mm_gatling"
+        ],
+        [
+          "nuclear_howitzer",
+          "nighthawk_b61",
+          "orbital_bfg9000_ammunition"
+        ]
+      ],
+      "branch_pitch": 94,
+      "weapon_max": [
+        240,
+        160
+      ],
+      "counter_max": [
+        106,
+        80
+      ],
+      "scheme": "splash_nuclear"
+    },
+    {
+      "filename": "Three Fires1.png",
+      "label": "Three Fires1",
+      "columns": [
+        [
+          "rapper",
+          "nuclear_impulsive_rocket",
+          "flashbang"
+        ],
+        [
+          "scrapper",
+          "nuclear_howitzer",
+          "nuclear_emp_warhead"
+        ],
+        [
+          "metal_mower",
+          "huge_caliber_shotgun",
+          "sprayer"
+        ]
+      ],
+      "branch_pitch": 94,
+      "weapon_max": [
+        240,
+        160
+      ],
+      "counter_max": [
+        106,
+        80
+      ],
+      "scheme": "three_fires"
     }
   ]
 }

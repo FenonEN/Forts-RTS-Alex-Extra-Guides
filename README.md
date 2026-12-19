@@ -7,15 +7,17 @@ Clean, full-resolution transparent PNG sprites for **Forts** mods (**Alex Extra 
 ## Guides
 
 ### [A Lesson on AEU Counterplay — Part 1](https://fenonen.github.io/Forts-RTS-Alex-Extra-Guides/guides/counterplay.html)
-- **Interactive Web Guide:** [`guides/counterplay.html`](guides/counterplay.html) — switch between **Card View** and **Matrix View**, search by threat/caveat, and reverse-filter by any counter (*e.g. "What does Energy Absorber stop?"*).
-- **Discord Flowchart PNGs** ([`guides/discord/`](guides/discord), `2560x1440` boxless dense layout):
-  - [`Part1_Page1.png`](guides/discord/Part1_Page1.png) — Beams, Sniper, Kinetics, Rapid Fire, Rocket & Metal Mower (11 weapons)
-  - [`Part1_Page2.png`](guides/discord/Part1_Page2.png) — Nuclear EMP Warhead, Nuclear Howitzer, 162mm APHE Deckgun, Nighthawk (B61), Orbital Tractor & Orbital BFG9000 (6 weapons)
+- **Interactive Web Guide:** [`guides/counterplay.html`](guides/counterplay.html) — switch between **Card View** and **Matrix View**, toggle all **4 projectile enhancement schemes** (**Normal**, **Splash Beamed**, **Splash + Nuclear**, **Three Fires** with layered auras), search by threat/caveat, and reverse-filter by any counter (*e.g. "What does Energy Absorber stop?"*).
+- **Discord Flowchart PNGs** ([`guides/discord/`](guides/discord), 10 pages, `2560x1440` boxless dense layout):
+  - **Normal** (`31` weapons): [`Normal1.png`](guides/discord/Normal1.png) • [`Normal2.png`](guides/discord/Normal2.png) • [`Normal3.png`](guides/discord/Normal3.png) • [`Normal4.png`](guides/discord/Normal4.png)
+  - **Splash Beamed** (white aura): [`Splash1.png`](guides/discord/Splash1.png) • [`Splash2.png`](guides/discord/Splash2.png) • [`Splash3.png`](guides/discord/Splash3.png)
+  - **Splash + Nuclear** (white + nuclear green aura): [`Nuclear1.png`](guides/discord/Nuclear1.png) • [`Nuclear2.png`](guides/discord/Nuclear2.png)
+  - **Three Fires** (white + nuclear green + Zoltraak aura): [`Three Fires1.png`](guides/discord/Three%20Fires1.png) *(layout template — counter branches pending)*
 - **Data-Driven Authoring & Visual Editor:**
-  - **Visual Editor (Recommended):** Double-click [`launch_editor.bat`](launch_editor.bat) (or run `python edit_guides.py`) to add/reorder weapons, pick sprites from the repo gallery, edit counter strategies & `*` notes, organize flowchart pages/columns, and rebuild both PNGs + HTML in one click.
+  - **Visual Editor (Recommended):** Double-click [`launch_editor.bat`](launch_editor.bat) (or run `python edit_guides.py`) to add/reorder weapons, pick sprites from the repo gallery, edit all 4 enhancement schemes per weapon, drag-and-drop or arrow-reorder flowchart pages, set per-page/per-slot scheme overrides, and rebuild both PNGs + HTML in one click.
   - **CLI Rebuild:** Edit [`guides/counterplay.json`](guides/counterplay.json) directly and run `python build_guides.py`.
 
-## Included Sprites (**142 PNGs**)
+## Included Sprites (**161 PNGs**)
 
 | Folder | Contents | Count |
 |---|---|---:|
@@ -26,6 +28,8 @@ Clean, full-resolution transparent PNG sprites for **Forts** mods (**Alex Extra 
 | [`Weapon Sprites/AEU Super Weapons/`](Weapon%20Sprites/AEU%20Super%20Weapons) | Unencrypted Super Weapons + `Ammunition/Orbital BFG9000 Ammunition.png` | 6 |
 | [`Weapon Sprites/AEU Extra Blackfirebeam/`](Weapon%20Sprites/AEU%20Extra%20Blackfirebeam) | Standalone Extra Blackfirebeam weapons (`Black Weapon Beam`, `Energy Gathering Impact`, `Test Weapon`) | 3 |
 | [`Weapon Sprites/Extracted From Ingame/`](Weapon%20Sprites/Extracted%20From%20Ingame) | DLC-derived weapons & beams extracted cleanly via Black/White studio screenshots | 17 |
+| [`Weapon Sprites/Forts Base/Devices/`](Weapon%20Sprites/Forts%20Base/Devices) | Base Forts + `repair_station` + Overclocker `battery2` device sprites (`Reactor`, `Mine`, `Upgraded Mine`, `Derrick`, `Wind Turbine`, etc.) | 14 |
+| [`Weapon Sprites/Forts Base/Technology/`](Weapon%20Sprites/Forts%20Base/Technology) | Base Forts + `weapon_pack` technology building sprites (`Workshop`, `Armoury`, `Upgrade Centre`, `Munitions Plant`, `Factory`) | 5 |
 
 ---
 
@@ -46,9 +50,10 @@ python build_weapon_sprites.py --dev-diff "C:\Program Files (x86)\Steam\steamapp
 # Export an addon mod (e.g. AEU: Extra Blackfirebeam)
 python build_weapon_sprites.py --extra-mod "C:\Program Files (x86)\Steam\steamapps\workshop\content\410900\3607511060"
 
-# Export unencrypted Ammunition devices and Help Screens
+# Export unencrypted Ammunition devices, Help Screens, and base Forts Devices/Tech
 python build_weapon_sprites.py --ammo
 python build_weapon_sprites.py --help-screens
+python build_weapon_sprites.py --forts-devices
 ```
 
 ### 2. Black/White Studio Map & Difference-Matting Extractor (`Forts Sprite Studio BW/` + `extract_bw_sprites.py`)

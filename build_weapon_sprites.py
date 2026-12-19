@@ -964,16 +964,29 @@ class FortsAssetContext:
     def _build_global_sprite_registry(self) -> None:
         roots: list[tuple[Path, Path | None]] = [
             (self.forts_data / "weapons", None),
+            (self.forts_data / "devices", self.forts_data),
             (self.forts_data / "mods" / "weapon_pack" / "weapons", self.forts_data / "mods" / "weapon_pack"),
+            (self.forts_data / "mods" / "weapon_pack" / "devices", self.forts_data / "mods" / "weapon_pack"),
+            (self.forts_data / "mods" / "repair_station" / "devices", self.forts_data / "mods" / "repair_station"),
             (self.aeu_dir / "weapons", self.aeu_dir),
         ]
         if self.sw_dir is not None:
             roots.append((self.sw_dir / "weapons", self.sw_dir))
+        skip_names = {
+            "weapon_list.lua",
+            "projectile_list.lua",
+            "weapon.lua",
+            "device_list.lua",
+            "ammo_list.lua",
+            "device.lua",
+            "device_util.lua",
+            "explosivebarreltemp.lua",
+        }
         for folder, mod_owner in roots:
             if not folder.exists():
                 continue
             for p in sorted(folder.rglob("*.lua")):
-                if "projectiles" in p.parts or p.name in ("weapon_list.lua", "projectile_list.lua", "weapon.lua") or p.name.endswith("_anim.lua"):
+                if "projectiles" in p.parts or p.name in skip_names or p.name.endswith("_anim.lua"):
                     continue
                 try:
                     env: dict[str, Any] = {
@@ -989,6 +1002,16 @@ class FortsAssetContext:
                     register_sprites_from_env(env, self.global_sprites, mod_owner)
                 except Exception:
                     pass
+
+        self.global_sprites.setdefault(
+            "barrel-base",
+            SpriteDef(
+                name="barrel-base",
+                texture_rel="devices/explosivebarrel/base.dds",
+                colour=None,
+                source_mod=self.forts_data,
+            ),
+        )
 
     def resolve_texture_path(self, tex_expr: str, active_mod_dir: Path | None, sprite_mod: Path | None) -> Path | None:
         norm = tex_expr.replace("\\", "/").lstrip("/")
@@ -1202,8 +1225,11 @@ def collect_draw_ops(
     active_mod_dir: Path,
     missing_sprites: list[str],
     ops: list[DrawOp],
+    hidden_nodes: set[str] | None = None,
 ) -> None:
     if node.get("Visible") is False:
+        return
+    if hidden_nodes and node.get("Name") in hidden_nodes:
         return
 
     node_scale_val = node.get("Scale")
@@ -1216,6 +1242,8 @@ def collect_draw_ops(
 
     sprite_name = node.get("Sprite")
     im = resolve_node_image(sprite_name, assets, local_sprites, active_mod_dir, missing_sprites)
+    if im is not None and node.get("MirrorLeaf") is True:
+        im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
 
     # Determine pixel dimensions of this node (with fallback to Base2/Head2 sibling at Pivot={0,0} for partial DLC renders)
     if im is not None:
@@ -1254,6 +1282,7 @@ def collect_draw_ops(
                 collect_draw_ops(
                     ch, node_center, sw, sh, node_angle, node_scale, False,
                     aim_angle, assets, local_sprites, active_mod_dir, missing_sprites, ops,
+                    hidden_nodes=hidden_nodes,
                 )
 
     if im is not None:
@@ -1274,6 +1303,7 @@ def collect_draw_ops(
                 collect_draw_ops(
                     ch, node_center, sw, sh, node_angle, node_scale, False,
                     aim_angle, assets, local_sprites, active_mod_dir, missing_sprites, ops,
+                    hidden_nodes=hidden_nodes,
                 )
 
 
@@ -1694,6 +1724,7 @@ def render_device_lua(
     mod_dir: Path,
     assets: FortsAssetContext,
     sprite_tex_overrides: dict[str, str] | None = None,
+    hidden_nodes: set[str] | None = None,
 ) -> Image.Image:
     """Evaluate a Forts device Lua file and composite its scene graph upright."""
     local_sprites: dict[str, SpriteDef] = {}
@@ -1714,6 +1745,7 @@ def render_device_lua(
     collect_draw_ops(
         root, (0.0, 0.0), 0.0, 0.0, 0.0, 1.0, True,
         0.0, assets, local_sprites, mod_dir, missing_sprites, ops,
+        hidden_nodes=hidden_nodes,
     )
     if missing_sprites:
         raise RuntimeError(f"Missing sprites in {lua_path}: {missing_sprites}")
@@ -1721,6 +1753,82 @@ def render_device_lua(
     if rendered is None:
         raise RuntimeError(f"Empty render for {lua_path}")
     return rendered
+
+
+def run_forts_devices(args: argparse.Namespace) -> None:
+    """Export all base Forts Devices and Technology building sprites."""
+    forts_data = args.forts / "data"
+    assets = FortsAssetContext(args.forts, forts_data, None)
+
+    wp_dir = forts_data / "mods" / "weapon_pack"
+    rs_dir = forts_data / "mods" / "repair_station"
+    oc_dir = forts_data / "mods" / "commander-da-overclocker"
+    s_wp = load_english_device_strings(wp_dir)
+    s_rs = load_english_device_strings(rs_dir)
+
+    # Canonical Forts English names for base data/devices/device_list.lua entries
+    specs: list[tuple[str, str, Path, str, str, set[str] | None]] = [
+        # (category_dir, save_name, mod_dir, lua_rel, display_name, hidden_nodes)
+        ("Devices", "reactor", forts_data, "devices/reactor.lua", "Reactor", None),
+        ("Devices", "minireactor", forts_data, "devices/minireactor.lua", "Mini Reactor", None),
+        ("Devices", "mine", forts_data, "devices/mine.lua", "Mine", None),
+        ("Devices", "mine2", forts_data, "devices/mine2.lua", "Upgraded Mine", None),
+        ("Devices", "derrick", forts_data, "devices/derrick.lua", "Derrick", {"FlagTeam2"}),
+        ("Devices", "turbine", forts_data, "devices/windturbine.lua", "Wind Turbine", None),
+        ("Devices", "turbine2", forts_data, "devices/windturbine2.lua", "Upgraded Wind Turbine", None),
+        ("Devices", "store", forts_data, "devices/metal_store.lua", "Metal Store", None),
+        ("Devices", "battery", forts_data, "devices/battery.lua", "Battery", None),
+        ("Devices", "sandbags", forts_data, "devices/sandbags.lua", "Sandbags", None),
+        ("Devices", "repairstation", rs_dir, "devices/repairstation.lua", s_rs.get("repairstation", "Repair Station"), None),
+        ("Devices", "barrel", forts_data, "devices/explosivebarrel.lua", "Explosive Barrel", None),
+        ("Devices", "target", forts_data, "devices/target.lua", "Target Dummy", None),
+        ("Technology", "workshop", forts_data, "devices/workshop.lua", "Workshop", None),
+        ("Technology", "armoury", wp_dir, "devices/armoury.lua", s_wp.get("armoury", "Armoury"), None),
+        ("Technology", "upgrade", forts_data, "devices/upgradecentre.lua", "Upgrade Centre", None),
+        ("Technology", "munitions", wp_dir, "devices/munitions.lua", s_wp.get("munitions", "Munitions Plant"), None),
+        ("Technology", "factory", forts_data, "devices/factory.lua", "Factory", None),
+    ]
+
+    oc_battery_lua = oc_dir / "common" / "devices" / "battery2.lua"
+    if oc_battery_lua.exists():
+        specs.append(("Devices", "battery2", oc_dir, "common/devices/battery2.lua", "Overclocked Battery", None))
+
+    out_root: Path = args.out / "Forts Base"
+    out_root.mkdir(parents=True, exist_ok=True)
+
+    manifest_rows: list[str] = []
+    counts = {"Devices": 0, "Technology": 0, "ERROR": 0}
+
+    for category, save_name, mod_dir, lua_rel, display_name, hidden_nodes in specs:
+        lua_path = mod_dir / lua_rel
+        try:
+            im = render_device_lua(lua_path, mod_dir, assets, hidden_nodes=hidden_nodes)
+        except Exception as exc:
+            counts["ERROR"] += 1
+            manifest_rows.append(f"ERROR | {category} | {save_name} | {display_name} | - | {exc}")
+            continue
+
+        dest_dir = out_root / category
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        out_path = dest_dir / f"{sanitize_filename(display_name)}.png"
+        im.save(out_path, "PNG")
+        counts[category] += 1
+        rel_out = out_path.relative_to(out_root)
+        manifest_rows.append(f"COMPLETE | {category} | {save_name} | {display_name} | {rel_out} | {im.width}x{im.height}")
+
+    manifest_path = out_root / "manifest.txt"
+    total = counts["Devices"] + counts["Technology"]
+    header = [
+        "Forts Base Devices & Technology Sprite Output",
+        f"Total exported: {total} | Devices: {counts['Devices']} | Technology: {counts['Technology']} | ERROR: {counts['ERROR']}",
+        "Columns: STATUS | CATEGORY | SAVENAME | DISPLAY_NAME | OUTPUT_FILE | NOTES",
+        "-" * 110,
+    ]
+    manifest_path.write_text("\n".join(header + manifest_rows) + "\n", encoding="utf-8")
+
+    print(header[0])
+    print(header[1])
+    print(f"Manifest written to: {manifest_path}")
 
 
 def run_help_screens(args: argparse.Namespace) -> None:
@@ -1801,8 +1909,12 @@ def main() -> None:
     parser.add_argument("--extra-mod", type=Path, help="Render all weapons from an additional standalone/addon Forts mod dir")
     parser.add_argument("--ammo", action="store_true", help="Export unencrypted Ammunition device sprites from AEU and Super Weapons")
     parser.add_argument("--help-screens", action="store_true", help="Export all Help Screen device sprites from AEU and Dev Patch 120")
+    parser.add_argument("--forts-devices", action="store_true", help="Export base Forts Devices and Technology sprites")
     args = parser.parse_args()
 
+    if args.forts_devices:
+        run_forts_devices(args)
+        return
     if args.help_screens:
         run_help_screens(args)
         return

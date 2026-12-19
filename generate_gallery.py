@@ -22,6 +22,8 @@ CATEGORY_ORDER = [
     "Ammunition",
     "Help Screens",
     "Extracted From Ingame",
+    "Forts Devices",
+    "Forts Technology",
 ]
 
 
@@ -30,6 +32,10 @@ def classify_sprite(rel_parts: tuple[str, ...]) -> tuple[str, str, bool]:
     top = rel_parts[0]
     sub = rel_parts[1:-1]
 
+    if top == "Forts Base":
+        if "Technology" in sub:
+            return "Forts Technology", "", False
+        return "Forts Devices", "", False
     if top == "Extracted From Ingame":
         return "Extracted From Ingame", "", False
     if top == "AEU Extra Blackfirebeam":

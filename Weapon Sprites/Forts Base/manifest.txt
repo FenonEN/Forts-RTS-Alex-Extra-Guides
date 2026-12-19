@@ -1,0 +1,23 @@
+Forts Base Devices & Technology Sprite Output
+Total exported: 19 | Devices: 14 | Technology: 5 | ERROR: 0
+Columns: STATUS | CATEGORY | SAVENAME | DISPLAY_NAME | OUTPUT_FILE | NOTES
+--------------------------------------------------------------------------------------------------------------
+COMPLETE | Devices | reactor | Reactor | Devices\Reactor.png | 602x713
+COMPLETE | Devices | minireactor | Mini Reactor | Devices\Mini Reactor.png | 264x231
+COMPLETE | Devices | mine | Mine | Devices\Mine.png | 368x570
+COMPLETE | Devices | mine2 | Upgraded Mine | Devices\Upgraded Mine.png | 372x570
+COMPLETE | Devices | derrick | Derrick | Devices\Derrick.png | 827x779
+COMPLETE | Devices | turbine | Wind Turbine | Devices\Wind Turbine.png | 167x346
+COMPLETE | Devices | turbine2 | Upgraded Wind Turbine | Devices\Upgraded Wind Turbine.png | 237x309
+COMPLETE | Devices | store | Metal Store | Devices\Metal Store.png | 229x123
+COMPLETE | Devices | battery | Battery | Devices\Battery.png | 158x266
+COMPLETE | Devices | sandbags | Sandbags | Devices\Sandbags.png | 252x115
+COMPLETE | Devices | repairstation | Repair Station | Devices\Repair Station.png | 205x242
+COMPLETE | Devices | barrel | Explosive Barrel | Devices\Explosive Barrel.png | 161x220
+COMPLETE | Devices | target | Target Dummy | Devices\Target Dummy.png | 190x246
+COMPLETE | Technology | workshop | Workshop | Technology\Workshop.png | 443x244
+COMPLETE | Technology | armoury | Armoury | Technology\Armoury.png | 255x411
+COMPLETE | Technology | upgrade | Upgrade Centre | Technology\Upgrade Centre.png | 396x229
+COMPLETE | Technology | munitions | Munitions Plant | Technology\Munitions Plant.png | 223x420
+COMPLETE | Technology | factory | Factory | Technology\Factory.png | 507x243
+COMPLETE | Devices | battery2 | Overclocked Battery | Devices\Overclocked Battery.png | 182x294

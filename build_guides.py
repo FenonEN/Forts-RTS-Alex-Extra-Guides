@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import random
 import urllib.parse
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -53,6 +54,317 @@ AMBER = (255, 224, 150, 255)
 LINE_NORMAL = (232, 236, 242, 255)
 LINE_CAVEAT = (245, 200, 105, 255)
 LINE_UTILITY = (145, 200, 255, 255)
+
+# High-contrast beam aura palettes:
+# - Splash Beam: pure white + soft blush outer glow (beam-5.tga)
+# - Nuclear Beam: vivid nuclear green (beam-4.png)
+# - Blackfirebeam (Three Fires): Frieren Zoltraak — pitch-black void, electric violet sparks, ice-blue corona
+BEAM_COLORS = {
+    "splash": {"core": (255, 255, 255), "glow": (255, 232, 239)},
+    "nuclear": {"core": (24, 255, 52), "glow": (11, 255, 40)},
+    "blackfire": {
+        "void": (5, 3, 10),
+        "violet": (124, 58, 237),
+        "spark": (216, 200, 255),
+        "corona": (165, 216, 255),
+    },
+}
+
+SCHEME_ORDER = ["normal", "splash", "splash_nuclear", "three_fires"]
+
+SCHEMES: dict[str, dict[str, Any]] = {
+    "normal": {
+        "id": "normal",
+        "name": "Normal",
+        "short": "Normal",
+        "beams": [],
+        "icons": [],
+        "color": "#e8ecf2",
+    },
+    "splash": {
+        "id": "splash",
+        "name": "Splash Beamed",
+        "short": "Splash",
+        "beams": ["splash"],
+        "icons": ["Weapon Sprites/Alex Extra Upgrades/Splash Beam.png"],
+        "color": "#ffe8ef",
+    },
+    "splash_nuclear": {
+        "id": "splash_nuclear",
+        "name": "Splash + Nuclear",
+        "short": "Splash+Nuke",
+        "beams": ["splash", "nuclear"],
+        "icons": [
+            "Weapon Sprites/Alex Extra Upgrades/Splash Beam.png",
+            "Weapon Sprites/AEU Super Weapons/Nuclear Beam.png",
+        ],
+        "color": "#18ff34",
+    },
+    "three_fires": {
+        "id": "three_fires",
+        "name": "Three Fires",
+        "short": "Three Fires",
+        "beams": ["splash", "nuclear", "blackfire"],
+        "icons": [
+            "Weapon Sprites/Alex Extra Upgrades/Splash Beam.png",
+            "Weapon Sprites/AEU Super Weapons/Nuclear Beam.png",
+            "Weapon Sprites/AEU Extra Blackfirebeam/Black Weapon Beam.png",
+        ],
+        "color": "#8b5cf6",
+    },
+}
+
+# Layered silhouette aura recipes from outermost to innermost:
+# (dilate_kernel, gaussian_blur_radius, rgb, opacity)
+WEAPON_AURA_LAYERS: dict[str, list[tuple[int, float, tuple[int, int, int], float]]] = {
+    "splash": [
+        (11, 9.0, BEAM_COLORS["splash"]["glow"], 0.85),
+        (5, 1.8, BEAM_COLORS["splash"]["core"], 1.0),
+    ],
+    "splash_nuclear": [
+        (31, 9.0, BEAM_COLORS["nuclear"]["glow"], 0.78),
+        (23, 1.6, BEAM_COLORS["nuclear"]["core"], 0.98),
+        (15, 0.8, (20, 20, 20), 0.96),
+        (11, 1.4, BEAM_COLORS["splash"]["core"], 1.0),
+    ],
+    "three_fires": [
+        (61, 10.0, BEAM_COLORS["blackfire"]["corona"], 0.78),
+        (51, 4.5, BEAM_COLORS["blackfire"]["violet"], 0.96),
+        (43, 1.0, BEAM_COLORS["blackfire"]["void"], 1.0),
+        (23, 2.8, BEAM_COLORS["nuclear"]["glow"], 0.68),
+        (21, 1.6, BEAM_COLORS["nuclear"]["core"], 0.98),
+        (13, 0.8, (20, 20, 20), 0.96),
+        (9, 1.4, BEAM_COLORS["splash"]["core"], 1.0),
+    ],
+}
+
+# Precomputed Zoltraak sparkle tile cache (deterministic anime energy crackles)
+@lru_cache(maxsize=4)
+def _zoltraak_tile(tile_size: int = 256, seed: int = 42) -> tuple[Image.Image, Image.Image, Image.Image]:
+    """Return `(violet_alpha, spark_alpha, ice_alpha)` deterministic crackle tiles."""
+    rng = random.Random(seed)
+    m_violet = Image.new("L", (tile_size, tile_size), 0)
+    m_spark = Image.new("L", (tile_size, tile_size), 0)
+    m_ice = Image.new("L", (tile_size, tile_size), 0)
+    dv = ImageDraw.Draw(m_violet)
+    ds = ImageDraw.Draw(m_spark)
+    di = ImageDraw.Draw(m_ice)
+
+    # Dense fine violet energy dust
+    for _ in range(1600):
+        x = rng.randrange(tile_size)
+        y = rng.randrange(tile_size)
+        r = rng.choice((0, 0, 1))
+        val = rng.randint(150, 255)
+        if r == 0:
+            dv.point((x, y), fill=val)
+        else:
+            dv.ellipse((x - 1, y - 1, x + 1, y + 1), fill=val)
+
+    # Medium sparkling lavender-white flecks & tiny electric shards
+    for _ in range(520):
+        x = rng.randrange(tile_size)
+        y = rng.randrange(tile_size)
+        val = rng.randint(170, 255)
+        if rng.random() < 0.35:
+            dx = rng.randint(-3, 3)
+            dy = rng.randint(-3, 3)
+            ds.line((x, y, x + dx, y + dy), fill=val, width=1)
+        else:
+            ds.ellipse((x, y, x + 1, y + 1), fill=val)
+
+    # Bright pale ice-blue pinpoints
+    for _ in range(280):
+        x = rng.randrange(tile_size)
+        y = rng.randrange(tile_size)
+        di.ellipse((x, y, x + 1, y + 1), fill=rng.randint(185, 255))
+
+    m_violet = m_violet.filter(ImageFilter.GaussianBlur(0.9))
+    return m_violet, m_spark, m_ice
+
+
+def _tile_mask(tile: Image.Image, size: tuple[int, int]) -> Image.Image:
+    w, h = size
+    tw, th = tile.size
+    out = Image.new("L", (w, h), 0)
+    for ty in range(0, h, th):
+        for tx in range(0, w, tw):
+            out.paste(tile, (tx, ty))
+    return out
+
+
+def _make_zoltraak_crackles(ring_mask: Image.Image, seed: int = 42) -> Image.Image:
+    """Apply deterministic Zoltraak violet/lavender-white/ice-blue crackles strictly inside `ring_mask`."""
+    tv, ts, ti = _zoltraak_tile(256, seed)
+    w, h = ring_mask.size
+
+    av = ImageChops.multiply(_tile_mask(tv, (w, h)), ring_mask)
+    as_ = ImageChops.multiply(_tile_mask(ts, (w, h)), ring_mask)
+    ai = ImageChops.multiply(_tile_mask(ti, (w, h)), ring_mask)
+
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    for alpha, rgb in (
+        (av, BEAM_COLORS["blackfire"]["violet"]),
+        (as_, BEAM_COLORS["blackfire"]["spark"]),
+        (ai, BEAM_COLORS["blackfire"]["corona"]),
+    ):
+        layer = Image.new("RGBA", (w, h), (*rgb, 255))
+        layer.putalpha(alpha)
+        out = Image.alpha_composite(out, layer)
+    return out
+
+
+def get_weapon_counters(wobj: dict[str, Any], scheme: str) -> list[dict[str, Any]]:
+    """Return counter list for the requested projectile enhancement scheme."""
+    if not scheme or scheme == "normal":
+        return list(wobj.get("counters", []))
+    return list(wobj.get("schemes", {}).get(scheme, []))
+
+
+def parse_slot(slot: Any, page_scheme: str) -> tuple[str, str]:
+    """Normalize a page column entry (`id` or `{id, scheme}`) into `(weapon_id, scheme)`."""
+    if isinstance(slot, dict):
+        wid = str(slot.get("id", ""))
+        sc = str(slot.get("scheme") or page_scheme or "normal")
+        return wid, sc
+    return str(slot), (page_scheme or "normal")
+
+
+def composite_clamped(canvas: Image.Image, overlay: Image.Image, x: int, y: int) -> None:
+    """Alpha-composite overlay onto canvas at (x, y), safely clipping out-of-bounds edges."""
+    x0 = max(0, x)
+    y0 = max(0, y)
+    x1 = min(canvas.width, x + overlay.width)
+    y1 = min(canvas.height, y + overlay.height)
+    if x1 <= x0 or y1 <= y0:
+        return
+    sx0 = x0 - x
+    sy0 = y0 - y
+    crop = overlay.crop((sx0, sy0, sx0 + (x1 - x0), sy0 + (y1 - y0)))
+    canvas.alpha_composite(crop, (x0, y0))
+
+
+def _dilate_alpha(mask: Image.Image, kernel_size: int) -> Image.Image:
+    """Fast exact square dilation by chaining MaxFilter passes (radius <= 7 per pass)."""
+    remaining_r = max(0, (kernel_size - 1) // 2)
+    out = mask
+    while remaining_r > 0:
+        step_r = min(7, remaining_r)
+        out = out.filter(ImageFilter.MaxFilter(step_r * 2 + 1))
+        remaining_r -= step_r
+    return out
+
+
+def _make_silhouette_glow(
+    alpha_mask: Image.Image,
+    dilate_k: int,
+    blur_r: float,
+    rgb: tuple[int, int, int],
+    opacity: float,
+) -> Image.Image:
+    expanded = _dilate_alpha(alpha_mask, dilate_k)
+    blurred = expanded.filter(ImageFilter.GaussianBlur(blur_r)) if blur_r > 0 else expanded
+    if opacity < 1.0:
+        blurred = blurred.point(lambda v: int(v * opacity))
+    layer = Image.new("RGBA", alpha_mask.size, (*rgb, 255))
+    layer.putalpha(blurred)
+    return layer
+
+
+def apply_weapon_aura(im: Image.Image, scheme: str) -> tuple[Image.Image, int]:
+    """Return `(composited_image_with_aura, pad_px)` for enhanced schemes."""
+    layers = WEAPON_AURA_LAYERS.get(scheme)
+    if not layers:
+        return im, 0
+
+    pad = max(30, max(dk // 2 + int(br * 2.5) + 6 for dk, br, _, _ in layers))
+    padded = Image.new("RGBA", (im.width + pad * 2, im.height + pad * 2), (0, 0, 0, 0))
+    padded.paste(im, (pad, pad))
+    alpha_mask = padded.getchannel("A")
+
+    out = Image.new("RGBA", padded.size, (0, 0, 0, 0))
+    if scheme == "three_fires":
+        # Outermost Zoltraak corona, violet glow, thick pitch-black void band
+        for dilate_k, blur_r, rgb, opacity in layers[:3]:
+            out = Image.alpha_composite(out, _make_silhouette_glow(alpha_mask, dilate_k, blur_r, rgb, opacity))
+        # Crackling violet/lavender-white/ice-blue sparks riding BOTH edges of the black void band
+        outer_ring = ImageChops.subtract(_dilate_alpha(alpha_mask, 51), _dilate_alpha(alpha_mask, 39))
+        inner_ring = ImageChops.subtract(_dilate_alpha(alpha_mask, 29), _dilate_alpha(alpha_mask, 21))
+        ring_mask = ImageChops.lighter(outer_ring, inner_ring).filter(ImageFilter.GaussianBlur(0.8))
+        out = Image.alpha_composite(out, _make_zoltraak_crackles(ring_mask, seed=42))
+        # Inner Nuclear Green -> dark separator -> pure Splash White
+        for dilate_k, blur_r, rgb, opacity in layers[3:]:
+            out = Image.alpha_composite(out, _make_silhouette_glow(alpha_mask, dilate_k, blur_r, rgb, opacity))
+    else:
+        for dilate_k, blur_r, rgb, opacity in layers:
+            out = Image.alpha_composite(out, _make_silhouette_glow(alpha_mask, dilate_k, blur_r, rgb, opacity))
+
+    out = Image.alpha_composite(out, padded)
+    return out, pad
+
+
+def _draw_glow_rect(
+    canvas: Image.Image,
+    inset: int,
+    width: int,
+    rgb: tuple[int, int, int],
+    opacity: float,
+    blur_r: float = 0.0,
+) -> None:
+    w, h = canvas.size
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(layer).rectangle(
+        (inset, inset, w - 1 - inset, h - 1 - inset),
+        outline=(*rgb, int(255 * opacity)),
+        width=width,
+    )
+    if blur_r > 0:
+        layer = layer.filter(ImageFilter.GaussianBlur(blur_r))
+    canvas.alpha_composite(layer)
+
+
+def draw_page_border_aura(canvas: Image.Image, scheme: str) -> None:
+    """Draw high-contrast concentric beam border bands around the full canvas."""
+    if scheme == "normal" or scheme not in WEAPON_AURA_LAYERS:
+        return
+
+    w, h = canvas.size
+    if scheme == "splash":
+        _draw_glow_rect(canvas, 4, 16, BEAM_COLORS["splash"]["glow"], 0.78, blur_r=14.0)
+        _draw_glow_rect(canvas, 0, 4, BEAM_COLORS["splash"]["core"], 0.98)
+        return
+
+    if scheme == "splash_nuclear":
+        # Distinct outer Nuclear Green -> dark #141414 gap -> inner pure Splash White
+        _draw_glow_rect(canvas, 4, 18, BEAM_COLORS["nuclear"]["glow"], 0.72, blur_r=14.0)
+        _draw_glow_rect(canvas, 0, 7, BEAM_COLORS["nuclear"]["core"], 0.98)
+        _draw_glow_rect(canvas, 9, 7, (20, 20, 20), 0.98)
+        _draw_glow_rect(canvas, 17, 4, BEAM_COLORS["splash"]["core"], 1.0)
+        _draw_glow_rect(canvas, 19, 6, BEAM_COLORS["splash"]["glow"], 0.62, blur_r=7.0)
+        return
+
+    if scheme == "three_fires":
+        # Outermost Frieren Zoltraak (ice-blue corona + violet glow + pitch-black void + crackles)
+        _draw_glow_rect(canvas, 2, 24, BEAM_COLORS["blackfire"]["corona"], 0.76, blur_r=16.0)
+        _draw_glow_rect(canvas, 4, 16, BEAM_COLORS["blackfire"]["violet"], 0.92, blur_r=7.0)
+        _draw_glow_rect(canvas, 0, 3, BEAM_COLORS["blackfire"]["corona"], 0.96)
+        _draw_glow_rect(canvas, 3, 3, BEAM_COLORS["blackfire"]["violet"], 0.96)
+        _draw_glow_rect(canvas, 6, 10, BEAM_COLORS["blackfire"]["void"], 1.0)
+
+        # Crisp Zoltraak sparkle mask riding both edges of the black void band
+        ring = Image.new("L", (w, h), 0)
+        rd = ImageDraw.Draw(ring)
+        rd.rectangle((2, 2, w - 3, h - 3), outline=255, width=6)
+        rd.rectangle((14, 14, w - 15, h - 15), outline=255, width=6)
+        ring = ring.filter(ImageFilter.GaussianBlur(0.8))
+        canvas.alpha_composite(_make_zoltraak_crackles(ring, seed=77))
+
+        # Middle Nuclear Green -> dark #141414 gap -> innermost pure Splash White
+        _draw_glow_rect(canvas, 20, 8, BEAM_COLORS["nuclear"]["glow"], 0.72, blur_r=6.0)
+        _draw_glow_rect(canvas, 22, 4, BEAM_COLORS["nuclear"]["core"], 0.98)
+        _draw_glow_rect(canvas, 27, 5, (20, 20, 20), 0.98)
+        _draw_glow_rect(canvas, 32, 3, BEAM_COLORS["splash"]["core"], 1.0)
+        _draw_glow_rect(canvas, 34, 5, BEAM_COLORS["splash"]["glow"], 0.55, blur_r=5.0)
 
 INLINE_LABELS = {
     "manual_aa": "Manual Anti Air",
@@ -181,42 +493,55 @@ def draw_weapon_tree(
     weapon_max_h: int,
     counter_max_w: int,
     counter_max_h: int,
+    scheme: str = "normal",
 ) -> int:
     """Draw one boxless weapon -> branching arrows -> counter sprites tree."""
     draw = ImageDraw.Draw(canvas)
-    counters = wobj["counters"]
+    counters = get_weapon_counters(wobj, scheme)
     n = len(counters)
 
-    tree_h = max(weapon_max_h + 44, n * branch_pitch)
+    label_gap = 28 if scheme == "three_fires" else (14 if scheme == "splash_nuclear" else 8)
+    trunk_gap = 30 if scheme == "three_fires" else (22 if scheme == "splash_nuclear" else 18)
+    stub_len = 32 if scheme == "three_fires" else 38
+    extra_h = 84 if scheme == "three_fires" else (56 if scheme == "splash_nuclear" else 44)
+
+    tree_h = max(weapon_max_h + extra_h, n * branch_pitch)
     center_y = y0 + tree_h // 2
 
-    # Left: large free-floating weapon sprite + bold name directly underneath
+    # Left: large free-floating weapon sprite (with layered beam aura if enhanced) + bold name underneath
     w_cx = x0 + weapon_max_w // 2
     hero = fit_image_contain(load_sprite(wobj["sprite"]), weapon_max_w, weapon_max_h)
-    hero_y = center_y - 16 - hero.height // 2
-    canvas.alpha_composite(hero, (w_cx - hero.width // 2, hero_y))
+    hero_y = center_y - 16 - (label_gap - 8) // 2 - hero.height // 2
+    hero_aura, aura_pad = apply_weapon_aura(hero, scheme)
+    composite_clamped(canvas, hero_aura, w_cx - hero.width // 2 - aura_pad, hero_y - aura_pad)
+    draw = ImageDraw.Draw(canvas)
 
     f_wname = get_font(21, "bold")
     name_lines = wrap_text(draw, wobj["name"], f_wname, weapon_max_w + 30)[:2]
-    ny = hero_y + hero.height + 8
+    ny = hero_y + hero.height + label_gap
     for ln in name_lines:
         lw = draw.textlength(ln, font=f_wname)
         draw.text((w_cx - lw / 2, ny), ln, font=f_wname, fill=WHITE)
         ny += 24
 
-    trunk_x0 = x0 + weapon_max_w + 18
-    split_x = trunk_x0 + 38
+    if n == 0:
+        return tree_h
+
+    trunk_x0 = x0 + weapon_max_w + trunk_gap
+    split_x = trunk_x0 + stub_len
     arrow_x1 = split_x + 48
     counter_x0 = arrow_x1 + 12
+    trunk_y = center_y - 12
 
-    ys = [
-        y0 + (tree_h - (n - 1) * branch_pitch) // 2 + i * branch_pitch
-        for i in range(n)
-    ]
-
-    draw.line((trunk_x0, center_y - 12, split_x, center_y - 12), fill=LINE_NORMAL, width=4)
-    if n > 1:
-        draw.line((split_x, ys[0], split_x, ys[-1]), fill=LINE_NORMAL, width=4)
+    if n == 1:
+        ys = [trunk_y]
+    else:
+        ys = [
+            y0 + (tree_h - (n - 1) * branch_pitch) // 2 + i * branch_pitch
+            for i in range(n)
+        ]
+        draw.line((trunk_x0, trunk_y, split_x, trunk_y), fill=LINE_NORMAL, width=4)
+        draw.line((split_x, min(ys[0], trunk_y), split_x, max(ys[-1], trunk_y)), fill=LINE_NORMAL, width=4)
 
     f_lbl = get_font(17, "semibold")
     f_note = get_font(17, "regular")
@@ -225,9 +550,9 @@ def draw_weapon_tree(
     for c, cy in zip(counters, ys):
         cid = c["id"]
         tier = c.get("tier", "hard")
-        has_note = bool(c.get("note"))
-        lcol = LINE_CAVEAT if (tier == "conditional" or has_note) else (LINE_UTILITY if tier == "utility" else LINE_NORMAL)
-        draw.line((split_x, cy, arrow_x1 - 10, cy), fill=lcol, width=4)
+        lcol = LINE_CAVEAT if tier == "conditional" else (LINE_UTILITY if tier == "utility" else LINE_NORMAL)
+        line_start_x = trunk_x0 if n == 1 else split_x
+        draw.line((line_start_x, cy, arrow_x1 - 10, cy), fill=lcol, width=4)
         draw_arrow_head(draw, arrow_x1, cy, lcol)
 
         drawn_w = paste_counter(canvas, counters_map, cid, counter_x0, cy, counter_max_w, counter_max_h)
@@ -238,14 +563,15 @@ def draw_weapon_tree(
 
         lines_to_draw: list[tuple[str, ImageFont.ImageFont, tuple[int, int, int, int]]] = []
         inline_lbl = counters_map[cid].get("inlineLabel") or INLINE_LABELS.get(cid)
+        lbl_col = WHITE if tier == "hard" else (LINE_UTILITY if tier == "utility" else AMBER)
         if c.get("layers"):
             prefix = f"{c['layers']} "
             if inline_lbl:
-                lines_to_draw.append((prefix + inline_lbl, f_mult, AMBER))
+                lines_to_draw.append((prefix + inline_lbl, f_mult, lbl_col))
             else:
-                lines_to_draw.append((f"{c['layers']} {counters_map[cid]['short']}", f_mult, AMBER))
+                lines_to_draw.append((f"{c['layers']} {counters_map[cid]['short']}", f_mult, lbl_col))
         elif inline_lbl:
-            lines_to_draw.append((inline_lbl, f_lbl, WHITE if tier == "hard" else (LINE_UTILITY if tier == "utility" else AMBER)))
+            lines_to_draw.append((inline_lbl, f_lbl, lbl_col))
 
         if c.get("note"):
             note_col = AMBER if tier == "conditional" else (LINE_UTILITY if tier == "utility" else MUTED)
@@ -271,24 +597,31 @@ def render_dense_page(
 ) -> Path:
     DISCORD_OUT_DIR.mkdir(parents=True, exist_ok=True)
     im = Image.new("RGBA", (W, H), BG)
-    columns: list[list[str]] = spec["columns"]
+    page_scheme = str(spec.get("scheme") or "normal")
+    draw_page_border_aura(im, page_scheme)
+
+    columns: list[list[Any]] = spec["columns"]
     base_pitch: int = int(spec.get("branch_pitch", 94))
     wmax = spec.get("weapon_max", [240, 160])
     cmax = spec.get("counter_max", [106, 80])
     weapon_max: tuple[int, int] = (int(wmax[0]), int(wmax[1]))
     base_cmax: tuple[int, int] = (int(cmax[0]), int(cmax[1]))
 
-    margin_x = 34
+    border_pad = 48 if page_scheme == "three_fires" else (38 if page_scheme != "normal" else 20)
+    margin_x = 54 if page_scheme == "three_fires" else (44 if page_scheme != "normal" else 34)
     col_gap = 28
     n_cols = max(1, len(columns))
     col_w = (W - margin_x * 2 - col_gap * (n_cols - 1)) // n_cols
 
-    for ci, raw_wids in enumerate(columns):
-        wids = [wid for wid in raw_wids if wid in weapons_by_id]
-        for wid in raw_wids:
-            if wid not in weapons_by_id and warnings is not None:
+    for ci, raw_slots in enumerate(columns):
+        slots: list[tuple[str, str]] = []
+        for raw_slot in raw_slots:
+            wid, slot_scheme = parse_slot(raw_slot, page_scheme)
+            if wid in weapons_by_id:
+                slots.append((wid, slot_scheme))
+            elif warnings is not None:
                 warnings.append(f"{spec['filename']}: skipped unknown weapon '{wid}'")
-        if not wids:
+        if not slots:
             continue
 
         cx0 = margin_x + ci * (col_w + col_gap)
@@ -296,31 +629,35 @@ def render_dense_page(
         cmax_col = base_cmax
         wmax_col = weapon_max
 
+        def _slot_extra_h(sc: str) -> int:
+            return 84 if sc == "three_fires" else (56 if sc == "splash_nuclear" else 44)
+
         def calc_heights(p_val: int, w_h: int) -> tuple[list[int], int, int]:
-            hs = [max(w_h + 44, len(weapons_by_id[wid]["counters"]) * p_val) for wid in wids]
-            avail = H - 56
-            gap = max(18, (avail - sum(hs)) // max(1, len(wids)))
-            tot = sum(hs) + gap * (len(wids) - 1)
+            hs = [max(w_h + _slot_extra_h(sc), len(get_weapon_counters(weapons_by_id[wid], sc)) * p_val) for wid, sc in slots]
+            avail = H - (border_pad * 2 + 16)
+            gap = max(18, (avail - sum(hs)) // max(1, len(slots)))
+            tot = sum(hs) + gap * (len(slots) - 1)
             return hs, gap, tot
 
         heights, gap_y, total_col_h = calc_heights(pitch, wmax_col[1])
-        if total_col_h > H - 24:
+        max_col_h = H - border_pad * 2
+        if total_col_h > max_col_h:
             # Proportionally compact pitch, counter icon height, and weapon box height so columns never crash
-            min_gaps = 12 * (len(wids) - 1)
-            scale = max(0.5, (H - 40 - min_gaps) / max(1, sum(heights)))
+            min_gaps = 12 * (len(slots) - 1)
+            scale = max(0.5, (max_col_h - min_gaps) / max(1, sum(heights)))
             pitch = max(48, int(base_pitch * scale))
             wmax_col = (max(140, int(weapon_max[0] * scale)), max(96, int(weapon_max[1] * scale)))
             cmax_col = (max(64, int(base_cmax[0] * scale)), max(50, int(base_cmax[1] * scale)))
-            heights = [max(wmax_col[1] + 36, len(weapons_by_id[wid]["counters"]) * pitch) for wid in wids]
-            gap_y = max(10, (H - 36 - sum(heights)) // max(1, len(wids) - 1)) if len(wids) > 1 else 0
-            total_col_h = sum(heights) + gap_y * max(0, len(wids) - 1)
+            heights = [max(wmax_col[1] + max(36, _slot_extra_h(sc) - 8), len(get_weapon_counters(weapons_by_id[wid], sc)) * pitch) for wid, sc in slots]
+            gap_y = max(10, (max_col_h - sum(heights)) // max(1, len(slots) - 1)) if len(slots) > 1 else 0
+            total_col_h = sum(heights) + gap_y * max(0, len(slots) - 1)
             if warnings is not None:
                 warnings.append(
-                    f"{spec['filename']} col {ci + 1} auto-scaled to fit {len(wids)} weapons vertically (branch_pitch {base_pitch} -> {pitch})."
+                    f"{spec['filename']} col {ci + 1} auto-scaled to fit {len(slots)} weapons vertically (branch_pitch {base_pitch} -> {pitch})."
                 )
 
-        cy = max(20, (H - total_col_h) // 2)
-        for wid, th in zip(wids, heights):
+        cy = max(border_pad, (H - total_col_h) // 2)
+        for (wid, slot_scheme), th in zip(slots, heights):
             draw_weapon_tree(
                 im,
                 weapons_by_id[wid],
@@ -333,6 +670,7 @@ def render_dense_page(
                 wmax_col[1],
                 cmax_col[0],
                 cmax_col[1],
+                scheme=slot_scheme,
             )
             cy += th + gap_y
 
@@ -505,6 +843,90 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       gap: 8px;
       margin-top: 10px;
       align-items: center;
+    }
+    .scheme-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .scheme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .scheme-pill img { width: 18px; height: 14px; object-fit: contain; }
+    .scheme-pill .beam-stack { display: inline-flex; align-items: center; gap: 2px; }
+    .scheme-pill:hover { border-color: #4b576b; color: var(--text); }
+    .scheme-pill.active[data-scheme="normal"] {
+      border-color: #e8ecf2;
+      background: rgba(232, 236, 242, 0.14);
+      color: #ffffff;
+    }
+    .scheme-pill.active[data-scheme="splash"] {
+      border-color: #ffffff;
+      background: rgba(255, 225, 235, 0.16);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 225, 235, 0.55);
+    }
+    .scheme-pill.active[data-scheme="splash_nuclear"] {
+      border-color: #18ff34;
+      background: rgba(11, 255, 40, 0.14);
+      color: #d7ffe0;
+      box-shadow: inset 0 0 0 1px #141414, inset 0 0 0 2.5px #ffffff, 0 0 12px rgba(24, 255, 52, 0.72);
+    }
+    .scheme-pill.active[data-scheme="three_fires"] {
+      border-color: #a5d8ff;
+      background: linear-gradient(135deg, rgba(5, 3, 10, 0.92), rgba(76, 29, 149, 0.45));
+      color: #eef2ff;
+      box-shadow: inset 0 0 0 1.5px #18ff34, inset 0 0 0 3px #141414, inset 0 0 0 4.5px #ffffff, 0 0 14px rgba(124, 58, 237, 0.85);
+    }
+    .card-scheme-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .card-scheme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .card-scheme-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .showcase-card.aura-splash {
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 18px rgba(255, 225, 235, 0.28);
+    }
+    .showcase-card.aura-splash .sprite-pedestal img {
+      filter: drop-shadow(0 0 5px #ffffff) drop-shadow(0 0 10px rgba(255, 225, 235, 0.85));
+    }
+    .showcase-card.aura-splash_nuclear {
+      border-color: #18ff34;
+      box-shadow: inset 0 0 0 3px #141414, inset 0 0 0 5px #ffffff, 0 0 20px rgba(11, 255, 40, 0.38);
+    }
+    .showcase-card.aura-splash_nuclear .sprite-pedestal img {
+      filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 4px #141414) drop-shadow(0 0 7px #18ff34) drop-shadow(0 0 14px rgba(11, 255, 40, 0.78));
+    }
+    .showcase-card.aura-three_fires {
+      border-color: #a5d8ff;
+      box-shadow: inset 0 0 0 3px #05030a, inset 0 0 0 5px #7c3aed, inset 0 0 0 7px #18ff34, inset 0 0 0 10px #141414, inset 0 0 0 12px #ffffff, 0 0 26px rgba(124, 58, 237, 0.55);
+    }
+    .showcase-card.aura-three_fires .sprite-pedestal img {
+      filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 3px #141414) drop-shadow(0 0 6px #18ff34) drop-shadow(0 0 9px #05030a) drop-shadow(0 0 13px #7c3aed) drop-shadow(0 0 20px rgba(165, 216, 255, 0.75));
     }
     .pill {
       border: 1px solid var(--border);
@@ -768,6 +1190,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
         </div>
       </div>
+      <div id="schemeBar" class="scheme-bar"></div>
       <div id="pills" class="pills"></div>
     </div>
   </section>
@@ -789,19 +1212,67 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     const GROUP_ORDER = ["armor", "aa", "reflect", "special"];
     const GROUP_IDX = Object.fromEntries(GROUP_ORDER.map((g, i) => [g, i]));
 
-    const state = { view: "cards", category: "All", counterId: "all", query: "" };
+    const state = { view: "cards", scheme: "normal", category: "All", counterId: "all", query: "" };
+    const cardSchemeOverrides = {};
     const els = {
       search: document.getElementById("search"),
       counterSelect: document.getElementById("counterSelect"),
+      schemeBar: document.getElementById("schemeBar"),
       pills: document.getElementById("pills"),
       status: document.getElementById("status"),
       content: document.getElementById("content"),
       viewButtons: Array.from(document.querySelectorAll("[data-view]")),
     };
 
+    function getCounters(w, scheme) {
+      if (!scheme || scheme === "normal") return w.counters || [];
+      return (w.schemes && w.schemes[scheme]) ? w.schemes[scheme] : [];
+    }
+
+    function effectiveCardScheme(w) {
+      return cardSchemeOverrides[w.id] || state.scheme;
+    }
+
+    function renderSchemeBar() {
+      const order = GUIDE.schemeOrder || ["normal"];
+      els.schemeBar.innerHTML = "";
+      for (const sid of order) {
+        const sm = GUIDE.schemes[sid];
+        const count = GUIDE.weapons.filter((w) => getCounters(w, sid).length > 0).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.scheme = sid;
+        btn.className = "scheme-pill" + (state.scheme === sid ? " active" : "");
+        if (sm.iconUrls && sm.iconUrls.length) {
+          const stack = document.createElement("span");
+          stack.className = "beam-stack";
+          for (const u of sm.iconUrls) {
+            const img = document.createElement("img");
+            img.src = u;
+            img.alt = "";
+            stack.appendChild(img);
+          }
+          btn.appendChild(stack);
+        }
+        const txt = document.createElement("span");
+        txt.textContent = `${sm.name} (${count})`;
+        btn.appendChild(txt);
+        btn.addEventListener("click", () => {
+          state.scheme = sid;
+          for (const k of Object.keys(cardSchemeOverrides)) delete cardSchemeOverrides[k];
+          renderSchemeBar();
+          populateCounterSelect();
+          renderPills();
+          render();
+        });
+        els.schemeBar.appendChild(btn);
+      }
+    }
+
     function populateCounterSelect() {
       const counts = {};
-      for (const w of GUIDE.weapons) for (const c of w.counters) counts[c.id] = (counts[c.id] || 0) + 1;
+      for (const w of GUIDE.weapons) for (const c of getCounters(w, state.scheme)) counts[c.id] = (counts[c.id] || 0) + 1;
+      const prev = state.counterId;
       els.counterSelect.innerHTML = "";
       const allOpt = document.createElement("option");
       allOpt.value = "all";
@@ -814,12 +1285,19 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         opt.textContent = `${cmeta.name} (${counts[cid]})`;
         els.counterSelect.appendChild(opt);
       }
+      if (prev !== "all" && !counts[prev]) state.counterId = "all";
+      els.counterSelect.value = state.counterId;
     }
 
     function renderPills() {
-      const counts = { All: GUIDE.weapons.length };
-      for (const w of GUIDE.weapons) counts[w.category] = (counts[w.category] || 0) + 1;
+      const counts = { All: 0 };
+      for (const w of GUIDE.weapons) {
+        if (state.scheme !== "normal" && getCounters(w, state.scheme).length === 0) continue;
+        counts.All++;
+        counts[w.category] = (counts[w.category] || 0) + 1;
+      }
       const list = ["All", ...GUIDE.categories.filter((c) => counts[c])];
+      if (state.category !== "All" && !counts[state.category]) state.category = "All";
       els.pills.innerHTML = "";
       for (const cat of list) {
         const btn = document.createElement("button");
@@ -834,10 +1312,12 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
     function getFiltered() {
       const q = state.query.trim().toLowerCase();
       return GUIDE.weapons.filter((w) => {
+        const cList = getCounters(w, state.scheme);
+        if (state.scheme !== "normal" && cList.length === 0) return false;
         if (state.category !== "All" && w.category !== state.category) return false;
-        if (state.counterId !== "all" && !w.counters.some((c) => c.id === state.counterId)) return false;
+        if (state.counterId !== "all" && !cList.some((c) => c.id === state.counterId)) return false;
         if (!q) return true;
-        const counterText = w.counters.map((c) => {
+        const counterText = cList.map((c) => {
           const cm = GUIDE.counters[c.id];
           return `${cm.name} ${cm.short} ${c.note || ""}`;
         }).join(" ");
@@ -884,8 +1364,10 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       const stack = document.createElement("div");
       stack.className = "cards-stack";
       for (const w of list) {
+        const wScheme = effectiveCardScheme(w);
+        const activeCounters = getCounters(w, wScheme);
         const card = document.createElement("article");
-        card.className = "showcase-card";
+        card.className = "showcase-card" + (wScheme !== "normal" ? ` aura-${wScheme}` : "");
         const left = document.createElement("div");
         left.className = "threat-stage";
         const ped = document.createElement("div");
@@ -919,11 +1401,28 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
 
         const right = document.createElement("div");
         right.className = "counters-stage";
+        const availSchemes = (GUIDE.schemeOrder || ["normal"]).filter((sid) => sid === "normal" || getCounters(w, sid).length > 0);
+        if (availSchemes.length > 1) {
+          const srow = document.createElement("div");
+          srow.className = "card-scheme-row";
+          for (const sid of availSchemes) {
+            const sb = document.createElement("button");
+            sb.type = "button";
+            sb.className = "card-scheme-btn" + (wScheme === sid ? " active" : "");
+            sb.textContent = `${GUIDE.schemes[sid].name} (${getCounters(w, sid).length})`;
+            sb.addEventListener("click", () => {
+              cardSchemeOverrides[w.id] = sid;
+              render();
+            });
+            srow.appendChild(sb);
+          }
+          right.appendChild(srow);
+        }
         const tgrid = document.createElement("div");
         tgrid.className = "tiles-grid";
-        for (const c of sortByGroup(w.counters)) tgrid.appendChild(makeTile(c, false));
+        for (const c of sortByGroup(activeCounters)) tgrid.appendChild(makeTile(c, false));
         right.appendChild(tgrid);
-        const noted = w.counters.filter((c) => c.note);
+        const noted = activeCounters.filter((c) => c.note);
         if (noted.length) {
           const allHard = noted.every((c) => c.tier === "hard");
           const nb = document.createElement("div");
@@ -963,6 +1462,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         catRow.appendChild(ctd);
         tbody.appendChild(catRow);
         for (const w of catItems) {
+          const activeCounters = getCounters(w, state.scheme);
           const tr = document.createElement("tr");
           const td0 = document.createElement("td");
           const tw = document.createElement("div");
@@ -989,7 +1489,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
           tr.appendChild(td0);
           for (const grp of GROUP_ORDER) {
             const td = document.createElement("td");
-            const items = w.counters.filter((c) => GUIDE.counters[c.id].group === grp);
+            const items = activeCounters.filter((c) => GUIDE.counters[c.id].group === grp);
             if (items.length) {
               const cw = document.createElement("div");
               cw.className = "mini-tiles";
@@ -1002,7 +1502,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
             tr.appendChild(td);
           }
           const tdNotes = document.createElement("td");
-          const noted = w.counters.filter((c) => c.note);
+          const noted = activeCounters.filter((c) => c.note);
           if (noted.length) {
             const ul = document.createElement("ul");
             ul.className = "tbl-notes";
@@ -1027,8 +1527,10 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
 
     function render() {
       const list = getFiltered();
+      const totalForScheme = GUIDE.weapons.filter((w) => state.scheme === "normal" || getCounters(w, state.scheme).length > 0).length;
+      const schemeTag = state.scheme !== "normal" ? ` • ${GUIDE.schemes[state.scheme].name}` : "";
       const filterSuffix = state.counterId !== "all" ? ` • Countered by ${GUIDE.counters[state.counterId].name}` : "";
-      els.status.textContent = `Showing ${list.length} of ${GUIDE.weapons.length} weapons${filterSuffix}`;
+      els.status.textContent = `Showing ${list.length} of ${totalForScheme} weapons${schemeTag}${filterSuffix}`;
       els.content.innerHTML = "";
       if (!list.length) {
         const empty = document.createElement("div");
@@ -1054,6 +1556,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
       if (e.key === "/" && document.activeElement !== els.search) { e.preventDefault(); els.search.focus(); }
     });
 
+    renderSchemeBar();
     populateCounterSelect();
     renderPills();
     render();
@@ -1067,6 +1570,14 @@ def build_web_guide(data: dict[str, Any], discord_entries: list[tuple[str, Path]
     web_data = {
         "meta": data["meta"],
         "categories": data["categories"],
+        "schemeOrder": SCHEME_ORDER,
+        "schemes": {
+            sid: {
+                **smeta,
+                "iconUrls": [encode_rel_url(p, prefix="../") for p in smeta["icons"]],
+            }
+            for sid, smeta in SCHEMES.items()
+        },
         "counters": {},
         "weapons": [],
     }
