@@ -1,115 +1,417 @@
 # A Lesson on AEU Counterplay - Data Check
 
-A cross-check of 19 of the tested results in [`counterplay.json`](counterplay.json) against the
-weapon and material values in the mods' own data files. Your tested results are the reference:
-this page does not change any of them, and where the data and a test differ, the test is the
-one to trust (see Limits). Use any of this however you like, or not at all.
+A cross-check of 211 entries of the tested results in [`counterplay.json`](counterplay.json) against the
+weapon and material values in the mods' own data files, covering all 31 weapon charts and the Normal,
+Splash Beamed and Splash + Nuclear schemes. Your tested results are the reference: this page does not
+change any of them, and where the data and a test differ, the test is the one to trust (see Limits).
+Use any of this however you like, or not at all.
 
 ## Scope
 
-- Checked: **Orbital BFG9000 Ammunition**, **Nighthawk (B61)**, **162mm APHE Deckgun**,
-  **100mm Autoreloaded Cannon** and **Nuclear Howitzer**, Normal scheme only (the `counters` list).
-- Game and mods: Forts 1.40.0 (build r23208) with **Alex Extra Upgrades** (Patch 119) and
-  **AEU: Super Weapons** loaded over the base game.
-- Not checked: the other 26 weapon charts (two of them, R.A.P.P.E.R and Nuclear EMP Warhead,
-  only exist in Dev Patch 120) and the Splash Beamed, Splash + Nuclear and Three Fires schemes.
+- Checked: every entry of every chart that is about a material (Heavy Armor, Composite Armor, Instant
+  and Heavy Energy Shield, Instant Bracing, Instant Armour, Pillar), the Wind Turbine entries, the
+  Return to Sender entry about active portals, and, for the anti-air entries, whether the data lets the
+  projectile be shot down. A row is one entry of a chart against one weapon item.
+- Game and mods: Forts 1.40.0 (build r23208) with **Alex Extra Upgrades [Dev Patch 120]** (Workshop 3740891685)
+  and **AEU: Super Weapons** (Workshop 2447980297) loaded over the base game. Your chart names are the
+  Dev Patch 120 names, so it is the reference. Every row was read again with **Alex Extra Upgrades**
+  Patch 119 (Workshop 2189600200); the rows that change are listed under "Patch 119 and Dev Patch 120".
+- Not checked: 139 entries about play, not data (Energy Absorber, Return to Sender, Decoy
+  Ammunition, Missile Returning Smoke Bombs, Magna Dropping, Magnet Launcher). They are listed under
+  "Entries the data cannot speak to".
+- Three Fires: `counterplay.json` has no counter entries for it yet (its page is a layout template), so there
+  is nothing to check.
 
 ## Result
 
-| Verdict | Rows |
-|---|---:|
-| Agrees | 10 |
-| Agrees, inside the bounds the data allows | 2 |
-| Consistent (the data gives no number to compare) | 1 |
-| Differs (a limit of this check, see below) | 4 |
-| Not comparable (depends on the whole fort, or on play) | 2 |
+| Verdict | Normal | Splash Beamed | Splash + Nuclear | All |
+|---|---:|---:|---:|---:|
+| Agrees | 35 | 15 | 9 | 59 |
+| Agrees, inside the bounds the data allows | 5 | 2 | 2 | 9 |
+| Consistent (the data gives no number to compare) | 30 | 14 | 12 | 56 |
+| Differs (a limit of this check, see below) | 3 | 6 | 5 | 14 |
+| Not comparable (depends on the whole fort, on rounds fired, or on play) | 34 | 23 | 16 | 73 |
+| Rows checked | 107 | 60 | 44 | 211 |
 
 ## How the values were read
 
-Every number below is a field in the mods' Lua, so anyone with the mods can read it in the
-`.lua` files. Where a mod copies a base-game definition (for example the B61 bomb copies the
-base game's `paveway`), the field is the base game's value.
+Every number below is a field in the mods' Lua, so anyone with the mods can read it in the `.lua` files.
+Where a mod copies a base-game definition (for example the B61 bomb copies the base game's `paveway`),
+the field is the base game's value.
 
-- The weapon's projectile gives `ProjectileDamage` (direct), `PenetrationDamage`,
-  `ProjectileSplashDamage`, `StructureSplashDamage` and `DestroyShields`. The projectile's
-  `DamageMultiplier` entry for the material (`Direct` or `Splash`) is applied when it has one.
-  Alex Extra Upgrades sets these in `weapons/projectile_list.lua` with
-  `SetDamageMultiplierSpecific`: for example splash against Instant Bracing and Instant Armour
-  is x0.7 for a projectile that is not a missile, and the howitzer has x3 against Instant
-  Bracing (the Nuclear Howitzer projectile is a copy of it). The `Splash` multiplier is applied
-  to `StructureSplashDamage` as well, which is an assumption.
-- The material gives `HitPoints`: Heavy Armor (`heavyarmour`) 1000, Composite Armor
-  (`atsplash`) 2000, Instant Energy Shield (`instantshield`) 60, Heavy Energy Shield
-  (`heavyshield`) 1000, Instant Bracing (`instantbracing`) 150, Instant Armour
-  (`instantarmour`) 400, Pillar (`pillar`) 700.
-- Layers = rounds x damage / `HitPoints`, rounded down. Rounds is 1, except the 100mm
-  Autoreloaded Cannon at full reload (`ReloadBank` `Max` = 6). The low end counts
-  `ProjectileDamage` only; the high end adds `PenetrationDamage` and `ProjectileSplashDamage`.
-  Both are shown because the data does not say how the game adds them.
-- Shields count as destroyed when the projectile has `DestroyShields` set or its damage is at
-  least the shield's `HitPoints`.
+- The weapon's projectile gives `ProjectileDamage` (direct), `PenetrationDamage`, `ProjectileSplashDamage`,
+  `StructureSplashDamage`, `DestroyShields`, `DeflectedByShields` and `ProjectileType`. The projectile's
+  `DamageMultiplier` entry for the material (`Direct` or `Splash`) is applied when it has one; when a
+  projectile lists a material more than once, the last entry that sets the field is used. The `Splash`
+  multiplier is applied to `StructureSplashDamage` as well, which is an assumption.
+- Splash Beamed and Splash + Nuclear use the projectile variants the mods generate: `splash` in front of the
+  projectile's name (for example `splashturret250`), and `nuclearsplash` in front for Splash + Nuclear
+  (`splash` in front where the projectile is already a nuclear one, as `nuclearhowiz`). The Orbital BFG9000
+  has no variant, so its Splash Beamed and Splash + Nuclear rows are not comparable.
+- The material gives `HitPoints` and `ReflectsBeams`:
+
+| Material | `HitPoints` Dev Patch 120 | `HitPoints` Patch 119 | `ReflectsBeams` (Dev Patch 120) |
+|---|---:|---:|---|
+| Heavy Armor (`heavyarmour`) | 1000 | 1000 | false |
+| Composite Armor (`atsplash`) | 2000 | 2000 | not set |
+| Instant Energy Shield (`instantshield`) | 40 | 60 | true |
+| Heavy Energy Shield (`heavyshield`) | 1000 | 1000 | true |
+| Instant Bracing (`instantbracing`) | 150 | 150 | false |
+| Instant Armour (`instantarmour`) | 400 | 400 | false |
+| Pillar / Rigid Support (`pillar`) | 700 | 700 | false |
+
+- Layers = rounds x damage / `HitPoints`. Rounds is 1, except the 100mm Autoreloaded Cannon at full reload
+  (`ReloadBank` `Max` = 6). The low end counts `ProjectileDamage` only; the high end adds `PenetrationDamage`
+  and `ProjectileSplashDamage`. Both are shown because the data does not say how the game adds them.
+  "Destroys" counts are compared after rounding down, "Destroys/damages" counts after rounding up. A count
+  above what one round reaches is not comparable (it takes several rounds and the guide does not say how many);
+  a count equal to the number of layers built is a minimum.
+- Weapons that fire a burst of rounds are not compared on layer counts: how many rounds of the burst hit is
+  not in the data. Beams are not compared on hit-piece or layer counts: a beam damages a piece over the time
+  it stays on it.
+- Shields count as destroyed when the projectile has `DestroyShields` set or its damage is at least the
+  shield's `HitPoints`. A hard counter on a shield is read as consistent when the projectile has
+  `DeflectedByShields` set and `DestroyShields` not set, or is a beam and the shield has `ReflectsBeams`.
 - Splash rows compare one piece at the centre of the blast with the material's `HitPoints`.
+- Wind Turbine: the mods' own turbine levels have `HitPoints` 125, 150, 200;
+  the base game's own turbine is not in the data tables. "Little damage" is consistent when the splash is below
+  the lowest of those, "destroys" when it reaches the highest; otherwise the row is not comparable.
+- Anti-air rows only say whether the projectile has `AntiAirHitpoints` and `CanBeShotDown`; whether
+  anti-air is the counter is play.
 
-## The 19 rows
+## The rows: Normal (107)
 
-| Weapon | Material | Your tested result | What the data gives | Verdict |
+| Weapon | Counter | Your tested result | What the data gives | Verdict |
 |---|---|---|---|---|
-| Orbital BFG9000 Ammunition | Heavy Armor | Destroys 10 layers (11 built) | 10000 / 1000 = 10 layers; splash 500 does not add a whole layer (10.5) | Agrees |
-| Orbital BFG9000 Ammunition | Composite Armor | Destroys 5 layers (6 built) | 10000 / 2000 = 5 layers; with splash 500, 5.25 | Agrees |
-| Orbital BFG9000 Ammunition | Instant Shield | Splash DMG destroys instant shields | `ProjectileSplashDamage` 500 against 60 `HitPoints`; `DestroyShields` is set | Agrees |
-| Orbital BFG9000 Ammunition | Heavy Shield | Destroys hit piece | `ProjectileDamage` 10000 against 1000; `DestroyShields` is set | Agrees |
-| Orbital BFG9000 Ammunition | Pillar | Requires a strong and rigid fort to tank | `ProjectileDamage` 10000 against 700, `ProjectileSplashMaxForce` 1000000, `Impact` 20000; the outcome depends on the whole fort, not one piece | Not comparable |
-| Orbital BFG9000 Ammunition | Automatic Anti-Air | Automatic Anti Air (hard counter) | the marker projectile has `AntiAirHitpoints` 50 and `CanBeShotDown` set, so it can be shot down; whether that is the counter in play is not in the data | Not comparable |
-| Nighthawk (B61) | Wind Turbine | Does little damage to weapons and devices | `ProjectileSplashDamage` 1 (radius 450), `ProjectileDamage` 0; a small number, nothing to compare it with | Consistent |
-| Nighthawk (B61) | Instant Bracing | Does little damage to structures; main threat is kinetic DMG | `StructureSplashDamage` 240 (from the base game's `paveway`, which the B61 copies) x 0.7 = 168 against 150 `HitPoints`, so one piece would be destroyed | Differs |
-| Nighthawk (B61) | Instant Shield | Destroys hit piece | `DestroyShields` is set | Agrees |
-| Nighthawk (B61) | Composite Armor | Destroys hit piece | `StructureSplashDamage` 240 against 2000 `HitPoints`, so one piece would survive | Differs |
-| Nighthawk (B61) | Heavy Shield | Bounces and detonates mid air | `DestroyShields` is set, which predicts the shield destroyed; the shield's `ReflectionMomentumThreshold` is 100000 and the bomb's `ProjectileMass` is 16, and whether the bomb reflects depends on its impact speed, which is not in the data | Differs |
-| Nighthawk (B61) | Instant Armour | Damages hit piece | `StructureSplashDamage` 240 x 0.7 = 168 against 400 `HitPoints`: damaged, not destroyed | Agrees |
-| 162mm APHE Deckgun | Composite Armor | Destroys 3 layers (4 built) | 2 to 4 layers: 4000 / 2000 = 2 with direct damage only, (4000 + 4000 + 200) / 2000 = 4.1 with penetration and splash | Agrees, inside the bounds |
-| 162mm APHE Deckgun | Instant Shield | Splash damage destroys instant shields | `ProjectileSplashDamage` 200 against 60; `DestroyShields` is set | Agrees |
-| 162mm APHE Deckgun | Heavy Shield | Destroys hit piece | `ProjectileDamage` 4000 against 1000; `DestroyShields` is set | Agrees |
-| 100mm Autoreloaded Cannon | Composite Armor | Destroys 2 layers at full reload (3 built) | 1 to 2 layers: 6 x 500 / 2000 = 1.5 with direct damage only, 6 x (500 + 200) / 2000 = 2.1 with splash | Agrees, inside the bounds |
-| Nuclear Howitzer | Instant Bracing | Destroys instant bracing within its explosion radius | `ProjectileSplashDamage` 80 x 3 = 240 against 150 `HitPoints` | Agrees |
-| Nuclear Howitzer | Instant Armour | Destroys instant armour within its explosion radius | `ProjectileSplashDamage` 80 x 0.7 = 56 against 400 `HitPoints`, so one piece would survive | Differs |
-| Nuclear Howitzer | Instant Shield | Destroys instant shields within its explosion radius | `ProjectileSplashDamage` 80 against 60; `DestroyShields` is set | Agrees |
+| Terrabeamomutron 2000 | Instant Energy Shield | Hard counter | the projectile is a beam and the material has `ReflectsBeams` true | Consistent |
+| Terrabeamomutron 2000 | Heavy Energy Shield | Hard counter | the projectile is a beam and the material has `ReflectsBeams` true | Consistent |
+| Ultraconcentrated Laser | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 400 against 40 `HitPoints` | Consistent |
+| Ultraconcentrated Laser | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 400 against 1000 `HitPoints` | Consistent |
+| Hydraconcentrated Laser | Instant Energy Shield | Destroys hit piece | `ProjectileDamage` 0.19 per tick (a beam damages a piece over the time it stays on it, which is not in the data) | Not comparable |
+| Hydraconcentrated Laser | Heavy Energy Shield | Damages hit piece | `ProjectileDamage` 2 per tick (a beam damages a piece over the time it stays on it, which is not in the data) | Not comparable |
+| Ultramagnetic Traction Beam | Pillar / Rigid Support | Can be tanked with a strong and rigid base | `ProjectileDamage` 0 against 700 `HitPoints`, `ProjectileSplashMaxForce` 0, `Impact` 0 (outcome depends on the whole fort's structure, not on one piece's HP) | Not comparable |
+| Ultramagnetic Traction Beam | Instant Energy Shield | Hard counter | the projectile is a beam and the material has `ReflectsBeams` true | Consistent |
+| Ultramagnetic Traction Beam | Heavy Energy Shield | Hard counter | the projectile is a beam and the material has `ReflectsBeams` true | Consistent |
+| Cannon MkV | Instant Energy Shield | Splash DMG destroys instant shields | splash 60, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Cannon MkV | Heavy Energy Shield | Destroys hit piece | `ProjectileDamage` 2010, splash 60, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Cannon MkV | Composite Armor | Destroys hit piece | `ProjectileDamage` 2010, splash 60, `StructureSplashDamage` 0 against 2000 `HitPoints`: predicts destroyed | Agrees |
+| HEPF Cannon | Instant Bracing | Does very little damage to structures | splash 48, structure splash 0 against 150 `HitPoints`: predicts survives | Consistent |
+| HEPF Cannon | Wind Turbine | Does relatively little damage to weapons and devices | `ProjectileSplashDamage` 60 (radius 230), `ProjectileDamage` 450, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 | Consistent |
+| HEPF Cannon | Instant Energy Shield | Splash DMG destroys instant shields | splash 60, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| HEPF Cannon | Heavy Energy Shield | Splash DMG destroys heavy shields | splash 60, structure splash 0 (centre value, no falloff) against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| AP (Amour Piercing) Cannon | Instant Energy Shield | Destroys hit piece | `ProjectileDamage` 450, splash 30, `StructureSplashDamage` 0 against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| AP (Amour Piercing) Cannon | Heavy Energy Shield | Destroys hit piece | `ProjectileDamage` 450, splash 30, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| AP (Amour Piercing) Cannon | Heavy Armor | Penetrates 1 layer (2 built) | 0 to 2 layers: (450 direct, +1600 penetration, +30 splash) against 1000 `HitPoints` = 0.45 to 2.08, rounded down | Agrees, inside bounds |
+| AP (Amour Piercing) Cannon | Composite Armor | Damages hit piece | `ProjectileDamage` 450, splash 30, `StructureSplashDamage` 0 against 2000 `HitPoints`: predicts survives | Agrees |
+| Cannon MkII | Instant Energy Shield | Destroys hit piece | `ProjectileDamage` 850, splash 40, `StructureSplashDamage` 0 against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Cannon MkII | Heavy Energy Shield | Destroys hit piece | `ProjectileDamage` 850, splash 40, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Cannon MkII | Heavy Armor | Damages hit piece | `ProjectileDamage` 850, splash 40, `StructureSplashDamage` 0 against 1000 `HitPoints`: predicts survives | Agrees |
+| 100mm Autoreloaded Cannon | Composite Armor | Destroys 2 layers at full reload (3 built) | 1 to 2 layers: 6 x (500 direct, +0 penetration, +200 splash) against 2000 `HitPoints` = 1.5 to 2.1, rounded down | Agrees, inside bounds |
+| 100mm HE | Wind Turbine | Does relatively little damage to weapons and devices | `ProjectileSplashDamage` 150 (radius 450), `ProjectileDamage` 500, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 (the base game's own Wind Turbine HitPoints are not in the data tables, and the guide does not say which level was used) | Not comparable |
+| 100mm HE | Instant Bracing | Does little damage to structures | splash 105, structure splash 0 against 150 `HitPoints`: predicts survives | Consistent |
+| 100mm HE | Instant Energy Shield | Splash DMG destroys instant shields | splash 150, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| 100mm HE | Heavy Energy Shield | Destroys hit piece | `ProjectileDamage` 500, splash 150, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| 20mm Gatling | Heavy Armor | Destroys 1 layer (2 built) | 50 rounds per burst; per round `ProjectileDamage` 60, splash 12 against 1000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| 20mm Gatling | Composite Armor | Damages 1 layer (1 built) | 50 rounds per burst; per round `ProjectileDamage` 60, splash 12 against 2000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| 20mm Gatling | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 60 against 40 `HitPoints` | Consistent |
+| 20mm Gatling | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 60 against 1000 `HitPoints` | Consistent |
+| 30mm Pintashot Cannon | Heavy Armor | Destroys 2 layers (3 built) | 0 layers: (120 direct, +0 penetration, +20 splash) against 1000 `HitPoints` = 0.12 to 0.14, rounded down (the guide's count is above what one round reaches; it takes several rounds, and how many were fired is not in the guide) | Not comparable |
+| 30mm Pintashot Cannon | Composite Armor | Destroys 1 layer (2 built) | 0 layers: (120 direct, +0 penetration, +20 splash) against 2000 `HitPoints` = 0.06 to 0.07, rounded down (the guide's count is above what one round reaches; it takes several rounds, and how many were fired is not in the guide) | Not comparable |
+| 30mm Pintashot Cannon | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 120 against 40 `HitPoints` | Consistent |
+| 30mm Pintashot Cannon | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 120 against 1000 `HitPoints` | Consistent |
+| 20mm Preloaded Cannon | Heavy Armor | Destroys 1 layer (2 built) | 3 rounds per burst; per round `ProjectileDamage` 100, splash 20 against 1000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| 20mm Preloaded Cannon | Composite Armor | Damages 1 layer (1 built) | 3 rounds per burst; per round `ProjectileDamage` 100, splash 20 against 2000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| 20mm Preloaded Cannon | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 100 against 40 `HitPoints` | Consistent |
+| 20mm Preloaded Cannon | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 100 against 1000 `HitPoints` | Consistent |
+| 20mm Cannon Extended Cap | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 100 against 40 `HitPoints` | Consistent |
+| 20mm Cannon Extended Cap | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 100 against 1000 `HitPoints` | Consistent |
+| Huge Caliber Shotgun | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 90 against 40 `HitPoints` | Consistent |
+| Huge Caliber Shotgun | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 90 against 1000 `HitPoints` | Consistent |
+| Fragminigun | Heavy Armor | Needs to be angled | the angle of the piece is a matter of building, not a field of the data | Not comparable |
+| Fragminigun | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 50 against 40 `HitPoints` | Consistent |
+| Fragminigun | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 50 against 1000 `HitPoints` | Consistent |
+| Metal Shredder (Metal Shredder) | Heavy Armor | Destroys/damages 1 layer (1 built) | 6 rounds per burst; per round `ProjectileDamage` 26.668, splash 120 against 1000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Metal Shredder (Metal Shredder) | Pillar / Rigid Support | Destroys/damages 1 layer (1 built) | 6 rounds per burst; per round `ProjectileDamage` 26.668, splash 120 against 700 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Metal Shredder (Metal Shredder) | Composite Armor | Damages 1 layer (1 built) | 6 rounds per burst; per round `ProjectileDamage` 13.334, splash 120 against 2000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Metal Shredder (Metal Shredder) | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 13.334 against 1000 `HitPoints` | Consistent |
+| Metal Shredder (Metal Mower) | Heavy Armor | Destroys/damages 1 layer (1 built) | 2 to 3 layers: (2000 direct, +0 penetration, +50 splash) against 1000 `HitPoints` = 2 to 2.05, rounded up | Agrees, inside bounds |
+| Metal Shredder (Metal Mower) | Pillar / Rigid Support | Destroys/damages 1 layer (1 built) | 3 layers: (2000 direct, +0 penetration, +50 splash) against 700 `HitPoints` = 2.85714 to 2.92857, rounded up | Agrees, inside bounds |
+| Metal Shredder (Metal Mower) | Composite Armor | Damages 1 layer (1 built) | 0.25 to 0.275 of one layer's 2000 `HitPoints` per round | Agrees |
+| Metal Shredder (Metal Mower) | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 500 against 1000 `HitPoints` | Consistent |
+| Sprayer | Composite Armor | Destroys/damages 2 layers with diverging fire (2 built) | 30 rounds per burst; per round `ProjectileDamage` 90, splash 100 against 2000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Sprayer | Automatic Anti-Air | Hard counter | automortar `AntiAirHitpoints` 8, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear Impulsive Rocket Launcher | Wind Turbine | Splash damage destroys weapons and devices | `ProjectileSplashDamage` 100 (radius 1000), `ProjectileDamage` 1000, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 (the base game's own Wind Turbine HitPoints are not in the data tables, and the guide does not say which level was used) | Not comparable |
+| Nuclear Impulsive Rocket Launcher | Instant Energy Shield | Splash damage destroys instant shields | splash 100, structure splash 0 (centre value, no falloff) against 40 `HitPoints`: predicts destroyed | Agrees |
+| Nuclear Impulsive Rocket Launcher | Instant Bracing | Does little damage to structures | splash 50, structure splash 0 against 150 `HitPoints`: predicts survives | Consistent |
+| Nuclear Impulsive Rocket Launcher | Automatic Anti-Air | Hard counter | sberocket `AntiAirHitpoints` 24, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear EMP Warhead | Instant Energy Shield | Explosion destroys instant shields | splash 130, structure splash 0 (centre value, no falloff) against 40 `HitPoints`: predicts destroyed | Agrees |
+| Nuclear EMP Warhead | Wind Turbine | Does relatively little damage to weapons and devices | `ProjectileSplashDamage` 130 (radius 850), `ProjectileDamage` 300, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 (the base game's own Wind Turbine HitPoints are not in the data tables, and the guide does not say which level was used) | Not comparable |
+| Nuclear EMP Warhead | Manual Anti-Air | Hard counter | missileh2 `AntiAirHitpoints` 100, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear EMP Warhead | Automatic Anti-Air | Hard counter | missileh2 `AntiAirHitpoints` 100, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear Howitzer | Wind Turbine | Does relatively little damage to weapons and devices | `ProjectileSplashDamage` 80 (radius 800), `ProjectileDamage` 450, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 | Consistent |
+| Nuclear Howitzer | Instant Bracing | Destroys instant bracing within its explosion radius | splash 240, structure splash 0 (centre value, no falloff) against 150 `HitPoints`: predicts destroyed | Agrees |
+| Nuclear Howitzer | Instant Armour | Destroys instant armour within its explosion radius | splash 600, structure splash 0 (centre value, no falloff) against 400 `HitPoints`: predicts destroyed | Agrees |
+| Nuclear Howitzer | Instant Energy Shield | Destroys instant shields within its explosion radius | splash 80, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Nuclear Howitzer | Pillar / Rigid Support | Can be tanked with a strong and rigid fort | `ProjectileDamage` 450 against 700 `HitPoints`, `ProjectileSplashMaxForce` 550000, `Impact` 100000 (outcome depends on the whole fort's structure, not on one piece's HP) | Not comparable |
+| Nuclear Howitzer | Manual Anti-Air | Hard counter | nuclearhowiz `AntiAirHitpoints` 1500, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear Howitzer | Automatic Anti-Air | Hard counter | nuclearhowiz `AntiAirHitpoints` 1500, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Magnetic Loaded Howitzer | Heavy Armor | Destroys hit piece | `ProjectileDamage` 1700, splash 300, `StructureSplashDamage` 0 against 1000 `HitPoints`: predicts destroyed | Agrees |
+| Magnetic Loaded Howitzer | Instant Energy Shield | Destroys hit piece | `ProjectileDamage` 1700, splash 40, `StructureSplashDamage` 0 against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Magnetic Loaded Howitzer | Heavy Energy Shield | Destroys hit piece | `ProjectileDamage` 1700, splash 40, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Magnetic Loaded Howitzer | Composite Armor | Damages hit piece | `ProjectileDamage` 1700, splash 40, `StructureSplashDamage` 0 against 2000 `HitPoints`: predicts survives | Agrees |
+| Submunitions Incendiary Howitzer | Instant Energy Shield | Explosion destroys instant shields | splash 25, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Submunitions Incendiary Howitzer | Heavy Energy Shield | Explosion destroys heavy shields | splash 25, structure splash 0 (centre value, no falloff) against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Submunitions Incendiary Howitzer | Heavy Armor | Destroys 2 layers (3 built) | 0 to 1 layers: (900 direct, +0 penetration, +187.5 splash) against 1000 `HitPoints` = 0.9 to 1.0875, rounded down (the guide's count is above what one round reaches; it takes several rounds, and how many were fired is not in the guide) | Not comparable |
+| Submunitions Incendiary Howitzer | Composite Armor | Damages 1 layer (1 built) | 0.45 to 0.4625 of one layer's 2000 `HitPoints` per round | Agrees |
+| Submunitions Incendiary Howitzer | Automatic Anti-Air | Hard counter | howitzer4 `AntiAirHitpoints` 120, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| 162mm APHE Deckgun | Composite Armor | Destroys 3 layers (4 built) | 2 to 4 layers: (4000 direct, +4000 penetration, +200 splash) against 2000 `HitPoints` = 2 to 4.1, rounded down | Agrees, inside bounds |
+| 162mm APHE Deckgun | Return to Sender | Destroys active portals | `ProjectileDamage` 4000 against the portal's `HitPoints` 60 | Agrees |
+| 162mm APHE Deckgun | Instant Energy Shield | Splash damage destroys instant shields | splash 200, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| 162mm APHE Deckgun | Heavy Energy Shield | Destroys hit piece | `ProjectileDamage` 4000, splash 200, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| 162mm APHE Deckgun | Automatic Anti-Air | Hard counter | turret250 `AntiAirHitpoints` 350, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Orbital Firebeam Ammunition | Instant Energy Shield | Hard counter | the projectile is a beam and the material has `ReflectsBeams` true | Consistent |
+| Orbital Firebeam Ammunition | Heavy Energy Shield | Hard counter | the projectile is a beam and the material has `ReflectsBeams` true | Consistent |
+| Orbital Firebeam Ammunition | Automatic Anti-Air | Hard counter | ofirebeam_marker `AntiAirHitpoints` 50, `CanBeShotDown` true; ofirebeam has no `AntiAirHitpoints` (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Orbital Tractor Ammunition | Instant Energy Shield | Hard counter | the projectile is a beam and the material has `ReflectsBeams` true | Consistent |
+| Orbital Tractor Ammunition | Heavy Energy Shield | Hard counter | the projectile is a beam and the material has `ReflectsBeams` true | Consistent |
+| Orbital Tractor Ammunition | Pillar / Rigid Support | Can be tanked with a strong and rigid fort | `ProjectileDamage` 0 against 700 `HitPoints`, `ProjectileSplashMaxForce` 0, `Impact` 50000 (outcome depends on the whole fort's structure, not on one piece's HP) | Not comparable |
+| Orbital Tractor Ammunition | Automatic Anti-Air | Hard counter | ostrike_marker `AntiAirHitpoints` 50, `CanBeShotDown` true; otractor has no `AntiAirHitpoints` (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Orbital BFG9000 Ammunition | Heavy Armor | Destroys 10 layers (11 built) | 10 layers: (10000 direct, +0 penetration, +500 splash) against 1000 `HitPoints` = 10 to 10.5, rounded down | Agrees |
+| Orbital BFG9000 Ammunition | Composite Armor | Destroys 5 layers (6 built) | 5 layers: (10000 direct, +0 penetration, +500 splash) against 2000 `HitPoints` = 5 to 5.25, rounded down | Agrees |
+| Orbital BFG9000 Ammunition | Instant Energy Shield | Splash DMG destroys instant shields | splash 500, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Orbital BFG9000 Ammunition | Heavy Energy Shield | Destroys hit piece | `ProjectileDamage` 10000, splash 500, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Orbital BFG9000 Ammunition | Pillar / Rigid Support | Requires a strong and rigid fort to tank | `ProjectileDamage` 10000 against 700 `HitPoints`, `ProjectileSplashMaxForce` 1e+06, `Impact` 20000 (outcome depends on the whole fort's structure, not on one piece's HP) | Not comparable |
+| Orbital BFG9000 Ammunition | Automatic Anti-Air | Hard counter | oSW_marker `AntiAirHitpoints` 50, `CanBeShotDown` true; bfgproj has no `AntiAirHitpoints` (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nighthawk (B61) | Wind Turbine | Does little damage to weapons and devices | `ProjectileSplashDamage` 1 (radius 450), `ProjectileDamage` 0, `WeaponDamageBonus` 12; the mods' own wind turbines have `HitPoints` 125, 150, 200 | Consistent |
+| Nighthawk (B61) | Instant Bracing | Does little damage to structures. Main threat is kinetic DMG | splash 0.7, structure splash 168 against 150 `HitPoints`: predicts destroyed | Differs |
+| Nighthawk (B61) | Instant Energy Shield | Destroys hit piece | `ProjectileDamage` 0, splash 1, `StructureSplashDamage` 240 against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Nighthawk (B61) | Composite Armor | Destroys hit piece | `ProjectileDamage` 0, splash 1, `StructureSplashDamage` 240 against 2000 `HitPoints`: predicts survives | Differs |
+| Nighthawk (B61) | Heavy Energy Shield | Bounces and detonates mid air | `ProjectileDamage` 0, splash 1, `StructureSplashDamage` 240 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed; whether it reflects depends on impact speed, which is not in the data | Differs |
+| Nighthawk (B61) | Instant Armour | Damages hit piece | `ProjectileDamage` 0, splash 0.7, `StructureSplashDamage` 168 against 400 `HitPoints`: predicts survives | Agrees |
+| Nighthawk (B61) | Pillar / Rigid Support | Can be tanked with a strong and rigid fort | `ProjectileDamage` 0 against 700 `HitPoints`, `ProjectileSplashMaxForce` 5e+06, `Impact` 20000 (outcome depends on the whole fort's structure, not on one piece's HP) | Not comparable |
+| Nighthawk (B61) | Automatic Anti-Air | Hard counter | nighthawkB61 `AntiAirHitpoints` 150, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
 
-## The four rows that differ
+## The rows: Splash Beamed (60)
 
-These are limits of how simply the data was read here, not errors in the tested results. The
-reading above treats a blast as one number on one piece, with no fall-off over distance, no
-blast radius, no structural force or link strain, and no reflection. The game applies more than
-that, and your results from play are the judge. They are listed so you can see where the data
-alone does not explain what you observed:
+| Weapon | Counter | Your tested result | What the data gives | Verdict |
+|---|---|---|---|---|
+| Cannon MkV | Instant Energy Shield | Splash DMG destroys instant shields | splash 78, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Cannon MkV | Heavy Energy Shield | Destroys hit piece | `ProjectileDamage` 2010, splash 78, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Cannon MkV | Composite Armor | Destroys hit piece | `ProjectileDamage` 2010, splash 78, `StructureSplashDamage` 0 against 2000 `HitPoints`: predicts destroyed | Agrees |
+| 100mm Autoreloaded Cannon | Composite Armor | Destroys 2 layers at full reload (3 built) | 1 to 2 layers: 6 x (500 direct, +0 penetration, +220 splash) against 2000 `HitPoints` = 1.5 to 2.16, rounded down | Agrees, inside bounds |
+| 100mm HE | Wind Turbine | Does decent damage to weapons and devices | `ProjectileSplashDamage` 165 (radius 517.5), `ProjectileDamage` 500, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 | Consistent |
+| 100mm HE | Instant Bracing | Does decent damage to structures | splash 115.5, structure splash 0 against 150 `HitPoints` | Consistent |
+| 100mm HE | Instant Energy Shield | Splash DMG destroys instant shields | splash 165, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| 100mm HE | Heavy Energy Shield | Destroys hit piece | `ProjectileDamage` 500, splash 165, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| 20mm Gatling | Heavy Armor | Destroys 1 layer (2 built) | 50 rounds per burst; per round `ProjectileDamage` 60, splash 15.6 against 1000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| 20mm Gatling | Composite Armor | Destroys/damages 1 layer (2 built) | 50 rounds per burst; per round `ProjectileDamage` 60, splash 15.6 against 2000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| 20mm Gatling | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 60 against 40 `HitPoints` | Consistent |
+| 20mm Gatling | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 60 against 1000 `HitPoints` | Consistent |
+| Huge Caliber Shotgun | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 90 against 40 `HitPoints` | Consistent |
+| Huge Caliber Shotgun | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 90 against 1000 `HitPoints` | Consistent |
+| Fragminigun | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 50 against 40 `HitPoints` | Consistent |
+| Fragminigun | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 50 against 1000 `HitPoints` | Consistent |
+| Metal Shredder (Metal Shredder) | Heavy Armor | Destroys/damages 1 layer (2 built) | 6 rounds per burst; per round `ProjectileDamage` 26.668, splash 132 against 1000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Metal Shredder (Metal Shredder) | Pillar / Rigid Support | Destroys/damages 1 layer (2 built) | 6 rounds per burst; per round `ProjectileDamage` 26.668, splash 132 against 700 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Metal Shredder (Metal Shredder) | Composite Armor | Damages 1 layer (1 built) | 6 rounds per burst; per round `ProjectileDamage` 13.334, splash 132 against 2000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Metal Shredder (Metal Shredder) | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 13.334 against 1000 `HitPoints` | Consistent |
+| Metal Shredder (Metal Mower) | Heavy Armor | Destroys/damages 1 layer (2 built) | 2 to 3 layers: (2000 direct, +0 penetration, +65 splash) against 1000 `HitPoints` = 2 to 2.065, rounded up | Differs |
+| Metal Shredder (Metal Mower) | Pillar / Rigid Support | Destroys/damages 1 layer (2 built) | 3 layers: (2000 direct, +0 penetration, +65 splash) against 700 `HitPoints` = 2.85714 to 2.95, rounded up | Differs |
+| Metal Shredder (Metal Mower) | Composite Armor | Damages 1 layer (1 built) | 0.25 to 0.2825 of one layer's 2000 `HitPoints` per round | Agrees |
+| Metal Shredder (Metal Mower) | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 500 against 1000 `HitPoints` | Consistent |
+| Sprayer | Composite Armor | Destroys/damages 2 layers with diverging fire (2 built) | 30 rounds per burst; per round `ProjectileDamage` 90, splash 120 against 2000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Sprayer | Automatic Anti-Air | Hard counter | splashautomortar `AntiAirHitpoints` 8, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear Impulsive Rocket Launcher | Wind Turbine | Splash damage destroys weapons and devices | `ProjectileSplashDamage` 120 (radius 1150), `ProjectileDamage` 1000, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 (the base game's own Wind Turbine HitPoints are not in the data tables, and the guide does not say which level was used) | Not comparable |
+| Nuclear Impulsive Rocket Launcher | Instant Energy Shield | Splash damage destroys instant shields | splash 120, structure splash 0 (centre value, no falloff) against 40 `HitPoints`: predicts destroyed | Agrees |
+| Nuclear Impulsive Rocket Launcher | Instant Bracing | Does little damage to structures | splash 60, structure splash 0 against 150 `HitPoints`: predicts survives | Consistent |
+| Nuclear Impulsive Rocket Launcher | Automatic Anti-Air | Hard counter | splashsberocket `AntiAirHitpoints` 24, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear EMP Warhead | Instant Energy Shield | Explosion destroys instant shields | splash 143, structure splash 0 (centre value, no falloff) against 40 `HitPoints`: predicts destroyed | Agrees |
+| Nuclear EMP Warhead | Wind Turbine | Does decent damage to weapons and devices | `ProjectileSplashDamage` 143 (radius 977.5), `ProjectileDamage` 300, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 | Consistent |
+| Nuclear EMP Warhead | Manual Anti-Air | Hard counter | splashmissileh2 `AntiAirHitpoints` 100, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear EMP Warhead | Automatic Anti-Air | Hard counter | splashmissileh2 `AntiAirHitpoints` 100, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear Howitzer | Wind Turbine | Does relatively little damage to weapons and devices | `ProjectileSplashDamage` 96 (radius 920), `ProjectileDamage` 450, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 | Consistent |
+| Nuclear Howitzer | Instant Bracing | Destroys instant bracing within its explosion radius | splash 288, structure splash 0 (centre value, no falloff) against 150 `HitPoints`: predicts destroyed | Agrees |
+| Nuclear Howitzer | Instant Armour | Destroys instant armour within its explosion radius | splash 720, structure splash 0 (centre value, no falloff) against 400 `HitPoints`: predicts destroyed | Agrees |
+| Nuclear Howitzer | Instant Energy Shield | Destroys instant shields within its explosion radius | splash 96, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Nuclear Howitzer | Pillar / Rigid Support | Can be tanked with a strong and rigid fort | `ProjectileDamage` 450 against 700 `HitPoints`, `ProjectileSplashMaxForce` 550000, `Impact` 100000 (outcome depends on the whole fort's structure, not on one piece's HP) | Not comparable |
+| Nuclear Howitzer | Manual Anti-Air | Hard counter | splashnuclearhowiz `AntiAirHitpoints` 1500, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear Howitzer | Automatic Anti-Air | Hard counter | splashnuclearhowiz `AntiAirHitpoints` 1500, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| 162mm APHE Deckgun | Composite Armor | Destroys 3 layers (4 built) | 2 to 4 layers: (4000 direct, +4000 penetration, +220 splash) against 2000 `HitPoints` = 2 to 4.11, rounded down | Agrees, inside bounds |
+| 162mm APHE Deckgun | Return to Sender | Destroys active portals | `ProjectileDamage` 4000 against the portal's `HitPoints` 60 | Agrees |
+| 162mm APHE Deckgun | Instant Energy Shield | Explosion destroys instant shields | splash 220, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| 162mm APHE Deckgun | Heavy Energy Shield | Bounces and detonates | `ProjectileDamage` 4000, splash 220, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed; whether it reflects depends on impact speed, which is not in the data | Differs |
+| 162mm APHE Deckgun | Automatic Anti-Air | Hard counter | splashturret250 `AntiAirHitpoints` 350, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Orbital BFG9000 Ammunition | Heavy Armor | Destroys 10 layers (11 built) | the data has no projectile for this scheme (projectile splashbfgproj) | Not comparable |
+| Orbital BFG9000 Ammunition | Composite Armor | Destroys 5 layers (6 built) | the data has no projectile for this scheme (projectile splashbfgproj) | Not comparable |
+| Orbital BFG9000 Ammunition | Instant Energy Shield | Splash DMG destroys instant shields | the data has no projectile for this scheme (projectile splashbfgproj) | Not comparable |
+| Orbital BFG9000 Ammunition | Heavy Energy Shield | Destroys hit piece | the data has no projectile for this scheme (projectile splashbfgproj) | Not comparable |
+| Orbital BFG9000 Ammunition | Pillar / Rigid Support | Requires a strong and rigid fort to tank | the data has no projectile for this scheme (projectile splashbfgproj) | Not comparable |
+| Orbital BFG9000 Ammunition | Automatic Anti-Air | Hard counter | the data has no projectile for this scheme (projectile splashbfgproj) | Not comparable |
+| Nighthawk (B61) | Wind Turbine | Does little damage to weapons and devices | `ProjectileSplashDamage` 1.3 (radius 517.5), `ProjectileDamage` 0, `WeaponDamageBonus` 12; the mods' own wind turbines have `HitPoints` 125, 150, 200 | Consistent |
+| Nighthawk (B61) | Instant Bracing | Does little damage to structures. Main threat is kinetic DMG | splash 0.91, structure splash 168 against 150 `HitPoints`: predicts destroyed | Differs |
+| Nighthawk (B61) | Instant Energy Shield | Destroys hit piece | `ProjectileDamage` 0, splash 1.3, `StructureSplashDamage` 240 against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Nighthawk (B61) | Composite Armor | Destroys hit piece | `ProjectileDamage` 0, splash 1.3, `StructureSplashDamage` 240 against 2000 `HitPoints`: predicts survives | Differs |
+| Nighthawk (B61) | Heavy Energy Shield | Bounces and detonates mid air | `ProjectileDamage` 0, splash 1.3, `StructureSplashDamage` 240 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed; whether it reflects depends on impact speed, which is not in the data | Differs |
+| Nighthawk (B61) | Instant Armour | Damages hit piece | `ProjectileDamage` 0, splash 0.91, `StructureSplashDamage` 168 against 400 `HitPoints`: predicts survives | Agrees |
+| Nighthawk (B61) | Pillar / Rigid Support | Can be tanked with a strong and rigid fort | `ProjectileDamage` 0 against 700 `HitPoints`, `ProjectileSplashMaxForce` 5e+06, `Impact` 20000 (outcome depends on the whole fort's structure, not on one piece's HP) | Not comparable |
+| Nighthawk (B61) | Automatic Anti-Air | Hard counter | nighthawkB61 `AntiAirHitpoints` 150, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
 
-- Nighthawk (B61) against Instant Bracing and against Composite Armor: the data's
-  `StructureSplashDamage` number points the other way from what you saw. How structure splash
-  and kinetic damage combine is not something the data states.
-- Nighthawk (B61) against Heavy Shield: `DestroyShields` is set, yet you saw it bounce. A
-  reflection by momentum would explain it, but needs the impact speed.
-- Nuclear Howitzer against Instant Armour: a single piece in the radius takes 56 against 400
-  `HitPoints`, so your result needs more than the per-piece splash number.
+## The rows: Splash + Nuclear (44)
 
-## Mod label
+| Weapon | Counter | Your tested result | What the data gives | Verdict |
+|---|---|---|---|---|
+| Cannon MkV | Instant Energy Shield | Splash DMG destroys instant shields | splash 144, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Cannon MkV | Heavy Energy Shield | Destroys hit piece | `ProjectileDamage` 2010, splash 144, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| Cannon MkV | Composite Armor | Destroys 1 layer (2 built) | 1 layers: (2010 direct, +0 penetration, +144 splash) against 2000 `HitPoints` = 1.005 to 1.077, rounded down | Agrees |
+| 100mm Autoreloaded Cannon | Composite Armor | Destroys 2.5 layers at full reload (3 built) | 1 to 2 layers: 6 x (500 direct, +0 penetration, +360 splash) against 2000 `HitPoints` = 1.5 to 2.58, rounded down | Agrees, inside bounds |
+| 100mm HE | Wind Turbine | Explosion destroys weapons and devices | `ProjectileSplashDamage` 270 (radius 877.5), `ProjectileDamage` 500, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 | Consistent |
+| 100mm HE | Instant Armour | Does decent damage to structures | splash 189, structure splash 0 against 400 `HitPoints` | Consistent |
+| 100mm HE | Instant Energy Shield | Splash DMG destroys instant shields | splash 270, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| 20mm Gatling | Heavy Armor | Destroys 2 layers (3 built) | 50 rounds per burst; per round `ProjectileDamage` 60, splash 28.8 against 1000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| 20mm Gatling | Composite Armor | Destroys 1 layer (2 built) | 50 rounds per burst; per round `ProjectileDamage` 60, splash 28.8 against 2000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| 20mm Gatling | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 60 against 40 `HitPoints` | Consistent |
+| 20mm Gatling | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 60 against 1000 `HitPoints` | Consistent |
+| Huge Caliber Shotgun | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 90 against 40 `HitPoints` | Consistent |
+| Huge Caliber Shotgun | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 90 against 1000 `HitPoints` | Consistent |
+| Fragminigun | Instant Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 50 against 40 `HitPoints` | Consistent |
+| Fragminigun | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 50 against 1000 `HitPoints` | Consistent |
+| Metal Shredder (Metal Shredder) | Heavy Armor | Destroys/damages 1 layer (2 built) | 6 rounds per burst; per round `ProjectileDamage` 26.668, splash 252 against 1000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Metal Shredder (Metal Shredder) | Pillar / Rigid Support | Destroys/damages 1 layer (2 built) | 6 rounds per burst; per round `ProjectileDamage` 26.668, splash 252 against 700 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Metal Shredder (Metal Shredder) | Composite Armor | Damages 1 layer (1 built) | 6 rounds per burst; per round `ProjectileDamage` 13.334, splash 252 against 2000 `HitPoints` (how many rounds of a burst hit the piece is not in the guide or the data) | Not comparable |
+| Metal Shredder (Metal Shredder) | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 13.334 against 1000 `HitPoints` | Consistent |
+| Metal Shredder (Metal Mower) | Heavy Armor | Destroys/damages 1 layer (2 built) | 2 to 3 layers: (2000 direct, +0 penetration, +120 splash) against 1000 `HitPoints` = 2 to 2.12, rounded up | Differs |
+| Metal Shredder (Metal Mower) | Pillar / Rigid Support | Destroys/damages 1 layer (2 built) | 3 to 4 layers: (2000 direct, +0 penetration, +120 splash) against 700 `HitPoints` = 2.85714 to 3.02857, rounded up | Differs |
+| Metal Shredder (Metal Mower) | Composite Armor | Damages 1 layer (1 built) | 0.25 to 0.31 of one layer's 2000 `HitPoints` per round | Agrees |
+| Metal Shredder (Metal Mower) | Heavy Energy Shield | Hard counter | `DeflectedByShields` true, `DestroyShields` false; `ProjectileDamage` 500 against 1000 `HitPoints` | Consistent |
+| Sprayer | Automatic Anti-Air | Hard counter | nuclearsplashautomortar `AntiAirHitpoints` 8, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear Impulsive Rocket Launcher | Wind Turbine | Splash damage destroys weapons and devices in a large radius | `ProjectileSplashDamage` 210 (radius 1950), `ProjectileDamage` 1000, `WeaponDamageBonus` None; the mods' own wind turbines have `HitPoints` 125, 150, 200 | Consistent |
+| Nuclear Impulsive Rocket Launcher | Instant Energy Shield | Splash damage destroys instant shields | splash 210, structure splash 0 (centre value, no falloff) against 40 `HitPoints`: predicts destroyed | Agrees |
+| Nuclear Impulsive Rocket Launcher | Instant Bracing | Does decent damage to structures | splash 105, structure splash 0 against 150 `HitPoints` | Consistent |
+| Nuclear Impulsive Rocket Launcher | Automatic Anti-Air | Hard counter | nuclearsplashsberocket `AntiAirHitpoints` 24, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear EMP Warhead | Heavy Energy Shield | Explosion destroys heavy shields, weapons, and devices | splash 273, structure splash 0 (centre value, no falloff) against 1000 `HitPoints`: predicts survives | Differs |
+| Nuclear EMP Warhead | Pillar / Rigid Support | Requires a strong and rigid fort to tank | `ProjectileDamage` 300 against 700 `HitPoints`, `ProjectileSplashMaxForce` 2.2e+06, `Impact` 120000 (outcome depends on the whole fort's structure, not on one piece's HP) | Not comparable |
+| Nuclear EMP Warhead | Manual Anti-Air | Hard counter | nuclearsplashmissileh2 `AntiAirHitpoints` 100, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear EMP Warhead | Automatic Anti-Air | Hard counter | nuclearsplashmissileh2 `AntiAirHitpoints` 100, `CanBeShotDown` not set (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear Howitzer | Pillar / Rigid Support | Explosion destroys pillars | splash 720, structure splash 0 (centre value, no falloff) against 700 `HitPoints`: predicts destroyed | Agrees |
+| Nuclear Howitzer | Manual Anti-Air | Hard counter | splashnuclearhowiz `AntiAirHitpoints` 1500, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Nuclear Howitzer | Automatic Anti-Air | Hard counter | splashnuclearhowiz `AntiAirHitpoints` 1500, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| 162mm APHE Deckgun | Composite Armor | Destroys 3 layers (4 built) | 2 to 4 layers: (4000 direct, +4000 penetration, +360 splash) against 2000 `HitPoints` = 2 to 4.18, rounded down | Agrees, inside bounds |
+| 162mm APHE Deckgun | Return to Sender | Destroys active portals | `ProjectileDamage` 4000 against the portal's `HitPoints` 60 | Agrees |
+| 162mm APHE Deckgun | Instant Energy Shield | Explosion destroys instant shields | splash 360, structure splash 0 (centre value, no falloff) against 40 `HitPoints`, `DestroyShields` is set: predicts destroyed | Agrees |
+| 162mm APHE Deckgun | Heavy Energy Shield | Bounces and detonates | `ProjectileDamage` 4000, splash 360, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed; whether it reflects depends on impact speed, which is not in the data | Differs |
+| 162mm APHE Deckgun | Automatic Anti-Air | Hard counter | nuclearsplashturret250 `AntiAirHitpoints` 350, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+| Orbital BFG9000 Ammunition | Pillar / Rigid Support | Requires a strong and rigid fort to tank | the data has no projectile for this scheme (no projectile nuclearsplashbfgproj) | Not comparable |
+| Orbital BFG9000 Ammunition | Automatic Anti-Air | Hard counter | the data has no projectile for this scheme (no projectile nuclearsplashbfgproj) | Not comparable |
+| Nighthawk (B61) | Pillar / Rigid Support | Explosion destroys pillars | splash 2.4, structure splash 240 (centre value, no falloff) against 700 `HitPoints`: predicts survives | Differs |
+| Nighthawk (B61) | Automatic Anti-Air | Hard counter | nighthawkB61 `AntiAirHitpoints` 150, `CanBeShotDown` true (the data says whether the projectile can be shot down; whether anti-air is the counter is play, not data) | Not comparable |
+
+## The 14 rows that differ
+
+These are limits of how simply the data was read here, not errors in the tested results. The reading above
+treats a blast as one number on one piece, with no fall-off over distance, no blast radius, no structural
+force or link strain, and no reflection. The game applies more than that, and your results from play are
+the judge. They are listed so you can see where the data alone does not explain what you observed:
+
+- Metal Shredder (Metal Mower) against Heavy Armor (Splash Beamed): 2 to 3 layers: (2000 direct, +0 penetration, +65 splash) against 1000 `HitPoints` = 2 to 2.065, rounded up.
+- Metal Shredder (Metal Mower) against Pillar / Rigid Support (Splash Beamed): 3 layers: (2000 direct, +0 penetration, +65 splash) against 700 `HitPoints` = 2.85714 to 2.95, rounded up.
+- Metal Shredder (Metal Mower) against Heavy Armor (Splash + Nuclear): 2 to 3 layers: (2000 direct, +0 penetration, +120 splash) against 1000 `HitPoints` = 2 to 2.12, rounded up.
+- Metal Shredder (Metal Mower) against Pillar / Rigid Support (Splash + Nuclear): 3 to 4 layers: (2000 direct, +0 penetration, +120 splash) against 700 `HitPoints` = 2.85714 to 3.02857, rounded up.
+- Nuclear EMP Warhead against Heavy Energy Shield (Splash + Nuclear): splash 273, structure splash 0 (centre value, no falloff) against 1000 `HitPoints`: predicts survives.
+- 162mm APHE Deckgun against Heavy Energy Shield (Splash Beamed): `ProjectileDamage` 4000, splash 220, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed; whether it reflects depends on impact speed, which is not in the data.
+- 162mm APHE Deckgun against Heavy Energy Shield (Splash + Nuclear): `ProjectileDamage` 4000, splash 360, `StructureSplashDamage` 0 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed; whether it reflects depends on impact speed, which is not in the data.
+- Nighthawk (B61) against Instant Bracing (Normal): splash 0.7, structure splash 168 against 150 `HitPoints`: predicts destroyed.
+- Nighthawk (B61) against Composite Armor (Normal): `ProjectileDamage` 0, splash 1, `StructureSplashDamage` 240 against 2000 `HitPoints`: predicts survives.
+- Nighthawk (B61) against Heavy Energy Shield (Normal): `ProjectileDamage` 0, splash 1, `StructureSplashDamage` 240 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed; whether it reflects depends on impact speed, which is not in the data.
+- Nighthawk (B61) against Instant Bracing (Splash Beamed): splash 0.91, structure splash 168 against 150 `HitPoints`: predicts destroyed.
+- Nighthawk (B61) against Composite Armor (Splash Beamed): `ProjectileDamage` 0, splash 1.3, `StructureSplashDamage` 240 against 2000 `HitPoints`: predicts survives.
+- Nighthawk (B61) against Heavy Energy Shield (Splash Beamed): `ProjectileDamage` 0, splash 1.3, `StructureSplashDamage` 240 against 1000 `HitPoints`, `DestroyShields` is set: predicts destroyed; whether it reflects depends on impact speed, which is not in the data.
+- Nighthawk (B61) against Pillar / Rigid Support (Splash + Nuclear): splash 2.4, structure splash 240 (centre value, no falloff) against 700 `HitPoints`: predicts survives.
+
+## Patch 119 and Dev Patch 120
+
+Of the 211 rows, 94 give the same numbers and verdict with Patch 119, 30 differ in a number
+(3 of them in the verdict), and 87 are for items that Patch 119 names differently or does not have,
+so they are not compared. Dev Patch 120 changes damage values and the `DamageMultiplier` lists, for
+example the Nuclear Howitzer has `Splash` x7.5 against Instant Armour, Heavy Armor and Pillar there (see "Things
+noticed in the data"). The rows
+whose verdict changes:
+
+| Weapon | Counter | Scheme | Your tested result | Dev Patch 120 | Patch 119 |
+|---|---|---|---|---|---|
+| Nuclear Howitzer | Instant Armour | Normal | Destroys instant armour within its explosion radius | Agrees | Differs |
+| Nuclear Howitzer | Instant Armour | Splash Beamed | Destroys instant armour within its explosion radius | Agrees | Differs |
+| Nuclear Howitzer | Pillar / Rigid Support | Splash + Nuclear | Explosion destroys pillars | Agrees | Differs |
+
+## Entries the data cannot speak to
+
+These are about play (reflection, absorption, decoys, smoke, magnets), not a field of the data. They are
+listed, not guessed:
+
+| Counter | Entries | Charts |
+|---|---:|---|
+| Energy Absorber | 62 | 27 charts |
+| Return to Sender | 63 | 30 charts |
+| Decoy Ammunition | 3 | Nuclear EMP Warhead |
+| Missile Returning Smoke Bombs | 3 | Nuclear EMP Warhead |
+| Magna Dropping | 3 | Nuclear EMP Warhead |
+| Magnet Launcher | 5 | Magnetic Loaded Howitzer, Nuclear Howitzer, Submunitions Incendiary Howitzer |
+
+## Mod labels
 
 `counterplay.json` labels **Orbital BFG9000 Ammunition** and **Nighthawk (B61)** with
-`"mod": "Alex Extra Upgrades"`. The Lua that defines them (`ammo_orbitalSW` and `bfgproj` for
-the BFG9000; `ammo_nighthawkSW`, `nighthawkB61` and `B61` for the Nighthawk) is in
-**AEU: Super Weapons**: none of these names occurs in any `.lua` file of Alex Extra Upgrades
-(Patch 119), and each occurs in AEU: Super Weapons. The repo's own
-`Weapon Sprites/manifest_ammo.txt` also lists both ammunition devices as `SW`. This change sets
-both labels to `AEU: Super Weapons` in `counterplay.json` and in the copy embedded in
-`counterplay.html` (the label shows on the weapon card and in search).
+`"mod": "Alex Extra Upgrades"`. The Lua that defines them (`ammo_orbitalSW` and `bfgproj` for the BFG9000;
+`ammo_nighthawkSW`, `nighthawkB61` and `B61` for the Nighthawk) is in **AEU: Super Weapons**: none of these
+names occurs in any `.lua` file of Alex Extra Upgrades (Patch 119), and each occurs in AEU: Super Weapons. The
+repo's own `Weapon Sprites/manifest_ammo.txt` also lists both ammunition devices as `SW`. This change sets both
+labels to `AEU: Super Weapons` in `counterplay.json` and in the copy embedded in `counterplay.html` (the label
+shows on the weapon card and in search).
+
+The same check on the other charts: 10 charts labelled `Alex Extra Upgrades` have a name that only Dev
+Patch 120 gives their item. The names are in each mod's `mods/language-English/weapons/strings.lua`, keyed by the
+item's `SaveName`. R.A.P.P.E.R and Nuclear EMP Warhead already carry `AEU (Dev Patch 120)` (Patch 119 names them
+"Rigid Amour ..." and "Semi Nuclear/EMP Warhead"). This change gives these charts the same label:
+
+| Chart | Item (`SaveName`) | Name in Dev Patch 120 | Name in Patch 119 |
+|---|---|---|---|
+| HEPF Cannon | `cannoniii` | HEPF (High Explosive Proximity Fuse) Cannon | Cannon MkIV |
+| AP (Amour Piercing) Cannon | `cannonii` | AP (Amour Piercing) Cannon | Cannon MkIII |
+| 20mm Gatling | `cannon20mmiiii` | 20mm Gatling | 20mm Extended cap MkIV |
+| 30mm Pintashot Cannon | `cannon20mmiii` | 30mm Pintashot Cannon | 20mm Extended Cap MkIII |
+| 20mm Preloaded Cannon | `cannon20mmii` | 20mm Preloaded Cannon | 20mm Extended Cap MkII |
+| 20mm Cannon Extended Cap | `cannon20mmi` | 20mm Cannon Extended Cap | 20mm Extended Cap |
+| Metal Shredder | `kaotikbuzzsaw` | Metal Shredder | Kaotic Buzzsaw |
+| Metal Shredder | `buzzsawmetal` | Metal Mower | Anti-Metal Buzzsaw |
+| Nuclear Impulsive Rocket Launcher | `sberocket` | Nuclear Impulsive Rocket Launcher | Semi Nuclear/Impulsive Rocket Launcher |
+| Magnetic Loaded Howitzer | `howitzermag` | Magnetic Loaded Howitzer | (no item of that name) |
+| Submunitions Incendiary Howitzer | `howitzeriiii` | Submunitions Incendiary Howitzer | Flammed Howitzer |
+
+## Things noticed in the data
+
+- The chart "Metal Shredder" (id `metal_mower`) uses the sprite of the Metal Mower. Dev Patch 120 has two
+  items, `kaotikbuzzsaw` ("Metal Shredder") and `buzzsawmetal` ("Metal Mower"). Both are read, so its entries
+  appear once for each item.
+- AEU: Super Weapons `weapons/weapon_list.lua` line 369 calls `FindWeapon("howitzerflak").CompatibleGroupTypes`.
+  Dev Patch 120's `weapons/weapon_list.lua` does not define `howitzerflak` (Patch 119's does). If the game
+  raises a Lua error there, the rest of that Super Weapons file, which includes the Nuclear Beam's
+  prerequisite and cost lines, would not run. This is a reading of the two files, not a test in the game.
+- Dev Patch 120 `scripts/alex_projectiles_utility.lua` line 779: `CopyDamageMultipliers` sets
+  `projto.DamageMultiplier = projfrom.DamageMultiplier`, so both projectiles then hold the same table, not a copy.
+  `weapons/projectile_list.lua` does this from `howitzer` down to `howitzer4` (line 2601 on) and from `howitzer4` to
+  `howitzermag` (line 2606); line 2608 and the lines after it add `Splash` x7.5 entries to `howitzermag`. By
+  that reading the other howitzer projectiles hold those entries too, and so does the Nuclear Howitzer's, which
+  copies `howitzer`. That is why its rows against Instant Armour and Pillar change between Patch 119 and Dev
+  Patch 120. Whether that is intended is for the mod's author.
+- `splashbfgproj` does not exist: the Orbital BFG9000's projectile has no Splash Beamed variant in the data.
 
 ## Limits
 
-- Only the Normal scheme is compared, and only 5 of the 31 charts.
-- Counts of layers are given as a range, because the data does not say how penetration and splash
-  add in the game.
-- The data holds values, not the game's rules; the arithmetic above is a plain reading of those
-  values, not how the game itself resolves a hit.
+- The data holds values, not the game's rules; the arithmetic above is a plain reading of those values, not
+  how the game itself resolves a hit.
+- Layer counts are given as a range, because the data does not say how penetration and splash add in the game.
+- A blast is one number on one piece at its centre: no fall-off, radius, structural force or link strain.
 - The tested results come from play and are the reference. Counters that depend on play (Anti-Air,
-  reflection, Energy Absorber, Return to Sender, and so on) are not in the data.
-- Dev Patch 120 was not read, so a weapon or label that changed there is not covered.
+  reflection, Energy Absorber, Return to Sender, Decoy Ammunition, smoke, magnets) are not in the data.
+- Which version you tested on is not in `counterplay.json`; both are shown, and the chart names point to
+  Dev Patch 120.
 
 Prepared with forts-tools (https://forts-tools.com).
