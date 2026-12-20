@@ -1000,11 +1000,11 @@
       }
     },
     {
-      "id": "metal_mower",
+      "id": "metal_shredder",
       "name": "Metal Shredder",
       "category": "Kinetics & Rapid Fire",
       "mod": "AEU (Dev Patch 120)",
-      "sprite": "Weapon Sprites/Extracted From Ingame/Metal Mower.png",
+      "sprite": "Weapon Sprites/Extracted From Ingame/Metal Shredder.png",
       "counters": [
         {
           "id": "heavy_armor",
@@ -2084,7 +2084,7 @@
         ],
         [
           "nuclear_impulsive_rocket",
-          "metal_mower",
+          "metal_shredder",
           "rapper"
         ],
         [
@@ -2192,7 +2192,7 @@
       "columns": [
         [
           "rapper",
-          "metal_mower",
+          "metal_shredder",
           "nuclear_impulsive_rocket"
         ],
         [
@@ -2273,7 +2273,7 @@
       "columns": [
         [
           "rapper",
-          "metal_mower",
+          "metal_shredder",
           "nuclear_impulsive_rocket"
         ],
         [
@@ -2342,7 +2342,7 @@
           "nuclear_emp_warhead"
         ],
         [
-          "metal_mower",
+          "metal_shredder",
           "huge_caliber_shotgun",
           "sprayer"
         ]

@@ -14,8 +14,9 @@ Clean, full-resolution transparent PNG sprites for **Forts** mods (**Alex Extra 
   - **Splash + Nuclear** (white + nuclear green aura): [`Nuclear1.png`](guides/discord/Nuclear1.png) • [`Nuclear2.png`](guides/discord/Nuclear2.png)
   - **Three Fires** (white + nuclear green + Zoltraak aura): [`Three Fires1.png`](guides/discord/Three%20Fires1.png) *(layout template — counter branches pending)*
 - **Data-Driven Authoring & Visual Editor:**
-  - **Visual Editor (Recommended):** Double-click [`launch_editor.bat`](launch_editor.bat) (or run `python edit_guides.py`) to add/reorder weapons, pick sprites from the repo gallery, edit all 4 enhancement schemes per weapon, drag-and-drop or arrow-reorder flowchart pages, set per-page/per-slot scheme overrides, and rebuild both PNGs + HTML in one click.
+  - **Visual Editor (Recommended):** Double-click [`launch_editor.bat`](launch_editor.bat) (or run `python edit_guides.py`) to add/reorder weapons, pick sprites from the repo gallery, edit all 4 enhancement schemes per weapon, drag-and-drop or arrow-reorder flowchart pages, set per-page/per-slot scheme overrides, and rebuild PNGs + HTML + the data-check report in one click.
   - **CLI Rebuild:** Edit [`guides/counterplay.json`](guides/counterplay.json) directly and run `python build_guides.py`.
+- **Dynamic Data Check:** [`guides/counterplay_data_check.md`](guides/counterplay_data_check.md) — cross-checks every testable chart entry across all active schemes against the mods' Lua stats (cached in [`guides/mod_data_snapshot.json`](guides/mod_data_snapshot.json)), preserves IAmDestructoman's sandbox test notes, includes the corrected **Three Fires** (`Blacknuclearsplash*`) and **Nuclear Howitzer** (`Blacknuclearsplashschowiz` + AA-upgrade stages) reference, and rebuilds automatically whenever `build_guides.py` (or `build_data_check.py`) runs.
 
 ## Included Sprites (**161 PNGs**)
 

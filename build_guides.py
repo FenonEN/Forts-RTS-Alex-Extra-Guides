@@ -11,6 +11,8 @@ from typing import Any
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
+import build_data_check
+
 
 ROOT_DIR = Path(__file__).resolve().parent
 GUIDES_DIR = ROOT_DIR / "guides"
@@ -26,7 +28,7 @@ DENSE_PAGES = [
         "columns": [
             ["terrabeamomutron_2000", "ultraconcentrated_laser", "hydraconcentrated_laser", "rapper"],
             ["scrapper", "cannon_mkv", "100mm_autoreloaded_cannon", "nuclear_impulsive_rocket"],
-            ["sprayer", "fragminigun", "metal_mower"],
+            ["sprayer", "fragminigun", "metal_shredder"],
         ],
         "branch_pitch": 94,
         "weapon_max": (240, 160),
@@ -1163,6 +1165,7 @@ WEB_HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
         <nav class="nav-actions">
           <a class="btn btn-accent" href="../index.html">Sprite Gallery</a>
+          <a class="btn" href="__REPO_URL__/blob/main/guides/counterplay_data_check.md" target="_blank" rel="noopener">Data Check</a>
           <a class="btn" href="__REPO_URL__" target="_blank" rel="noopener">GitHub Repo</a>
         </nav>
       </div>
@@ -1631,10 +1634,12 @@ def build_all(data_path: Path = DATA_PATH) -> dict[str, Any]:
         outputs.append(p.relative_to(ROOT_DIR).as_posix())
 
     web_path = build_web_guide(data, discord_entries)
+    data_check_path = build_data_check.generate_data_check(data_path)
     return {
         "outputs": outputs,
         "warnings": warnings,
         "web": web_path.relative_to(ROOT_DIR).as_posix(),
+        "data_check": data_check_path.relative_to(ROOT_DIR).as_posix(),
     }
 
 
@@ -1646,6 +1651,7 @@ def main() -> None:
     for w in res["warnings"]:
         print(f"Warning: {w}")
     print(f"Generated web guide: {ROOT_DIR / res['web']}")
+    print(f"Generated data check: {ROOT_DIR / res['data_check']}")
 
 
 if __name__ == "__main__":

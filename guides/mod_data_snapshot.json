@@ -1,0 +1,4255 @@
+{
+  "meta": {
+    "game": "Forts 1.40.0 (build r23208)",
+    "mods": [
+      "Alex Extra Upgrades [Dev Patch 120] (Workshop 3740891685)",
+      "Alex Extra Upgrades Patch 119 (Workshop 2189600200)",
+      "AEU: Super Weapons (Workshop 2447980297)",
+      "AEU: Extra Blackfirebeam (Workshop 3607511060, ItemVersion 173)"
+    ],
+    "wind_turbine_hps": [
+      125,
+      150,
+      200
+    ],
+    "portal_hp": 60
+  },
+  "materials": {
+    "heavy_armor": {
+      "label": "Heavy Armor",
+      "save_name": "heavyarmour",
+      "hp_dev120": 1000,
+      "hp_p119": 1000,
+      "reflects_beams": false
+    },
+    "composite_armor": {
+      "label": "Composite Armor",
+      "save_name": "atsplash",
+      "hp_dev120": 2000,
+      "hp_p119": 2000,
+      "reflects_beams": null
+    },
+    "instant_shield": {
+      "label": "Instant Energy Shield",
+      "save_name": "instantshield",
+      "hp_dev120": 40,
+      "hp_p119": 60,
+      "reflects_beams": true
+    },
+    "heavy_shield": {
+      "label": "Heavy Energy Shield",
+      "save_name": "heavyshield",
+      "hp_dev120": 1000,
+      "hp_p119": 1000,
+      "reflects_beams": true
+    },
+    "instant_bracing": {
+      "label": "Instant Bracing",
+      "save_name": "instantbracing",
+      "hp_dev120": 150,
+      "hp_p119": 150,
+      "reflects_beams": false
+    },
+    "materials_instant_armour": {
+      "label": "Instant Armour",
+      "save_name": "instantarmour",
+      "hp_dev120": 400,
+      "hp_p119": 400,
+      "reflects_beams": false
+    },
+    "pillar": {
+      "label": "Pillar / Rigid Support",
+      "save_name": "pillar",
+      "hp_dev120": 700,
+      "hp_p119": 700,
+      "reflects_beams": false
+    }
+  },
+  "weapons": {
+    "terrabeamomutron_2000": {
+      "save_name": "terrabeam",
+      "expected_mod": "AEU: Super Weapons",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "terrabeam",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 0,
+          "radius": 0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": true,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {},
+          "available": true
+        },
+        "splash": {
+          "available": false,
+          "projectile": "splashterrabeam",
+          "reason": "beams have no splash-beamed variant"
+        },
+        "splash_nuclear": {
+          "available": false,
+          "projectile": "nuclearsplashterrabeam",
+          "reason": "beams have no nuclear+splash variant"
+        },
+        "three_fires": {
+          "available": false,
+          "projectile": "Blacknuclearsplashterrabeam",
+          "reason": "beams are skipped by MakeBlackVersion"
+        }
+      }
+    },
+    "ultraconcentrated_laser": {
+      "save_name": "laseroneshot",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "laseroneshot",
+          "direct": 400,
+          "penetration": 0,
+          "splash": 1.0,
+          "radius": 162.5,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashlaseroneshot",
+          "direct": 400,
+          "penetration": 0,
+          "splash": 1.3,
+          "radius": 186.875,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashlaseroneshot",
+          "direct": 400,
+          "penetration": 0,
+          "splash": 2.4,
+          "radius": 351.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashlaseroneshot",
+          "direct": 400,
+          "penetration": 0,
+          "splash": 3.4848,
+          "radius": 606.528,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashlaseroneshot",
+          "black_only_projectile": "Blacklaseroneshot",
+          "black_only_splash": 2.64,
+          "black_only_radius": 421.2,
+          "note": null
+        }
+      }
+    },
+    "hydraconcentrated_laser": {
+      "save_name": "hydralaser",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "hydralaser",
+          "direct": 0.19,
+          "penetration": 0,
+          "splash": 0,
+          "radius": 0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": true,
+          "beam_note": "per tick (beam)",
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {},
+          "per_material_damage": {
+            "instant_shield": 0.19,
+            "heavy_shield": 2.0
+          },
+          "available": true
+        },
+        "splash": {
+          "available": false,
+          "projectile": "splashhydralaser",
+          "reason": "beams have no splash-beamed variant"
+        },
+        "splash_nuclear": {
+          "available": false,
+          "projectile": "nuclearsplashhydralaser",
+          "reason": "beams have no nuclear+splash variant"
+        },
+        "three_fires": {
+          "available": false,
+          "projectile": "Blacknuclearsplashhydralaser",
+          "reason": "beams are skipped by MakeBlackVersion"
+        }
+      }
+    },
+    "ultramagnetic_traction_beam": {
+      "save_name": "magnabeame",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "magnabeame",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 0,
+          "radius": 0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": true,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {},
+          "available": true
+        },
+        "splash": {
+          "available": false,
+          "projectile": "splashmagnabeame",
+          "reason": "beams have no splash-beamed variant"
+        },
+        "splash_nuclear": {
+          "available": false,
+          "projectile": "nuclearsplashmagnabeame",
+          "reason": "beams have no nuclear+splash variant"
+        },
+        "three_fires": {
+          "available": false,
+          "projectile": "Blacknuclearsplashmagnabeame",
+          "reason": "beams are skipped by MakeBlackVersion"
+        }
+      }
+    },
+    "rapper": {
+      "save_name": "rappersniper",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "Rigid Amour ...",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "rappersniper",
+          "direct": 50,
+          "penetration": 5000,
+          "splash": 50,
+          "radius": 60,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "direct": 7.0
+            },
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 3.0
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashrappersniper",
+          "direct": 50,
+          "penetration": 5000,
+          "splash": 65,
+          "radius": 69,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "direct": 7.0
+            },
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 3.0
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashrappersniper",
+          "direct": 50,
+          "penetration": 5000,
+          "splash": 120,
+          "radius": 130,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "direct": 7.0
+            },
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 3.0
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashrappersniper",
+          "direct": 50,
+          "penetration": 5000,
+          "splash": 174.24,
+          "radius": 224.64,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "direct": 7.0
+            },
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 3.0
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashrappersniper",
+          "black_only_projectile": "Blackrappersniper",
+          "black_only_splash": 132.0,
+          "black_only_radius": 156.0,
+          "note": "Sets `Effects.Impact = { ['default'] = BlackDomain }` (creates a Black Domain on impact)."
+        }
+      }
+    },
+    "scrapper": {
+      "save_name": "scrapper",
+      "expected_mod": "AEU: Super Weapons",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "scrapper",
+          "direct": 700,
+          "penetration": 0,
+          "splash": 40,
+          "radius": 207,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashscrapper",
+          "direct": 700,
+          "penetration": 0,
+          "splash": 52,
+          "radius": 238.05,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashscrapper",
+          "direct": 700,
+          "penetration": 0,
+          "splash": 96,
+          "radius": 448.5,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashscrapper",
+          "direct": 700,
+          "penetration": 0,
+          "splash": 139.392,
+          "radius": 775.008,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashscrapper",
+          "black_only_projectile": "Blackscrapper",
+          "black_only_splash": 105.6,
+          "black_only_radius": 538.2,
+          "note": null
+        }
+      }
+    },
+    "cannon_mkv": {
+      "save_name": "cannon4",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "cannon4",
+          "direct": 2010,
+          "penetration": 0,
+          "splash": 60,
+          "radius": 325,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 1.3
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashcannon4",
+          "direct": 2010,
+          "penetration": 0,
+          "splash": 78,
+          "radius": 373.75,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 1.3
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashcannon4",
+          "direct": 2010,
+          "penetration": 0,
+          "splash": 144,
+          "radius": 702.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 1.3
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashcannon4",
+          "direct": 2010,
+          "penetration": 0,
+          "splash": 209.088,
+          "radius": 1213.056,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 1.3
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashcannon4",
+          "black_only_projectile": "Blackcannon4",
+          "black_only_splash": 158.4,
+          "black_only_radius": 842.4,
+          "note": null
+        }
+      }
+    },
+    "hepf_high_explosive_proximity_fuse_cannon": {
+      "save_name": "cannoniii",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "Cannon MkIV",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "cannon3",
+          "direct": 450,
+          "penetration": 0,
+          "splash": 60,
+          "radius": 230,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashcannon3",
+          "direct": 450,
+          "penetration": 0,
+          "splash": 78,
+          "radius": 264.5,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashcannon3",
+          "direct": 450,
+          "penetration": 0,
+          "splash": 144,
+          "radius": 448.5,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashcannon3",
+          "direct": 450,
+          "penetration": 0,
+          "splash": 209.088,
+          "radius": 775.008,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashcannon3",
+          "black_only_projectile": "Blackcannon3",
+          "black_only_splash": 158.4,
+          "black_only_radius": 538.2,
+          "note": null
+        }
+      }
+    },
+    "ap_amour_piercing_cannon": {
+      "save_name": "cannonii",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "Cannon MkIII",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "cannon2",
+          "direct": 450,
+          "penetration": 1600,
+          "splash": 30,
+          "radius": 230,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashcannon2",
+          "direct": 450,
+          "penetration": 1600,
+          "splash": 39,
+          "radius": 264.5,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashcannon2",
+          "direct": 450,
+          "penetration": 1600,
+          "splash": 72,
+          "radius": 448.5,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashcannon2",
+          "direct": 450,
+          "penetration": 1600,
+          "splash": 104.544,
+          "radius": 775.008,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashcannon2",
+          "black_only_projectile": "Blackcannon2",
+          "black_only_splash": 79.2,
+          "black_only_radius": 538.2,
+          "note": null
+        }
+      }
+    },
+    "cannon_mkii": {
+      "save_name": "cannon_1",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "cannon_1",
+          "direct": 850,
+          "penetration": 0,
+          "splash": 40,
+          "radius": 300,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashcannon_1",
+          "direct": 850,
+          "penetration": 0,
+          "splash": 52,
+          "radius": 345.0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashcannon_1",
+          "direct": 850,
+          "penetration": 0,
+          "splash": 96,
+          "radius": 585.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashcannon_1",
+          "direct": 850,
+          "penetration": 0,
+          "splash": 139.392,
+          "radius": 1010.88,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.8
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashcannon_1",
+          "black_only_projectile": "Blackcannon_1",
+          "black_only_splash": 105.6,
+          "black_only_radius": 702.0,
+          "note": null
+        }
+      }
+    },
+    "100mm_autoreloaded_cannon": {
+      "save_name": "150mm",
+      "expected_mod": "AEU: Super Weapons",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "150mm",
+          "direct": 500,
+          "penetration": 0,
+          "splash": 200,
+          "radius": 250,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 6,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splash150mm",
+          "direct": 500,
+          "penetration": 0,
+          "splash": 220,
+          "radius": 287.5,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 6,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplash150mm",
+          "direct": 500,
+          "penetration": 0,
+          "splash": 360,
+          "radius": 487.5,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 6,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplash150mm",
+          "direct": 500,
+          "penetration": 0,
+          "splash": 52.272,
+          "radius": 842.4,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 6,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplash150mm",
+          "black_only_projectile": "Black150mm",
+          "black_only_splash": 396.0,
+          "black_only_radius": 585.0,
+          "note": "Extra Blackfirebeam line 757 multiplies `Blacknuclearsplash150mm.ProjectileSplashDamage` by `0.1` (`52.272`, down from `522.72`)."
+        }
+      }
+    },
+    "100mm_he": {
+      "save_name": "cannon20mmoneshot",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "cannon20mmoneshot",
+          "direct": 500,
+          "penetration": 0,
+          "splash": 150,
+          "radius": 450,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashcannon20mmoneshot",
+          "direct": 500,
+          "penetration": 0,
+          "splash": 165,
+          "radius": 517.5,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashcannon20mmoneshot",
+          "direct": 500,
+          "penetration": 0,
+          "splash": 270,
+          "radius": 877.5,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashcannon20mmoneshot",
+          "direct": 500,
+          "penetration": 0,
+          "splash": 392.04,
+          "radius": 1516.32,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashcannon20mmoneshot",
+          "black_only_projectile": "Blackcannon20mmoneshot",
+          "black_only_splash": 297.0,
+          "black_only_radius": 1053.0,
+          "note": null
+        }
+      }
+    },
+    "20mm_gatling": {
+      "save_name": "cannon20mmiiii",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "20mm Extended cap MkIV",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "cannon20mm4",
+          "direct": 60,
+          "penetration": 0,
+          "splash": 12,
+          "radius": 135,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 50,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashcannon20mm4",
+          "direct": 60,
+          "penetration": 0,
+          "splash": 15.6,
+          "radius": 155.25,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 50,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashcannon20mm4",
+          "direct": 60,
+          "penetration": 0,
+          "splash": 28.8,
+          "radius": 263.25,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 50,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashcannon20mm4",
+          "direct": 60,
+          "penetration": 0,
+          "splash": 41.8176,
+          "radius": 454.896,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 50,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashcannon20mm4",
+          "black_only_projectile": "Blackcannon20mm4",
+          "black_only_splash": 31.68,
+          "black_only_radius": 315.9,
+          "note": null
+        }
+      }
+    },
+    "30mm_pintashot_cannon": {
+      "save_name": "cannon20mmiii",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "20mm Extended Cap MkIII",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "cannon20mm3",
+          "direct": 120,
+          "penetration": 0,
+          "splash": 20,
+          "radius": 135,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashcannon20mm3",
+          "direct": 120,
+          "penetration": 0,
+          "splash": 26,
+          "radius": 155.25,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashcannon20mm3",
+          "direct": 120,
+          "penetration": 0,
+          "splash": 48,
+          "radius": 263.25,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashcannon20mm3",
+          "direct": 120,
+          "penetration": 0,
+          "splash": 69.696,
+          "radius": 454.896,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashcannon20mm3",
+          "black_only_projectile": "Blackcannon20mm3",
+          "black_only_splash": 52.8,
+          "black_only_radius": 315.9,
+          "note": null
+        }
+      }
+    },
+    "20mm_preloaded_cannon": {
+      "save_name": "cannon20mmii",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "20mm Extended Cap MkII",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "cannon20mm2",
+          "direct": 100,
+          "penetration": 0,
+          "splash": 20,
+          "radius": 135,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 3,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashcannon20mm2",
+          "direct": 100,
+          "penetration": 0,
+          "splash": 26,
+          "radius": 155.25,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 3,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashcannon20mm2",
+          "direct": 100,
+          "penetration": 0,
+          "splash": 48,
+          "radius": 263.25,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 3,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashcannon20mm2",
+          "direct": 100,
+          "penetration": 0,
+          "splash": 69.696,
+          "radius": 454.896,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 3,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashcannon20mm2",
+          "black_only_projectile": "Blackcannon20mm2",
+          "black_only_splash": 52.8,
+          "black_only_radius": 315.9,
+          "note": null
+        }
+      }
+    },
+    "20mm_cannon_extended_cap": {
+      "save_name": "cannon20mmi",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "20mm Extended Cap",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "cannon20mm1",
+          "direct": 100,
+          "penetration": 0,
+          "splash": 20,
+          "radius": 120,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashcannon20mm1",
+          "direct": 100,
+          "penetration": 0,
+          "splash": 26,
+          "radius": 138.0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashcannon20mm1",
+          "direct": 100,
+          "penetration": 0,
+          "splash": 48,
+          "radius": 234.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashcannon20mm1",
+          "direct": 100,
+          "penetration": 0,
+          "splash": 69.696,
+          "radius": 404.352,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashcannon20mm1",
+          "black_only_projectile": "Blackcannon20mm1",
+          "black_only_splash": 52.8,
+          "black_only_radius": 280.8,
+          "note": null
+        }
+      }
+    },
+    "huge_caliber_shotgun": {
+      "save_name": "hugecshotgun",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "hugecshotgun",
+          "direct": 90,
+          "penetration": 451,
+          "splash": 25,
+          "radius": 100,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashhugecshotgun",
+          "direct": 90,
+          "penetration": 451,
+          "splash": 32.5,
+          "radius": 115.0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashhugecshotgun",
+          "direct": 90,
+          "penetration": 451,
+          "splash": 60,
+          "radius": 195.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashhugecshotgun",
+          "direct": 90,
+          "penetration": 451,
+          "splash": 87.12,
+          "radius": 336.96,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashhugecshotgun",
+          "black_only_projectile": "Blackhugecshotgun",
+          "black_only_splash": 66.0,
+          "black_only_radius": 234.0,
+          "note": null
+        }
+      }
+    },
+    "fragminigun": {
+      "save_name": "minigunii",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "minigunii",
+          "direct": 50,
+          "penetration": 0,
+          "splash": 50,
+          "radius": 66.67,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 1.3
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashminigunii",
+          "direct": 50,
+          "penetration": 0,
+          "splash": 65,
+          "radius": 76.67,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 1.3
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashminigunii",
+          "direct": 50,
+          "penetration": 0,
+          "splash": 120,
+          "radius": 130.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 1.3
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashminigunii",
+          "direct": 50,
+          "penetration": 0,
+          "splash": 174.24,
+          "radius": 224.64,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3
+            },
+            "materials_instant_armour": {
+              "direct": 1.3
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashminigunii",
+          "black_only_projectile": "Blackminigunii",
+          "black_only_splash": 132.0,
+          "black_only_radius": 156.0,
+          "note": null
+        }
+      }
+    },
+    "metal_shredder": {
+      "save_name": "kaotikbuzzsaw",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "Kaotic Buzzsaw",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "explosivebuzzsaw",
+          "direct": 13.334,
+          "penetration": 0,
+          "splash": 120,
+          "radius": 220,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 6,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "direct": 2.0
+            },
+            "instant_bracing": {
+              "direct": 15.2,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 2.0,
+              "splash": 0.7
+            },
+            "pillar": {
+              "direct": 2.0
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashexplosivebuzzsaw",
+          "direct": 13.334,
+          "penetration": 0,
+          "splash": 132,
+          "radius": 253.0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 6,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "direct": 2.0
+            },
+            "instant_bracing": {
+              "direct": 15.2,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 2.0,
+              "splash": 0.7
+            },
+            "pillar": {
+              "direct": 2.0
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashexplosivebuzzsaw",
+          "direct": 13.334,
+          "penetration": 0,
+          "splash": 252,
+          "radius": 429.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 6,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "direct": 2.0
+            },
+            "instant_bracing": {
+              "direct": 15.2,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 2.0,
+              "splash": 0.7
+            },
+            "pillar": {
+              "direct": 2.0
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashexplosivebuzzsaw",
+          "direct": 13.334,
+          "penetration": 0,
+          "splash": 365.904,
+          "radius": 741.312,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": true,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 6,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "direct": 2.0
+            },
+            "instant_bracing": {
+              "direct": 15.2,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 2.0,
+              "splash": 0.7
+            },
+            "pillar": {
+              "direct": 2.0
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashexplosivebuzzsaw",
+          "black_only_projectile": "Blackexplosivebuzzsaw",
+          "black_only_splash": 277.2,
+          "black_only_radius": 514.8,
+          "note": null
+        }
+      }
+    },
+    "sprayer": {
+      "save_name": "automortar",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "automortar",
+          "direct": 90,
+          "penetration": 0,
+          "splash": 100,
+          "radius": 175,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 30,
+          "reload_bank": 1,
+          "aa_hp": 8,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashautomortar",
+          "direct": 90,
+          "penetration": 0,
+          "splash": 120,
+          "radius": 201.25,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 30,
+          "reload_bank": 1,
+          "aa_hp": 8,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashautomortar",
+          "direct": 90,
+          "penetration": 0,
+          "splash": 210,
+          "radius": 341.25,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 30,
+          "reload_bank": 1,
+          "aa_hp": 8,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashautomortar",
+          "direct": 90,
+          "penetration": 0,
+          "splash": 304.92,
+          "radius": 589.68,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 30,
+          "reload_bank": 1,
+          "aa_hp": 8,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashautomortar",
+          "black_only_projectile": "Blackautomortar",
+          "black_only_splash": 231.0,
+          "black_only_radius": 409.5,
+          "note": null
+        }
+      }
+    },
+    "nuclear_impulsive_rocket": {
+      "save_name": "sberocket",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "Semi Nuclear/Impulsive Rocket Launcher",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "sberocket",
+          "direct": 1000,
+          "penetration": 0,
+          "splash": 100,
+          "radius": 1000,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 24,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.5
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.5
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashsberocket",
+          "direct": 1000,
+          "penetration": 0,
+          "splash": 120,
+          "radius": 1150.0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 24,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.5
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.5
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashsberocket",
+          "direct": 1000,
+          "penetration": 0,
+          "splash": 210,
+          "radius": 1950.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 24,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.5
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.5
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashsberocket",
+          "direct": 1000,
+          "penetration": 0,
+          "splash": 234.5538,
+          "radius": 1684.8,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 24,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.5
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.5
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashsberocket",
+          "black_only_projectile": "Blacksberocket",
+          "black_only_splash": 231.0,
+          "black_only_radius": 2340.0,
+          "note": "Extra Blackfirebeam lines 445-450 divide radius by `2`, splash by `1.3`, force by `2`, and spawn 8 `seb_splash_bullet` on impact."
+        }
+      }
+    },
+    "nuclear_emp_warhead": {
+      "save_name": "missileh2",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "Semi Nuclear/EMP Warhead",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "missileh2",
+          "direct": 300,
+          "penetration": 0,
+          "splash": 130,
+          "radius": 850,
+          "structure_splash": 0,
+          "force": 1100000,
+          "impact": 120000,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 100,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.5
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.5
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashmissileh2",
+          "direct": 300,
+          "penetration": 0,
+          "splash": 143,
+          "radius": 977.5,
+          "structure_splash": 0,
+          "force": 1100000,
+          "impact": 120000,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 100,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.5
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.5
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashmissileh2",
+          "direct": 300,
+          "penetration": 0,
+          "splash": 273,
+          "radius": 1657.5,
+          "structure_splash": 0,
+          "force": 2200000,
+          "impact": 120000,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 100,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.5
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.5
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashmissileh2",
+          "direct": 300,
+          "penetration": 0,
+          "splash": 396.396,
+          "radius": 2864.16,
+          "structure_splash": 0,
+          "force": 2640000.0,
+          "impact": 120000,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 100,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.5
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.5
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashmissileh2",
+          "black_only_projectile": "Blackmissileh2",
+          "black_only_splash": 300.3,
+          "black_only_radius": 1989.0,
+          "note": "Sets `Effects.Impact['default'] = H2Explode`."
+        }
+      }
+    },
+    "nuclear_howitzer": {
+      "save_name": "nuclearhowiz",
+      "expected_mod": "AEU: Super Weapons",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": {
+        "instant_bracing": {
+          "direct": 1.3,
+          "splash": 3.0
+        },
+        "materials_instant_armour": {
+          "direct": 1.3
+        }
+      },
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "nuclearhowiz",
+          "direct": 450,
+          "penetration": 0,
+          "splash": 80,
+          "radius": 800,
+          "structure_splash": 0,
+          "force": 550000,
+          "impact": 100000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 1500,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashnuclearhowiz",
+          "direct": 450,
+          "penetration": 0,
+          "splash": 96,
+          "radius": 920.0,
+          "structure_splash": 0,
+          "force": 550000,
+          "impact": 100000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 1500,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "splashnuclearhowiz",
+          "direct": 450,
+          "penetration": 0,
+          "splash": 96,
+          "radius": 920.0,
+          "structure_splash": 0,
+          "force": 550000,
+          "impact": 100000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 1500,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashschowiz",
+          "direct": 450,
+          "penetration": 0,
+          "splash": 278.784,
+          "radius": 2695.68,
+          "structure_splash": 0,
+          "force": 1320000.0,
+          "impact": 100000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 2000,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashschowiz (via nuclearhowiz.Effects.Age.t10 -> schowiz)",
+          "black_only_projectile": "Blackschowiz",
+          "black_only_splash": 211.2,
+          "black_only_radius": 1872.0,
+          "note": "Shooting `Blacknuclearsplashschowiz` with AA **upgrades** it through 3 escalating `superhowiz` stages instead of destroying it!",
+          "field_info": "FieldType 2, FieldRadius 15000, FieldStrengthMax 100000",
+          "aa_upgrade_stages": [
+            {
+              "stage": "Base (0 AA hits)",
+              "projectile": "Blacknuclearsplashschowiz",
+              "direct": 450,
+              "splash": 278.784,
+              "radius": 2695.68,
+              "force": 1320000,
+              "aa_hp": 2000,
+              "notes": "Attracts magnetic projectiles (FieldType 2, R=15000, Strength=100000); laser AA mult 0, while `Impact['laser']` triggers `BOOM`."
+            },
+            {
+              "stage": "Stage 1 (1 AA hit)",
+              "projectile": "blacknuclearsplashsuperhowiz",
+              "direct": 495,
+              "splash": 306.662,
+              "radius": 2830.46,
+              "force": 1320000,
+              "aa_hp": 2400,
+              "notes": "x1.05 radius, x1.1 splash, x1.1 direct, x1.2 AA HP."
+            },
+            {
+              "stage": "Stage 2 (2 AA hits)",
+              "projectile": "blacknuclearsplashsuperhowizi",
+              "direct": 643.5,
+              "splash": 398.661,
+              "radius": 3113.51,
+              "force": 1320000,
+              "aa_hp": 5760,
+              "notes": "x1.1 radius, x1.3 splash, x1.3 direct, x2.4 AA HP; **immune to bullet AA**."
+            },
+            {
+              "stage": "Stage 3 (3 AA hits)",
+              "projectile": "blacknuclearsplashsuperhowizii",
+              "direct": 965.25,
+              "splash": 597.992,
+              "radius": 4047.56,
+              "force": 5016000,
+              "aa_hp": 2400,
+              "notes": "x1.3 radius, x1.5 splash, x1.5 direct, x3.8 force; `MagneticModifierEnemy = 0`, `FieldType = 0`, `Impact = H2Explode`."
+            }
+          ]
+        }
+      }
+    },
+    "magnetic_loaded_howitzer": {
+      "save_name": "howitzermag",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "(no item of that name)",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "howitzermag",
+          "direct": 1700,
+          "penetration": 0,
+          "splash": 40,
+          "radius": 300,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashhowitzermag",
+          "direct": 1700,
+          "penetration": 0,
+          "splash": 52,
+          "radius": 345.0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashhowitzermag",
+          "direct": 1700,
+          "penetration": 0,
+          "splash": 96,
+          "radius": 585.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashhowitzermag",
+          "direct": 1700,
+          "penetration": 0,
+          "splash": 139.392,
+          "radius": 1010.88,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashhowitzermag",
+          "black_only_projectile": "Blackhowitzermag",
+          "black_only_splash": 105.6,
+          "black_only_radius": 702.0,
+          "note": null
+        }
+      }
+    },
+    "submunitions_incendiary_howitzer": {
+      "save_name": "howitzeriiii",
+      "expected_mod": "AEU (Dev Patch 120)",
+      "dev120_only": false,
+      "p119_name": "Flammed Howitzer",
+      "p119_comparable": false,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "howitzer4",
+          "direct": 900,
+          "penetration": 0,
+          "splash": 25,
+          "radius": 400,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 120,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashhowitzer4",
+          "direct": 900,
+          "penetration": 0,
+          "splash": 32.5,
+          "radius": 460.0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 120,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashhowitzer4",
+          "direct": 900,
+          "penetration": 0,
+          "splash": 60,
+          "radius": 780.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 120,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashhowitzer4",
+          "direct": 900,
+          "penetration": 0,
+          "splash": 87.12,
+          "radius": 1347.84,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 120,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "heavy_armor": {
+              "splash": 7.5
+            },
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 3.0
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 7.5
+            },
+            "pillar": {
+              "splash": 7.5
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashhowitzer4",
+          "black_only_projectile": "Blackhowitzer4",
+          "black_only_splash": 66.0,
+          "black_only_radius": 936.0,
+          "note": null
+        }
+      }
+    },
+    "162mm_aphe_deckgun": {
+      "save_name": "turret250mm",
+      "expected_mod": "AEU: Super Weapons",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "turret250",
+          "direct": 4000,
+          "penetration": 4000,
+          "splash": 200,
+          "radius": 300,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 350,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {},
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashturret250",
+          "direct": 4000,
+          "penetration": 4000,
+          "splash": 220,
+          "radius": 345.0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 350,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {},
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashturret250",
+          "direct": 4000,
+          "penetration": 4000,
+          "splash": 360,
+          "radius": 585.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 350,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {},
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashturret250",
+          "direct": 4000,
+          "penetration": 4000,
+          "splash": 522.72,
+          "radius": 1010.88,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 350,
+          "can_be_shot_down": true,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashturret250",
+          "black_only_projectile": "Blackturret250",
+          "black_only_splash": 396.0,
+          "black_only_radius": 702.0,
+          "note": null
+        }
+      }
+    },
+    "orbital_firebeam_ammunition": {
+      "save_name": "ammo_orbitalfirebeam",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "ofirebeam",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 0,
+          "radius": 0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": true,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 50,
+          "can_be_shot_down": true,
+          "aa_marker": "ofirebeam_marker",
+          "aa_proj_note": "ofirebeam has no `AntiAirHitpoints`",
+          "multipliers": {},
+          "available": true
+        },
+        "splash": {
+          "available": false,
+          "projectile": "splashofirebeam",
+          "reason": "beams have no splash-beamed variant"
+        },
+        "splash_nuclear": {
+          "available": false,
+          "projectile": "nuclearsplashofirebeam",
+          "reason": "beams have no nuclear+splash variant"
+        },
+        "three_fires": {
+          "available": false,
+          "projectile": "Blacknuclearsplashofirebeam",
+          "reason": "beams are skipped by MakeBlackVersion"
+        }
+      }
+    },
+    "orbital_tractor_ammunition": {
+      "save_name": "ammo_orbitaltractor",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "otractor",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 0,
+          "radius": 0,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 50000,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": true,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 50,
+          "can_be_shot_down": true,
+          "aa_marker": "ostrike_marker",
+          "aa_proj_note": "otractor has no `AntiAirHitpoints`",
+          "multipliers": {},
+          "available": true
+        },
+        "splash": {
+          "available": false,
+          "projectile": "splashotractor",
+          "reason": "beams have no splash-beamed variant"
+        },
+        "splash_nuclear": {
+          "available": false,
+          "projectile": "nuclearsplashotractor",
+          "reason": "beams have no nuclear+splash variant"
+        },
+        "three_fires": {
+          "available": false,
+          "projectile": "Blacknuclearsplashotractor",
+          "reason": "beams are skipped by MakeBlackVersion"
+        }
+      }
+    },
+    "orbital_bfg9000_ammunition": {
+      "save_name": "ammo_orbitalSW",
+      "expected_mod": "AEU: Super Weapons",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "bfgproj",
+          "direct": 10000,
+          "penetration": 0,
+          "splash": 500,
+          "radius": 1000,
+          "structure_splash": 0,
+          "force": 1000000,
+          "impact": 20000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 50,
+          "can_be_shot_down": true,
+          "aa_marker": "oSW_marker",
+          "aa_proj_note": "bfgproj has no `AntiAirHitpoints`",
+          "multipliers": {},
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashbfgproj",
+          "direct": 10000,
+          "penetration": 0,
+          "splash": 550.0,
+          "radius": 1150.0,
+          "structure_splash": 0,
+          "force": 1000000,
+          "impact": 20000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 50,
+          "can_be_shot_down": true,
+          "aa_marker": "oSW_marker",
+          "aa_proj_note": "bfgproj has no `AntiAirHitpoints`",
+          "multipliers": {},
+          "available": false,
+          "reason": "projectile splashbfgproj does not exist"
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashbfgproj",
+          "direct": 10000,
+          "penetration": 0,
+          "splash": 900.0,
+          "radius": 1950.0,
+          "structure_splash": 0,
+          "force": 2000000,
+          "impact": 20000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 50,
+          "can_be_shot_down": true,
+          "aa_marker": "oSW_marker",
+          "aa_proj_note": "bfgproj has no `AntiAirHitpoints`",
+          "multipliers": {},
+          "available": false,
+          "reason": "no projectile nuclearsplashbfgproj"
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearbfgproj",
+          "direct": 10000,
+          "penetration": 0,
+          "splash": 1179.75,
+          "radius": 2808.0,
+          "structure_splash": 0,
+          "force": 5000000,
+          "impact": 20000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 50,
+          "can_be_shot_down": true,
+          "aa_marker": "oSW_marker",
+          "aa_proj_note": "bfgproj has no `AntiAirHitpoints`",
+          "multipliers": {
+            "weapon": {
+              "splash": 2.0
+            }
+          },
+          "available": true,
+          "built_from": "nuclearbfgproj (no splashbfgproj exists; fired via BlacknuclearoSW_marker)",
+          "black_only_projectile": "Blackbfgproj",
+          "black_only_splash": 825.0,
+          "black_only_radius": 1800.0,
+          "note": "No `splashbfgproj` exists; Three Fires uses `Blacknuclearbfgproj` (spawns 12 `blackspy`, `weapon` Splash x2, Force x2.5)."
+        }
+      }
+    },
+    "nighthawk_b61": {
+      "save_name": "ammo_nighthawkSW",
+      "expected_mod": "AEU: Super Weapons",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "B61",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 1,
+          "radius": 450,
+          "structure_splash": 240,
+          "force": 5000000,
+          "impact": 20000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": 12,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 150,
+          "can_be_shot_down": true,
+          "aa_marker": "nighthawkB61",
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashB61",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 1.3,
+          "radius": 517.5,
+          "structure_splash": 240,
+          "force": 5000000,
+          "impact": 20000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": 12,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 150,
+          "can_be_shot_down": true,
+          "aa_marker": "nighthawkB61",
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashB61",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 2.4,
+          "radius": 877.5,
+          "structure_splash": 240,
+          "force": 10000000,
+          "impact": 20000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": 12,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 150,
+          "can_be_shot_down": true,
+          "aa_marker": "nighthawkB61",
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            }
+          },
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "BlacknuclearsplashB61",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 3.4848,
+          "radius": 1516.32,
+          "structure_splash": 240,
+          "force": 12000000.0,
+          "impact": 20000,
+          "destroy_shields": true,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": 12,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": 150,
+          "can_be_shot_down": true,
+          "aa_marker": "nighthawkB61",
+          "aa_proj_note": null,
+          "multipliers": {
+            "instant_bracing": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "materials_instant_armour": {
+              "direct": 1.3,
+              "splash": 0.7
+            },
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashB61",
+          "black_only_projectile": "BlackB61",
+          "black_only_splash": 2.64,
+          "black_only_radius": 1053.0,
+          "note": null
+        }
+      }
+    },
+    "flashbang": {
+      "save_name": "flash",
+      "expected_mod": "Alex Extra Upgrades",
+      "dev120_only": false,
+      "p119_name": null,
+      "p119_comparable": true,
+      "p119_multipliers": null,
+      "p119_overrides": {},
+      "variants": {
+        "normal": {
+          "projectile": "flash",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 25,
+          "radius": 66.67,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {},
+          "available": true
+        },
+        "splash": {
+          "projectile": "splashflash",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 32.5,
+          "radius": 76.67,
+          "structure_splash": 0,
+          "force": 0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {},
+          "available": true
+        },
+        "splash_nuclear": {
+          "projectile": "nuclearsplashflash",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 60,
+          "radius": 130.0,
+          "structure_splash": 0,
+          "force": 400000,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {},
+          "available": true
+        },
+        "three_fires": {
+          "projectile": "Blacknuclearsplashflash",
+          "direct": 0,
+          "penetration": 0,
+          "splash": 87.12,
+          "radius": 224.64,
+          "structure_splash": 0,
+          "force": 480000.0,
+          "impact": 0,
+          "destroy_shields": false,
+          "deflected_by_shields": false,
+          "weapon_damage_bonus": null,
+          "is_beam": false,
+          "beam_note": null,
+          "rounds_per_burst": 1,
+          "reload_bank": 1,
+          "aa_hp": null,
+          "can_be_shot_down": null,
+          "aa_marker": null,
+          "aa_proj_note": null,
+          "multipliers": {
+            "composite_armor": {
+              "splash": 0.8
+            }
+          },
+          "available": true,
+          "built_from": "nuclearsplashflash",
+          "black_only_projectile": "Blackflash",
+          "black_only_splash": 66.0,
+          "black_only_radius": 156.0,
+          "note": "Sets `EMPRadius = 0`, `EnemyCanTeleport = false`, spawns `blockbuildflash2`."
+        }
+      }
+    }
+  },
+  "sandbox_tests": [
+    {
+      "weapon_id": "nighthawk_b61",
+      "counter_id": "instant_bracing",
+      "scheme": "normal",
+      "tested_note": "Does little damage to structures. Main threat is kinetic DMG",
+      "in_game": "The B61 hit the piece. Right after the hit the piece had lost only 0.5% of its health. One frame later it broke from structural stress, together with the other links of the test fort (58 links in all).",
+      "reading": "The hit itself did almost no damage, as the data's small numbers say; the piece was destroyed by the blast's structural force, which also broke the whole small test fort. So the data's \"destroyed\" holds for the outcome, not for the reason. Your note (little damage to structures) does not match this result and we do not know why. Whether a larger or stiffer fort than the test fort would hold was not tested. Listed as unexplained."
+    },
+    {
+      "weapon_id": "nighthawk_b61",
+      "counter_id": "instant_bracing",
+      "scheme": "splash",
+      "tested_note": "Does little damage to structures. Main threat is kinetic DMG",
+      "in_game": "The Splash Beamed B61 hit the piece. Right after the hit the piece had lost only 0.6% of its health. One frame later it broke from structural stress, together with the other links of the test fort (61 links in all).",
+      "reading": "The hit itself did almost no damage, as the data's small numbers say; the piece was destroyed by the blast's structural force, which also broke the whole small test fort. So the data's \"destroyed\" holds for the outcome, not for the reason. Your note (little damage to structures) does not match this result and we do not know why. Whether a larger or stiffer fort than the test fort would hold was not tested. Listed as unexplained."
+    },
+    {
+      "weapon_id": "nighthawk_b61",
+      "counter_id": "composite_armor",
+      "scheme": "normal",
+      "tested_note": "Destroys hit piece",
+      "in_game": "The B61 hit the piece. Right after the hit the piece had lost only 0.1% of its health. One frame later it broke from structural stress, together with the other links of the test fort (61 links in all).",
+      "reading": "The data's \"survives\" compares the splash damage with the piece's hit points, and the game agrees on that point (the hit took almost nothing). The piece was destroyed anyway by the blast's structural force, which matches your note (destroys hit piece). Explained: the reading of the data has no structural force (see Limits)."
+    },
+    {
+      "weapon_id": "nighthawk_b61",
+      "counter_id": "composite_armor",
+      "scheme": "splash",
+      "tested_note": "Destroys hit piece",
+      "in_game": "The Splash Beamed B61 hit the piece. Right after the hit the piece had lost only 0.1% of its health. One frame later it broke from structural stress, together with the other links of the test fort (61 links in all).",
+      "reading": "The data's \"survives\" compares the splash damage with the piece's hit points, and the game agrees on that point (the hit took almost nothing). The piece was destroyed anyway by the blast's structural force, which matches your note (destroys hit piece). Explained: the reading of the data has no structural force (see Limits)."
+    },
+    {
+      "weapon_id": "nighthawk_b61",
+      "counter_id": "heavy_shield",
+      "scheme": "normal",
+      "tested_note": "Bounces and detonates mid air",
+      "in_game": "The B61 hit the shield and the shield took 1000 damage, its full hit points, and was destroyed in the frame of the hit. The game's shield reflection event fired, the bomb went back up and burst 6 frames later, about 20 units above the piece. The burst then broke 65 other links of the test fort.",
+      "reading": "Matches your note (bounces and detonates mid air) and the data's \"destroyed\": the shield was destroyed by the hit and the bomb still bounced. The data does not say whether it reflects; in this test it did, at the speed of this test (about 1,190 units per second at the hit, from a drop of 800 units). Other speeds were not tested."
+    },
+    {
+      "weapon_id": "nighthawk_b61",
+      "counter_id": "heavy_shield",
+      "scheme": "splash",
+      "tested_note": "Bounces and detonates mid air",
+      "in_game": "The Splash Beamed B61 hit the shield and the shield took 1000 damage, its full hit points, and was destroyed in the frame of the hit. The game's shield reflection event fired, the bomb went back up and burst 6 frames later, about 20 units above the piece. The burst then broke 64 other links of the test fort.",
+      "reading": "Matches your note (bounces and detonates mid air) and the data's \"destroyed\": the shield was destroyed by the hit and the bomb still bounced. The data does not say whether it reflects; in this test it did, at the speed of this test (about 1,190 units per second at the hit, from a drop of 800 units). Other speeds were not tested."
+    },
+    {
+      "weapon_id": "nighthawk_b61",
+      "counter_id": "pillar",
+      "scheme": "splash_nuclear",
+      "tested_note": "Explosion destroys pillars",
+      "in_game": "The Splash + Nuclear B61 touched the pillar (the game reports this hit as a hit on a device, not on a link). Right after the hit the piece had lost only 0.3% of its health. One frame later it broke from structural stress, together with the other links of the test fort (66 links in all).",
+      "reading": "Matches your note (explosion destroys pillars) in the outcome. The data's \"survives\" compares 240 with the pillar's 700 hit points and the hit's damage was small in the game too; the pillar was destroyed by the blast's structural force. A plain B61 on a pillar link also destroyed it in the test fort, so \"can be tanked with a strong and rigid fort\" is not reproduced by this small fort (a limit of the test)."
+    },
+    {
+      "weapon_id": "nuclear_emp_warhead",
+      "counter_id": "heavy_shield",
+      "scheme": "splash_nuclear",
+      "tested_note": "Explosion destroys heavy shields, weapons, and devices",
+      "in_game": "The warhead hit the shield. The shield took 300 direct damage and about 273 splash, leaving 42.7% of its health, and its state turned to disabled. One frame later it was gone, together with the other links of the test fort (63 links broken by the blast, which reaches 1,657 units).",
+      "reading": "The data's \"survives\" holds for the hit frame (the shield had 42.7% left), and your note (the explosion destroys heavy shields) holds for the outcome: the shield was lost one frame later with the rest of the test fort, and it was disabled by the hit first. The data reads the splash as one number on one piece and has neither the disabling nor the radius."
+    },
+    {
+      "weapon_id": "162mm_aphe_deckgun",
+      "counter_id": "heavy_shield",
+      "scheme": "splash",
+      "tested_note": "Bounces and detonates",
+      "in_game": "The Splash Beamed shell hit the shield at 2,000 and at 3,000 units per second and each time the shield took 1000 damage, its full hit points, and was destroyed in the frame of the hit. The game's shield reflection event fired, the shell went back up and burst 6 frames later, about 72 units above the piece at 2,000 and about 96 at 3,000. The burst broke 24 (2,000) and 23 (3,000) other links of the test fort.",
+      "reading": "Matches your note (bounces and detonates) and the data's \"destroyed\": the shield was destroyed and the shell still bounced. The data leaves open whether it reflects; at the two speeds the weapon can fire (its minimum and maximum) it did."
+    },
+    {
+      "weapon_id": "162mm_aphe_deckgun",
+      "counter_id": "heavy_shield",
+      "scheme": "splash_nuclear",
+      "tested_note": "Bounces and detonates",
+      "in_game": "The Splash + Nuclear shell hit the shield at 2,000 and at 3,000 units per second and each time the shield took 1000 damage, its full hit points, and was destroyed in the frame of the hit. The game's shield reflection event fired, the shell went back up and burst 6 frames later, about 72 units above the piece at 2,000 and about 96 at 3,000. The burst broke 66 (2,000) and 64 (3,000) other links of the test fort.",
+      "reading": "Matches your note (bounces and detonates) and the data's \"destroyed\": the shield was destroyed and the shell still bounced. The data leaves open whether it reflects; at the two speeds the weapon can fire (its minimum and maximum) it did."
+    }
+  ]
+}
