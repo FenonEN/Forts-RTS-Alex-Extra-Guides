@@ -1804,7 +1804,7 @@
       "id": "orbital_bfg9000_ammunition",
       "name": "Orbital BFG9000 Ammunition",
       "category": "Artillery & Warheads",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU: Super Weapons",
       "sprite": "Weapon Sprites/AEU Super Weapons/Ammunition/Orbital BFG9000 Ammunition.png",
       "counters": [
         {
@@ -1921,7 +1921,7 @@
       "id": "nighthawk_b61",
       "name": "Nighthawk (B61)",
       "category": "Artillery & Warheads",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU: Super Weapons",
       "sprite": "Weapon Sprites/Extracted From Ingame/Nighthawk (B61).png",
       "counters": [
         {
