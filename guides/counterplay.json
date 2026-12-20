@@ -398,7 +398,7 @@
       "id": "hepf_high_explosive_proximity_fuse_cannon",
       "name": "HEPF Cannon",
       "category": "Kinetics & Rapid Fire",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/HEPF (High Explosive Proximity Fuse) Cannon.png",
       "counters": [
         {
@@ -439,7 +439,7 @@
       "id": "ap_amour_piercing_cannon",
       "name": "AP (Amour Piercing) Cannon",
       "category": "Kinetics & Rapid Fire",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/AP (Amour Piercing) Cannon.png",
       "counters": [
         {
@@ -674,7 +674,7 @@
       "id": "20mm_gatling",
       "name": "20mm Gatling",
       "category": "Kinetics & Rapid Fire",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/20mm Gatling.png",
       "counters": [
         {
@@ -773,7 +773,7 @@
       "id": "30mm_pintashot_cannon",
       "name": "30mm Pintashot Cannon",
       "category": "Kinetics & Rapid Fire",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/30mm Pintashot Cannon.png",
       "counters": [
         {
@@ -810,7 +810,7 @@
       "id": "20mm_preloaded_cannon",
       "name": "20mm Preloaded Cannon",
       "category": "Kinetics & Rapid Fire",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/20mm Preloaded Cannon.png",
       "counters": [
         {
@@ -847,7 +847,7 @@
       "id": "20mm_cannon_extended_cap",
       "name": "20mm Cannon Extended Cap",
       "category": "Kinetics & Rapid Fire",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Alex Extra Upgrades (Dev Patch 120 - Changed & New)/20mm Cannon Extended Cap.png",
       "counters": [
         {
@@ -1003,7 +1003,7 @@
       "id": "metal_mower",
       "name": "Metal Shredder",
       "category": "Kinetics & Rapid Fire",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Extracted From Ingame/Metal Mower.png",
       "counters": [
         {
@@ -1171,7 +1171,7 @@
       "id": "nuclear_impulsive_rocket",
       "name": "Nuclear Impulsive Rocket Launcher",
       "category": "Artillery & Warheads",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Alex Extra Upgrades/Semi Nuclear-Impulsive Rocket Launcher.png",
       "counters": [
         {
@@ -1547,7 +1547,7 @@
       "id": "magnetic_loaded_howitzer",
       "name": "Magnetic Loaded Howitzer",
       "category": "Artillery & Warheads",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Extracted From Ingame/Magnetic Loaded Howitzer.png",
       "counters": [
         {
@@ -1593,7 +1593,7 @@
       "id": "submunitions_incendiary_howitzer",
       "name": "Submunitions Incendiary Howitzer",
       "category": "Artillery & Warheads",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU (Dev Patch 120)",
       "sprite": "Weapon Sprites/Extracted From Ingame/Submunitions Incendiary Howitzer.png",
       "counters": [
         {
@@ -1804,7 +1804,7 @@
       "id": "orbital_bfg9000_ammunition",
       "name": "Orbital BFG9000 Ammunition",
       "category": "Artillery & Warheads",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU: Super Weapons",
       "sprite": "Weapon Sprites/AEU Super Weapons/Ammunition/Orbital BFG9000 Ammunition.png",
       "counters": [
         {
@@ -1921,7 +1921,7 @@
       "id": "nighthawk_b61",
       "name": "Nighthawk (B61)",
       "category": "Artillery & Warheads",
-      "mod": "Alex Extra Upgrades",
+      "mod": "AEU: Super Weapons",
       "sprite": "Weapon Sprites/Extracted From Ingame/Nighthawk (B61).png",
       "counters": [
         {
