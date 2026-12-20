@@ -20,7 +20,8 @@ Use any of this however you like, or not at all.
   Ammunition, Missile Returning Smoke Bombs, Magna Dropping, Magnet Launcher). They are listed under
   "Entries the data cannot speak to".
 - Three Fires: `counterplay.json` has no counter entries for it yet (its page is a layout template), so there
-  is nothing to check.
+  are no tested results and no verdicts. Its projectile values are listed under "Three Fires: values for
+  when its counters are written".
 
 ## Result
 
@@ -356,6 +357,85 @@ listed, not guessed:
 | Magna Dropping | 3 | Nuclear EMP Warhead |
 | Magnet Launcher | 5 | Magnetic Loaded Howitzer, Nuclear Howitzer, Submunitions Incendiary Howitzer |
 
+## Three Fires: values for when its counters are written
+
+`counterplay.json` has no counter entries for Three Fires yet, so there are no tested results to compare and this
+section gives no verdicts. It lists the values each chart's Three Fires projectile has in the data, read the same way
+as above, so they are at hand when the counters are written.
+
+- Mods: Alex Extra Upgrades [Dev Patch 120], AEU: Super Weapons and **AEU: Extra Blackfirebeam** (Workshop 3607511060, ItemVersion 173) loaded over the base game.
+- The Three Fires projectile is the one the Extra Blackfirebeam mod generates: `Black` in front of the weapon projectile's name,
+  for example `Blackturret250`. `MakeBlackVersion` in the mod's `scripts/ProjectilesVersionFonctions.lua` (line 56) copies the `nuclearsplash` variant (the
+  `nuclear` variant where there is none), then multiplies `ProjectileSplashDamage` by 1.1 and `ProjectileSplashDamageMaxRadius` by 1.2.
+  (Checked on every copy of a `nuclearsplash` variant; the Orbital BFG9000 is copied from `nuclearbfgproj`, which has no splash variant.)
+- The first table gives the projectile's own fields. The second gives the effective `Direct` and `Splash` multipliers against the
+  guide's seven materials (the last entry that sets the field), only where they are not x1.
+
+| Weapon | Projectile | Built from | `ProjectileDamage` | `PenetrationDamage` | `ProjectileSplashDamage` (radius) | `StructureSplashDamage` | `DestroyShields` |
+|---|---|---|---:|---:|---|---:|---|
+| Ultraconcentrated Laser | `Blacklaseroneshot` | `nuclearsplashlaseroneshot` | 400 | 0 | 2.64 (421.2) | 0 | false |
+| R.A.P.P.E.R | `Blackrappersniper` | `nuclearsplashrappersniper` | 50 | 5000 | 132 (156) | 0 | false |
+| Scrapper | `Blackscrapper` | `nuclearsplashscrapper` | 700 | 0 | 105.6 (538.2) | 0 | true |
+| Cannon MkV | `Blackcannon4` | `nuclearsplashcannon4` | 2010 | 0 | 158.4 (842.4) | 0 | true |
+| HEPF Cannon | `Blackcannon3` | `nuclearsplashcannon3` | 450 | 0 | 158.4 (538.2) | 0 | true |
+| AP (Amour Piercing) Cannon | `Blackcannon2` | `nuclearsplashcannon2` | 450 | 1600 | 79.2 (538.2) | 0 | true |
+| Cannon MkII | `Blackcannon_1` | `nuclearsplashcannon_1` | 850 | 0 | 105.6 (702) | 0 | true |
+| 100mm Autoreloaded Cannon | `Black150mm` | `nuclearsplash150mm` | 500 | 0 | 396 (585) | 0 | true |
+| 100mm HE | `Blackcannon20mmoneshot` | `nuclearsplashcannon20mmoneshot` | 500 | 0 | 297 (1053) | 0 | true |
+| 20mm Gatling | `Blackcannon20mm4` | `nuclearsplashcannon20mm4` | 60 | 0 | 31.68 (315.9) | 0 | false |
+| 30mm Pintashot Cannon | `Blackcannon20mm3` | `nuclearsplashcannon20mm3` | 120 | 0 | 52.8 (315.9) | 0 | false |
+| 20mm Preloaded Cannon | `Blackcannon20mm2` | `nuclearsplashcannon20mm2` | 100 | 0 | 52.8 (315.9) | 0 | false |
+| 20mm Cannon Extended Cap | `Blackcannon20mm1` | `nuclearsplashcannon20mm1` | 100 | 0 | 52.8 (280.8) | 0 | false |
+| Huge Caliber Shotgun | `Blackhugecshotgun` | `nuclearsplashhugecshotgun` | 90 | 451 | 66 (234) | 0 | false |
+| Fragminigun | `Blackminigunii` | `nuclearsplashminigunii` | 50 | 0 | 132 (156) | 0 | false |
+| Metal Shredder (Metal Shredder) | `Blackexplosivebuzzsaw` | `nuclearsplashexplosivebuzzsaw` | 13.334 | 0 | 277.2 (514.8) | 0 | false |
+| Metal Shredder (Metal Mower) | `Blackmetalcounterbuzzsaw` | `nuclearsplashmetalcounterbuzzsaw` | 500 | 0 | 132 (187.2) | 0 | false |
+| Sprayer | `Blackautomortar` | `nuclearsplashautomortar` | 90 | 0 | 231 (409.5) | 0 | false |
+| Nuclear Impulsive Rocket Launcher | `Blacksberocket` | `nuclearsplashsberocket` | 1000 | 0 | 231 (2340) | 0 | false |
+| Nuclear EMP Warhead | `Blackmissileh2` | `nuclearsplashmissileh2` | 300 | 0 | 300.3 (1989) | 0 | false |
+| Magnetic Loaded Howitzer | `Blackhowitzermag` | `nuclearsplashhowitzermag` | 1700 | 0 | 105.6 (702) | 0 | true |
+| Submunitions Incendiary Howitzer | `Blackhowitzer4` | `nuclearsplashhowitzer4` | 900 | 0 | 66 (936) | 0 | true |
+| 162mm APHE Deckgun | `Blackturret250` | `nuclearsplashturret250` | 4000 | 4000 | 396 (702) | 0 | true |
+| Orbital BFG9000 Ammunition | `Blackbfgproj` | `nuclearbfgproj` | 10000 | 0 | 825 (1800) | 0 | true |
+| Nighthawk (B61) | `BlackB61` | `nuclearsplashB61` | 0 | 0 | 2.64 (1053) | 240 | true |
+| Flashbang | `Blackflash` | `nuclearsplashflash` | 0 | 0 | 66 (156) | 0 | false |
+
+| Weapon | Multipliers against the guide's materials (not x1) |
+|---|---|
+| Ultraconcentrated Laser | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| R.A.P.P.E.R | Heavy Armor Direct x7; Instant Bracing Direct x1.3; Instant Armour Direct x3 |
+| Scrapper | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| Cannon MkV | Instant Bracing Direct x1.3; Instant Armour Direct x1.3 |
+| HEPF Cannon | Instant Bracing Direct x1.3, Splash x0.8; Instant Armour Direct x1.3, Splash x0.8 |
+| AP (Amour Piercing) Cannon | Instant Bracing Direct x1.3, Splash x0.8; Instant Armour Direct x1.3, Splash x0.8 |
+| Cannon MkII | Instant Bracing Direct x1.3, Splash x0.8; Instant Armour Direct x1.3, Splash x0.8 |
+| 100mm Autoreloaded Cannon | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| 100mm HE | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| 20mm Gatling | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| 30mm Pintashot Cannon | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| 20mm Preloaded Cannon | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| 20mm Cannon Extended Cap | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| Huge Caliber Shotgun | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| Fragminigun | Instant Bracing Direct x1.3; Instant Armour Direct x1.3 |
+| Metal Shredder (Metal Shredder) | Heavy Armor Direct x2; Instant Bracing Direct x15.2, Splash x0.7; Instant Armour Direct x2, Splash x0.7; Pillar / Rigid Support Direct x2 |
+| Metal Shredder (Metal Mower) | Heavy Armor Direct x4; Instant Bracing Direct x7.2, Splash x0.7; Instant Armour Direct x4, Splash x0.7; Pillar / Rigid Support Direct x4 |
+| Sprayer | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| Nuclear Impulsive Rocket Launcher | Instant Bracing Direct x1.3, Splash x0.5; Instant Armour Direct x1.3, Splash x0.5 |
+| Nuclear EMP Warhead | Instant Bracing Direct x1.3, Splash x0.5; Instant Armour Direct x1.3, Splash x0.5 |
+| Magnetic Loaded Howitzer | Heavy Armor Splash x7.5; Instant Bracing Direct x1.3, Splash x3; Instant Armour Direct x1.3, Splash x7.5; Pillar / Rigid Support Splash x7.5 |
+| Submunitions Incendiary Howitzer | Heavy Armor Splash x7.5; Instant Bracing Direct x1.3, Splash x3; Instant Armour Direct x1.3, Splash x7.5; Pillar / Rigid Support Splash x7.5 |
+| 162mm APHE Deckgun | none |
+| Orbital BFG9000 Ammunition | none |
+| Nighthawk (B61) | Instant Bracing Direct x1.3, Splash x0.7; Instant Armour Direct x1.3, Splash x0.7 |
+| Flashbang | none |
+
+No Three Fires projectile exists in the data for: Hydraconcentrated Laser, Nuclear Howitzer, Orbital Firebeam Ammunition, Orbital Tractor Ammunition, Terrabeamomutron 2000, Ultramagnetic Traction Beam. The mod's loop that calls `MakeBlackVersion` (line 526 of its `weapons/projectile_list.lua`) skips beams, any name that contains `nuclear`, and projectiles with `dlc2_orbital` set.
+
+The mod makes these in an apply-mods function (`CommanderApplyModBase`) that builds effect file names from the global `path` and, at line 318 of its
+`weapons/projectile_list.lua`, uses the global `nuclearhowiz` as the Nuclear Howitzer's projectile. AEU: Super Weapons' `weapons/weapon_list.lua` (line 109) assigns the weapon of
+that name to the same global. The values above assume the global holds the projectile at that point and `path` is the mod's own folder; no number
+in the tables depends on `path`.
+
 ## Mod labels
 
 `counterplay.json` labels **Orbital BFG9000 Ammunition** and **Nighthawk (B61)** with
@@ -411,6 +491,7 @@ item's `SaveName`. R.A.P.P.E.R and Nuclear EMP Warhead already carry `AEU (Dev P
 - A blast is one number on one piece at its centre: no fall-off, radius, structural force or link strain.
 - The tested results come from play and are the reference. Counters that depend on play (Anti-Air,
   reflection, Energy Absorber, Return to Sender, Decoy Ammunition, smoke, magnets) are not in the data.
+- Three Fires values are the projectile's fields and multipliers only; with no tested results there is nothing they are compared with.
 - Which version you tested on is not in `counterplay.json`; both are shown, and the chart names point to
   Dev Patch 120.
 
